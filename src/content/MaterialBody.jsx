@@ -3,7 +3,7 @@ import {materials} from '../components/site/materials.js';
 import {small,half,third} from '../components/site/responsive.js';
 import {Held} from '../components/site/Statement.jsx';
 import {notes} from './materialNotes.js';
-import {photos} from './materialPhotos.js';
+import {photos,stepPhotos} from './materialPhotos.js';
 import './material-body.css';
 // The reading part of a material page. v1.13.0 made it a reference entry (file, the studio's three steps, background
 // with sources); the owner then found it read as text with the photographs set apart below. v1.14.0 (2026-11-28)
@@ -42,7 +42,7 @@ export default function MaterialBody({slug,onOpen}){
   <section className="mb-process" aria-labelledby="mb-steps" data-reveal>
    <div className="mb-process-top"><Head en="From waste to material" id="mb-steps">從廢料到材料</Head><p className="mb-by">以下三個步驟為 re.O 工作室的說明。</p></div>
    <ol className="mb-steps">{n.steps.map((s,i)=><li key={s.title}>
-    <img src={`/assets/materials/${slug}-${i+1}.webp`} alt={`${name}：${s.title}，${s.sub}`} width="300" height="300" loading="lazy"/>
+    <img src={stepPhotos[slug][i]} alt={`${name}：${s.title}，${s.sub}`} width="300" height="300" loading="lazy"/>
     <div><span className="mb-num" aria-hidden="true">{pad(i+1)}</span><h3>{s.title}<em>{s.sub}</em></h3><p>{s.text}</p></div>
    </li>)}</ol>
   </section>

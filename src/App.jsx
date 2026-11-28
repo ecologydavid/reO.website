@@ -1,6 +1,7 @@
 import React,{lazy,Suspense,useEffect,useState} from 'react';
 import Home from './components/Home.jsx';
 import {setPageMeta} from './seo.js';
+import {studioMeta} from './studioMeta.js';
 import {useRoute,navigate} from './router.js';
 import {BrandLogo,openStudio} from './components/site/ui.jsx';
 const loaders={editor:()=>import('./editor/Editor.jsx'),content:()=>import('./content/ContentSite.jsx'),admin:()=>import('./admin/AdminSite.jsx')};
@@ -26,7 +27,7 @@ export default function App(){
   // A new page starts at its top (not on first load, where the browser restores the position).
   useEffect(()=>{if(first.current){first.current=false;return}if(route.section!=='works'&&route.path!=='#/read/pages/awards')window.scrollTo(0,0)},[name,route.section,route.path]);
   // Pages set their own title and description (src/seo.js); App covers the editor only.
-  useEffect(()=>{if(route.kind==='editor')setPageMeta({title:`${route.modelId} 款｜銘版排版工作室`,description:'在銘版排版工作室編輯公版獎盃銘版：文字、圖片、對齊與圖層，預覽後下載排版確認 PDF。'})},[route.kind,route.modelId]);
+  useEffect(()=>{if(route.kind==='editor')setPageMeta(studioMeta(route.modelId))},[route.kind,route.modelId]);
   const EditorView=ready.editor||LazyEditor,ContentView=ready.content||LazyContent;
   const preview=id=>navigate(`#/preview/${id}`);
   // v75: the case admin (/admin/). Its own chunk; visitors never download it.

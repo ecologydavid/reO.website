@@ -1336,3 +1336,25 @@ photographs from 東陽整理照片\物料照片, except the folder 百分料處
   the EPS carries the same note as a comment (EPS stays 7-bit, so in English).
 - 公版 ordering step 02 shows the owner's screenshot of the current studio (3D preview and plate), set as two overlapping
   panels on the stage colour in a 1600×1200 picture so the band's 4:3 frame shows it whole.
+
+## Search words, photo caching, studio titles (v1.15.0, 2026-11-29)
+After an SEO / GEO / weak-network review (owner's request). Measured on the live site, phone, cold cache: on 3G
+(1.6 Mbps) text and first-screen photos appear in 1.7–2.7 s on every page tried; on slow 3G (0.4 Mbps) text in ~5 s,
+material pages' main photo in 9–15 s.
+- A. Photo paths for the material pages (materialPhotos.js, stepPhotos), the record's press photos and About's event
+  photos are written out in full: tools/images.mjs only rewrites whole literal /assets/ paths, so the template-built
+  ones had reached phones at full size (ash-scoop 625 KB) with no cache (max-age=0). Now they get content-named
+  addresses (a year's cache, 800px copies). Never build an /assets/ photo path from a name. Every /assets/ folder has a
+  cache rule (tests/search-words.test.mjs). Saved pages no longer carry the header logo's temporary blob: address (the
+  still logo instead). /studio/A–E/ carry their own title, description and canonical (src/studioMeta.js, shared by
+  App.jsx and tools/prerender.mjs).
+- Caching: hashed photos, fonts and scripts are kept a year (no second download when a visitor returns to a page);
+  photos that keep their name for a day; pages themselves are always checked so updates show at once. A service worker
+  was considered and not added (stale pages after an update, little gain over the year-long cache).
+- B. The owner's search words are in the titles and descriptions where true: 客製化獎盃、客製獎牌、獎牌、企業禮贈品、
+  廢料再生、環保材質、台灣設計、永續, and ESG only as a use (「企業 ESG 活動與永續主題的頒獎／贈禮」). The 13 written
+  entries changed by request; the landing descriptions are their visible introductions, checked at 1440 and 390 so
+  every line still turns at punctuation. Organisation knowsAbout and llms.txt carry the same words.
+- Never on the site: 碳足跡, 碳權 (owner), and no claim of 綠色採購, 環保標章 or an ESG rating: re.O has none yet and is
+  working towards an eco-label (owner, 2026-11-29).
+- Not yet live: a 企業與機關採購指南 page (branch draft/procurement-guide), waiting for the owner's facts.

@@ -37,4 +37,10 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
 /assets/process/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+# v1.15.0: the material pages' photographs and the About record's report photographs (the pages use the content-named
+# copies under /i/; these rules cover the original addresses).
+/assets/materials/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/assets/press/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
 # Pages (HTML) and page data (JSON) keep Cloudflare's default: always checked, so an update shows at once.

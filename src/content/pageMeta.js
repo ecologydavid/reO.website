@@ -18,33 +18,37 @@
 export const org = '#org';   // the organisation's node in index.html's structured data; src/seo.js completes the address
 
 // ── Written by hand and approved by the owner (2026-11-26), keyed by route name ──
+// v1.15.0 (owner, 2026-11-29): his search words added where they are true — 客製化獎盃、客製獎牌、獎牌、企業禮贈品、
+// 廢料再生、環保材質、台灣設計、永續、ESG (as a use: 「企業 ESG 活動與永續主題的頒獎／贈禮」, never a rating; re.O has
+// no eco-label or ESG rating yet). 碳足跡 and 碳權 are not used. Descriptions on landing pages are also their visible
+// introductions (Statement): first sentences kept under 80 characters, the rest under 110, so the setting holds.
 export const written = {
   '#/': {
-    title: 're.O｜再生大理石企業獎盃・品牌禮贈品訂製',
-    description: 're.O（或心國際設計）在新北板橋，以大理石邊料等再生材質，為企業、機關與賽事設計製作獎盃與禮贈品。公版獎盃 NT$2,000 起、3 個工作天起；訂製請來信 service@re-o.co 或來電 02-8966-5369。'
+    title: 're.O｜再生材質客製化獎盃・企業禮贈品・台灣設計',
+    description: 're.O（或心國際設計）是新北板橋的台灣設計工作室，以大理石邊料等廢料再生的環保材質，為企業、機關與賽事設計製作客製化獎盃、獎牌與企業禮贈品。公版獎盃 NT$2,000 起、3 個工作天起；訂製請來信 service@re-o.co 或來電 02-8966-5369。'
   },
   '#/explore/standard': {
-    title: '公版獎盃｜再生大理石企業獎盃 NT$2,000 起・3 個工作天',
+    title: '公版獎盃｜再生大理石環保獎盃 NT$2,000 起・3 個工作天',
     description: '五款再生材質公版獎盃（A 至 E 款），NT$2,000 至 3,000，3 個工作天起製作，10 座以上工期另計。可先在銘版排版工作室排好文字與 LOGO、下載確認稿，再來信或來電下單，少量也接。'
   },
   '#/read/pages/custom': {
-    title: '品牌獎盃訂製｜企業專屬造型與再生材質獎座',
-    description: '為企業、機關與賽事訂製專屬獎盃：依品牌語彙設計造型，也可用企業自己的可再利用廢料製成專屬材質。概念設計、3D 建模、開模、灌製到包裝出貨由 re.O 完成。來信或來電洽詢報價。'
+    title: '品牌獎盃訂製｜客製化獎盃・客製獎牌，企業專屬造型',
+    description: '為企業、機關與賽事訂製客製化獎盃與獎牌：依品牌語彙設計造型，也可用企業自己的可再利用廢料製成專屬材質。概念設計、3D 建模、開模、灌製到包裝出貨由 re.O 完成。也適合企業 ESG 活動與永續主題的頒獎。來信或來電洽詢報價。'
   },
   '#/explore/products': {
-    title: '禮贈品訂製｜再生材質企業禮品與 IP 聯名商品',
-    description: '以再生大理石、咖啡渣、水庫淤泥等循環材料，訂製品牌禮贈品、器物、IP 授權聯名與場域紀念品。從需求確認、造型設計到包裝交付，來信或來電洽詢。'
+    title: '禮贈品訂製｜企業禮贈品・ESG 永續禮品，再生材質',
+    description: '以再生大理石、咖啡渣、水庫淤泥等循環材料，訂製企業禮贈品、器物、IP 授權聯名與場域紀念品。這些廢料再生的環保材質，也適合企業 ESG 活動與永續主題的贈禮。從需求確認、造型設計到包裝交付，來信或來電洽詢。'
   },
   '#/explore/cases': {
-    title: '合作案例｜台達、日月光、富邦等企業獎盃與 IP 聯名',
-    description: 're.O 設計製作的企業獎盃、品牌禮贈品與 IP 聯名作品，合作對象包括台達、日月光、富邦、資誠、行政院等。每件案例說明客戶、年份、材質與設計理念。'
+    title: '合作案例｜台達、日月光、富邦等客製化獎盃與 IP 聯名',
+    description: 're.O 設計製作的客製化獎盃、獎牌與企業禮贈品，以及 IP 聯名作品。合作對象包括台達、日月光、富邦、資誠、行政院等，每件案例說明客戶、年份、材質與設計理念。'
   },
   '#/explore/materials': {
-    title: '循環材料｜再生大理石、回收玻璃、咖啡渣等九種',
-    description: 're.O 使用的九種循環材料：再生大理石、回收玻璃、退役木橫擔、咖啡渣、水庫淤泥、煤灰、木屑、木頭拼板、焚化粒料。每種材料的來源、質感與做成的作品。'
+    title: '循環材料｜廢料再生的九種環保材質：再生大理石、咖啡渣等',
+    description: 're.O 把廢料回收再生，做成九種環保材質：再生大理石、回收玻璃、退役木橫擔、咖啡渣、水庫淤泥、煤灰、木屑、木頭拼板、焚化粒料。每種材料的來源、質感與做成的作品。'
   },
   '#/explore/journal': {
-    title: '設計與工藝｜再生材質實驗與製程紀錄',
+    title: '設計與工藝｜廢料再生材質實驗與製程紀錄',
     description: 're.O 工作室的材料試驗與製程文章：再生大理石的回收與灌製、真空脫泡、雷射切割銘板、可回收包裝與循環運送。'
   },
   '#/explore/support': {
@@ -52,11 +56,11 @@ export const written = {
     description: '與 re.O 合作前的實用資訊：訂製方式、交期、校稿次數、配送方式與運送政策。'
   },
   '#/read/pages/about': {
-    title: '關於 re.O｜或心國際設計・創辦人李東陽｜新北板橋',
-    description: 're.O（或心國際設計有限公司）由設計師李東陽創辦，工作室在新北市板橋區，以再生材質為企業設計製作獎盃與禮贈品，作品曾獲金點設計獎（2018、2019）。聯絡方式、獲獎、展覽與媒體報導。'
+    title: '關於 re.O｜台灣設計工作室・或心國際設計・創辦人李東陽｜新北板橋',
+    description: 're.O（或心國際設計有限公司）是設計師李東陽創辦的台灣設計工作室，在新北市板橋區以廢料再生的環保材質，為企業設計製作客製化獎盃與企業禮贈品，作品曾獲金點設計獎（2018、2019）。聯絡方式、獲獎、展覽與媒體報導。'
   },
   '#/read/pages/faq': {
-    title: '訂製常見問題｜交期、校稿、配送與材質',
+    title: '獎盃與禮贈品訂製常見問題｜交期、校稿、配送與材質',
     description: '公版、專案與專料訂製有什麼不同？公版約 3 個工作天、含 3 次校稿。也說明配送方式、包裝客製，以及如何用企業自己的廢料製作專屬材質。'
   },
   '#/read/about/delivery-policy': {
@@ -68,7 +72,7 @@ export const written = {
     description: 're.O 的 3D 建模服務：協助完成可量產的數位模型，包含矽膠模具的拆件與結構規劃、模流方向與脫模建議、細節優化與製作可行性分析。'
   },
   '#/read/pages/chanz-studio': {
-    title: '匠子 CHANZ STUDIO｜re.O 的再生大理石生活品牌',
+    title: '匠子 CHANZ STUDIO｜re.O 的再生大理石生活品牌・台灣設計',
     description: '匠子 CHANZ STUDIO 是 re.O 的自有生活品牌，把回收大理石研磨再製成翻轉鏡、摺紙花器、置物盤、杯墊等生活器物，在 Pinkoi 販售。歷年展覽、課程與分享。'
   }
 };

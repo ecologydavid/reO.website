@@ -14,6 +14,7 @@ import crypto from 'node:crypto';
 import {hashAssets, smallCopies, shareCards} from './images.mjs';
 import {isAlias, redirectsFile, rewriteLinks} from './aliases.mjs';
 import {llmsText} from './llms.mjs';
+import {studioMeta} from '../src/studioMeta.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
@@ -31,6 +32,7 @@ const list = only ? routes.filter(r => decodeURIComponent(r).includes(only)) : r
 // v1.2.2: before anything is rendered, photos in /assets/ get addresses that follow their content, and the built files
 // are pointed at them (tools/images.mjs). Running it again on the same folder changes nothing.
 { const named = hashAssets(dist); console.log(`prerender: ${named.photos} photos named by content, ${named.files} files updated`); }
+const stillLogo = (n => n ? `${base}i/assets/${n}` : `${base}assets/reo-logo-still.png`)(fs.readdirSync(path.join(dist, 'i', 'assets')).find(f => /^reo-logo-still\.[0-9a-f]+\.png$/.test(f)));
 
 // The plain shell, kept from the first run (later runs overwrite index.html with the prerendered home page).
 const shellFile = path.join(dist, '404.html');
@@ -39,7 +41,18 @@ const shell = fs.readFileSync(shellFile);
 // The plaque studio is not prerendered (it is a tool, not a page to index), but each model gets the shell at its own
 // address, so /studio/D/ answers 200 instead of reaching the app through the host's 404 page.
 fs.mkdirSync(path.join(dist, 'admin'), {recursive: true}); fs.writeFileSync(path.join(dist, 'admin', 'index.html'), shell);
-for (const id of 'ABCDE') { fs.mkdirSync(path.join(dist, 'studio', id), {recursive: true}); fs.writeFileSync(path.join(dist, 'studio', id, 'index.html'), shell); }
+// v1.15.0: each studio address carries its own title, description and canonical (the shell alone said "home"), the
+// same words the app sets once it runs (src/App.jsx studioMeta).
+for (const id of 'ABCDE') { fs.mkdirSync(path.join(dist, 'studio', id), {recursive: true}); fs.writeFileSync(path.join(dist, 'studio', id, 'index.html'), studioShell(id)); }
+function studioShell(id) {
+  const {title, description} = studioMeta(id), here = site ? `${site}/studio/${id}/` : '';
+  const attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  let html = shell.toString('utf8').replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  for (const key of ['name="description"', 'property="og:description"', 'name="twitter:description"']) html = html.replace(new RegExp(`(<meta ${key} content=")[^"]*`), `$1${attr(description)}`);
+  for (const key of ['property="og:title"', 'name="twitter:title"']) html = html.replace(new RegExp(`(<meta ${key} content=")[^"]*`), `$1${attr(title)}`);
+  if (here) html = html.replace(/(<link rel="canonical" href=")[^"]*/, `$1${here}`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${here}`);
+  return html;
+}
 const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.bin': 'application/octet-stream', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml'};
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]);
@@ -94,7 +107,9 @@ for (const route of list) {
   for (let i = 0; i < 80 && !ok; i++) { await sleep(100); ok = await evaluate(ready(address)); }
   if (!ok) { failed.push(route); continue; }
   await sleep(120);
-  const html = rewriteLinks(await evaluate(snapshot), base);
+  // v1.15.0: the header logo may be playing its animation, held at a temporary blob: address that means nothing outside
+  // this browser (search engines saw a broken picture). The saved page shows the still logo instead.
+  const html = rewriteLinks(await evaluate(snapshot), base).replace(/src="blob:[^"]*"/g, `src="${stillLogo}"`);
   const out = path.join(dist, decodeURIComponent(route), 'index.html');
   fs.mkdirSync(path.dirname(out), {recursive: true});
   fs.writeFileSync(out, html);
