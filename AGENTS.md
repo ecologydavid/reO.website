@@ -1381,7 +1381,11 @@ material pages' main photo in 9–15 s.
   發展協會 (IDDAT); the entry's outlet still reads 台北市工業發展協會 as on the old site, waiting for the owner.
 - Still 示意照片: 三創頒獎典禮, 香港理工大學 校內展, 新北市循環設計展 異百貨 (shared exhibition photos).
 
-## 匠子生活選物: verification store for ECPay (v1.17.0, 2026-11-30)
+## 匠子生活選物: verification store for ECPay (v1.17.0, 2026-11-30; taken down in v1.17.1)
+- v1.17.1 (owner, 2026-11-30): taken down; the live site has no /shop/ (the addresses fall to the not-found page).
+  The whole store is kept on the local branch shop-verify (7538dc3): src/shop/, tests/shop.test.mjs, the shop route in
+  src/App.jsx and the noindex shells in tools/prerender.mjs. To bring it back, merge that branch and raise the version.
+  The notes below describe that branch.
 - By request: a basic store that meets ECPay's credit-card review, kept apart from the main site. /shop/ (list),
   /shop/<slug>/ (8 pieces), /shop/cart/ (購物車 → 訂購資料 → 確認訂單), /shop/guide/, /returns/, /terms/, /privacy/.
 - Code: src/shop/ only (goods.js data, shopInfo.js facts + addresses, policies.js texts, cart.js, ShopSite.jsx,

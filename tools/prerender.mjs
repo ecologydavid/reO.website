@@ -15,7 +15,6 @@ import {hashAssets, smallCopies, shareCards} from './images.mjs';
 import {isAlias, redirectsFile, rewriteLinks} from './aliases.mjs';
 import {llmsText} from './llms.mjs';
 import {studioMeta} from '../src/studioMeta.js';
-import {shopPages} from '../src/shop/shopInfo.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
@@ -45,18 +44,13 @@ fs.mkdirSync(path.join(dist, 'admin'), {recursive: true}); fs.writeFileSync(path
 // v1.15.0: each studio address carries its own title, description and canonical (the shell alone said "home"), the
 // same words the app sets once it runs (src/App.jsx studioMeta).
 for (const id of 'ABCDE') { fs.mkdirSync(path.join(dist, 'studio', id), {recursive: true}); fs.writeFileSync(path.join(dist, 'studio', id, 'index.html'), studioShell(id)); }
-// 2026-11-30: the verification store (/shop/…, src/shop/) is not prerendered and not in the sitemap; each address gets
-// the shell with its own title, description and a noindex, so it answers 200 and stays out of search results.
-for (const p of shopPages) { fs.mkdirSync(path.join(dist, p.path), {recursive: true}); fs.writeFileSync(path.join(dist, p.path, 'index.html'), shellFor(p.path, p.title.includes('re.O') ? p.title : p.title + '｜re.O', p.description, true)); }
-function studioShell(id) { const {title, description} = studioMeta(id); return shellFor(`studio/${id}/`, title, description); }
-function shellFor(at, title, description, noindex = false) {
-  const here = site ? `${site}/${at}` : '';
+function studioShell(id) {
+  const {title, description} = studioMeta(id), here = site ? `${site}/studio/${id}/` : '';
   const attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   let html = shell.toString('utf8').replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
   for (const key of ['name="description"', 'property="og:description"', 'name="twitter:description"']) html = html.replace(new RegExp(`(<meta ${key} content=")[^"]*`), `$1${attr(description)}`);
   for (const key of ['property="og:title"', 'name="twitter:title"']) html = html.replace(new RegExp(`(<meta ${key} content=")[^"]*`), `$1${attr(title)}`);
   if (here) html = html.replace(/(<link rel="canonical" href=")[^"]*/, `$1${here}`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${here}`);
-  if (noindex) html = html.replace('</head>', '  <meta name="robots" content="noindex,nofollow" />\n</head>');
   return html;
 }
 const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.bin': 'application/octet-stream', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml'};
