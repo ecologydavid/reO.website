@@ -1380,3 +1380,21 @@ material pages' main photo in 9–15 s.
   1214×634, black borders trimmed) in place of the stand-in conveyor photo. The banner in it reads 社團法人台北市工業設計
   發展協會 (IDDAT); the entry's outlet still reads 台北市工業發展協會 as on the old site, waiting for the owner.
 - Still 示意照片: 三創頒獎典禮, 香港理工大學 校內展, 新北市循環設計展 異百貨 (shared exhibition photos).
+
+## 匠子生活選物: verification store for ECPay (branch shop-verify, 2026-11-30; not live yet)
+- By request: a basic store that meets ECPay's credit-card review, kept apart from the main site. /shop/ (list),
+  /shop/<slug>/ (8 pieces), /shop/cart/ (購物車 → 訂購資料 → 確認訂單), /shop/guide/, /returns/, /terms/, /privacy/.
+- Code: src/shop/ only (goods.js data, shopInfo.js facts + addresses, policies.js texts, cart.js, ShopSite.jsx,
+  Checkout.jsx, parts.jsx, eshop.css, prefix es-). One lazy chunk; App.jsx routes '#/read/shop…' to it. Not in the
+  menus, footer columns, content-index, sitemap or llms.txt; every address is noindex (prerender shells + the page).
+- ECPay review (support.ecpay.com.tw 4862, 12605, 會員服務規範 1140224): Chinese, NT$ incl. tax, same contact details
+  as the ECPay account (footer = shopInfo.merchant, tested), goods/price/payment/delivery/returns/withdrawal shown
+  before payment, 「交易支付服務由綠界科技股份有限公司提供。」 on every store page, no card fee.
+- Owner, 2026-11-30: goods = 匠子 lifestyle pieces; prices incl. tax, free shipping; custom work may be cancelled with a
+  full refund before the design drawing starts, not after. Prices are Pinkoi list prices read 2026-11-30. Only the
+  classic (no lettering) version is sold, so the legal seven-day withdrawal applies (消保法 19, refund 19-2 within 15
+  days); the custom rule is stated for quoted custom work (準則 2-2).
+- Card payment: payment.open = false. After ECPay approval the merchant keys go on a server (never in the page) that
+  builds the AioCheckOut form; until then step 03 offers 「以 Email 送出訂單」 (mailto service@re-o.co).
+- Waiting for the owner: 負責人 name, invoice type (發票), confirmation of prices and the return wording, the e-mail
+  or telephone registered with ECPay. tests/shop.test.mjs keeps 發票 and 負責人 out until then.
