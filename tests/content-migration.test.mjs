@@ -18,7 +18,7 @@ test('About shows the owner’s event photos and keeps the new activities under 
   assert.equal(entry.src,`/assets/about-events/${photo}.webp`);
  }
  const ownerPhotos=record.filter(event=>event.src?.startsWith('/assets/about-events/'));
- assert.equal(ownerPhotos.length,11);
+ assert.equal(ownerPhotos.length,12);
  // 蛋造設計's Melbourne show is not re.O's own exhibition (owner, 2026-11-27): out of the record, a case instead.
  assert(!record.some(event=>/蛋造/.test(event.outlet||'')));assert(findPage('#/read/pages/danzo-studio-marble-tray'));
  for(const entry of ownerPhotos){
@@ -82,14 +82,19 @@ test('the record shows the report photographs the owner chose and leaves the gra
   assert(!entry.generic&&entry.href&&existsSync(new URL('public'+entry.src,root)),title);
  }
 });
-// Owner, 2026-11-29: GQ × Pinkoi links to the 設計場 event page and shows its photograph. The photograph is from an
-// earlier session of the series (its screen reads GQ 商業講堂 002), so it keeps 示意照片 until the owner says otherwise.
+// Owner, 2026-11-29: GQ × Pinkoi links to the 設計場 event page and shows its photograph; later the same day the owner
+// confirmed the photographs of GQ × Pinkoi and 台灣設計展 (no 示意照片) and sent the association's photo for 理事當選.
 test('GQ × Pinkoi links to its own event page and shows the photograph from it',async()=>{
  const {record}=await import('../src/content/record.js');
  const gq=record.find(event=>event.outlet==='GQ × Pinkoi');
  assert.equal(gq.href,'https://www.accupass.com/event/1811130954331303191520');
  assert.equal(gq.src,'/assets/press/gq-pinkoi-forum-2018.webp');
- assert(gq.generic&&!gq.img&&existsSync(new URL('public'+gq.src,root)));
+ assert(!gq.generic&&!gq.img&&existsSync(new URL('public'+gq.src,root)));
+ const expo=record.find(event=>event.outlet==='台灣設計展');
+ assert(!expo.generic&&expo.img==='e39512226aa1eb8e1c');
+ const board=record.find(event=>event.title==='理事當選');
+ assert.equal(board.src,'/assets/about-events/iddat-2026.webp');
+ assert(!board.generic&&!board.img&&existsSync(new URL('public'+board.src,root)));
 });
 // Owner, 2026-11-28: exports say the render is a reference and the piece is handmade; the 公版 step 02 photo shows the
 // current studio (3D preview beside the plate), set to the band's 4:3 frame.

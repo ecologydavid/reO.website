@@ -1371,5 +1371,12 @@ material pages' main photo in 9–15 s.
 - 服務指南's title and description now name the guide.
 - About record: GQ × Pinkoi links to the 設計場 event page (accupass 1811130954331303191520, 2018-12-08) and shows the
   photograph from that page (public/assets/press/gq-pinkoi-forum-2018.webp, 1280×853). The page was published before
-  the event and the screen reads 「GQ 商業講堂 002・點子成真」, an earlier session, so it stays marked 示意照片 until the
-  owner decides.
+  the event and the screen reads 「GQ 商業講堂 002・點子成真」, an earlier session, so it stayed marked 示意照片 until the
+  owner decided (v1.16.1).
+
+## About record: three photographs confirmed (v1.16.1, 2026-11-29)
+- Owner: the photographs of GQ × Pinkoi and 台灣設計展 (Restaurant A plate) are the right ones, so neither says 示意照片.
+- 理事當選 shows the owner's photograph of the association's 2026 會員大會 (public/assets/about-events/iddat-2026.webp,
+  1214×634, black borders trimmed) in place of the stand-in conveyor photo. The banner in it reads 社團法人台北市工業設計
+  發展協會 (IDDAT); the entry's outlet still reads 台北市工業發展協會 as on the old site, waiting for the owner.
+- Still 示意照片: 三創頒獎典禮, 香港理工大學 校內展, 新北市循環設計展 異百貨 (shared exhibition photos).
