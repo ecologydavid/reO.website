@@ -52,8 +52,8 @@ export const written = {
     description: 're.O 工作室的材料試驗與製程文章：再生大理石的回收與灌製、真空脫泡、雷射切割銘板、可回收包裝與循環運送。'
   },
   '#/explore/support': {
-    title: '服務指南｜訂製常見問題與運送說明',
-    description: '與 re.O 合作前的實用資訊：訂製方式、交期、校稿次數、配送方式與運送政策。'
+    title: '服務指南｜常見問題、採購指南與運送說明',
+    description: '與 re.O 合作前的實用資訊：訂製方式、交期、校稿次數、配送方式與運送政策，以及給企業與機關的採購指南。'
   },
   '#/read/pages/about': {
     title: '關於 re.O｜台灣設計工作室・或心國際設計・創辦人李東陽｜新北板橋',
@@ -62,6 +62,12 @@ export const written = {
   '#/read/pages/faq': {
     title: '獎盃與禮贈品訂製常見問題｜交期、校稿、配送與材質',
     description: '公版、專案與專料訂製有什麼不同？公版約 3 個工作天、含 3 次校稿。也說明配送方式、包裝客製，以及如何用企業自己的廢料製作專屬材質。'
+  },
+  // v1.16.0 (owner's answers, 2026-11-29). 「綠色採購說明」 in the title is a topic, not a claim: the page says it is not
+  // yet possible. tests/search-words.test.mjs allows 綠色採購 only here and only in that form.
+  '#/read/pages/procurement-guide': {
+    title: '企業與機關採購指南｜社會創新採購、綠色採購說明與報價',
+    description: '給企業、機關與行銷公司的採購說明：re.O 是社會創新平台登錄組織，向 re.O 的採購可計入 Buying Power 社會創新採購；公版獎盃再生料約 60–80%，台灣製作。也說明適合的場合、永續案例、報價與廠商資料。'
   },
   '#/read/about/delivery-policy': {
     title: '運送政策｜宅配、超商取貨與出貨時間',

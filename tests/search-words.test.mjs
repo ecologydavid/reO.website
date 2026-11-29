@@ -65,7 +65,14 @@ test('the owner\'s search words are in the titles and descriptions where they ar
 
 test('no carbon words and no claim of an eco-label, green procurement or an ESG rating', () => {
   const models = JSON.parse(read('src/data/models.json')), contentIndex = JSON.parse(read('src/data/content-index.json'));
-  const all = [JSON.stringify(written), read('index.html'), llmsText({site: 'https://www.re-o.co', index: contentIndex, models})].join('\n');
+  // v1.16.0: the procurement guide may name 綠色採購 once, in its title, as a topic (「綠色採購說明」); its page says it is
+  // not yet possible. Everywhere else the word stays out.
+  const guide = written['#/read/pages/procurement-guide'];
+  const others = Object.fromEntries(Object.entries(written).filter(([route]) => !route.includes('procurement-guide')));
+  assert.equal(guide.title.split('綠色採購').length - 1, 1);
+  assert(guide.title.includes('綠色採購說明') && !guide.description.includes('綠色採購'));
+  assert(read('src/content/ProcurementPage.jsx').includes('目前還不行'));
+  const all = [JSON.stringify(others), JSON.stringify({...guide, title: guide.title.replace('綠色採購說明', '')}), read('index.html'), llmsText({site: 'https://www.re-o.co', index: contentIndex, models})].join('\n');
   for (const word of ['碳足跡', '碳權', '綠色採購', '環保標章', 'ESG 評級', 'ESG評級', '符合 ESG']) assert(!all.includes(word), word);
   // ESG appears only as a use.
   for (const m of all.matchAll(/ESG/g)) { const near = all.slice(m.index - 4, m.index + 14); assert(/企業 ESG 活動|ESG 永續禮品|ESG 活動與永續/.test(near), near); }

@@ -1,8 +1,6 @@
-/* 企業與機關採購指南 (ProcurementPage.jsx, draft). The page wears the FAQ's styles (pg-faq); this file adds only
-   what the answers need: paragraphs, a case list, the source line, and the draft's own marks (.pc-draft, .pc-todo),
-   which go away once the owner has given the missing facts. */
-.folio-home .pc-draft{margin:18px 0 0;padding:12px 16px;border:1px dashed #b5803a;background:#fbf4e8;font:500 14px/1.7 var(--tx-sans);letter-spacing:.04em;color:#7a4f14}
-.folio-home .pc-todo{display:inline;padding:1px 4px;background:#fbf0d9;border-bottom:1px dashed #b5803a;color:#6d4512;font-weight:500}
+/* 企業與機關採購指南 (ProcurementPage.jsx). The page wears the FAQ's styles (pg-faq); this file adds only what the
+   answers need: paragraphs, a case list and the source line. */
+.folio-home .pc-keep{white-space:nowrap}
 .folio-home .pc-answer p+p,.folio-home .pc-answer p+ul,.folio-home .pc-answer ul+p{margin-top:10px}
 .folio-home .pc-cases{margin:0;padding:0;list-style:none}
 .folio-home .pc-cases li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:8px 0;border-bottom:1px solid #e4e2db}

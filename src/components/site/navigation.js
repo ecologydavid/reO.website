@@ -29,8 +29,8 @@ export const navigation = [
     { id: 'materials', menu: [['九種循環材料', '#/explore/materials', '從回收原材到可用的材質'], ['再生大理石', '#/read/pages/material-recycled-marble', '石材邊料研磨再生'], ['工藝與工作室文章', '#/explore/journal', '材料試驗與製程紀錄']], label: '材料與工藝', short: '循環材料', en: 'Materials', href: '#/explore/materials', match: ['#/explore/materials', '#/explore/journal', '#/read/pages/material', '#/read/pages/glass', '#/read/pages/coffee-waste', '#/read/pages/wooden-beam', '#/read/pages/reservoir-silt', '#/read/pages/fly-ash', '#/read/pages/wood-', '#/read/pages/incineration', '#/read/blog'], image: '/content/images/4c8f7e6331677eaa2e.webp', links: [['再生大理石', '#/read/pages/material-recycled-marble'], ['工藝與工作室文章', '#/explore/journal']] },
     { id: 'about', menu: [['品牌與創辦人', '#/read/pages/about', '理念、聯絡方式與工作室'], ['設計講座與產業報導', '#/read/pages/awards', '獲獎、展覽與媒體紀錄'], ['匠子 CHANZ STUDIO', '#/read/pages/chanz-studio', '同一個工作室的設計品牌']], label: '關於 re.O', short: '關於 re.O', en: 'Studio', href: '#/read/pages/about', match: ['#/read/pages/about', '#/read/pages/awards', '#/explore/about', '#/read/pages/contact', '#/read/pages/chanz-studio'], image: '/content/images/8adb10dc0ad1b38e8f.webp', links: [['設計講座與產業報導', '#/read/pages/awards'], ['匠子 CHANZ STUDIO', '#/read/pages/chanz-studio']] }
 ];
-// 服務指南: the home of the FAQ and shipping policy.
-export const supportLinks = [['常見問題', '#/read/pages/faq'], ['運送說明', '#/read/about/delivery-policy']];
+// 服務指南: the home of the FAQ, the procurement guide (v1.16.0) and the shipping policy.
+export const supportLinks = [['常見問題', '#/read/pages/faq'], ['採購指南', '#/read/pages/procurement-guide'], ['運送說明', '#/read/about/delivery-policy']];
 export const categoryInfo = {
     standard: { label: '公版獎盃', title: '為榮耀，找到合適的樣貌。', intro: '五款公版設計，結合循環材料與專屬銘版。' },
     custom: { label: '品牌獎盃訂製', title: '為品牌，訂製專屬的榮耀。', intro: '從品牌專屬設計到專屬材質，兩種方式訂製你的榮耀。' },

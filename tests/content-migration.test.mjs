@@ -82,6 +82,15 @@ test('the record shows the report photographs the owner chose and leaves the gra
   assert(!entry.generic&&entry.href&&existsSync(new URL('public'+entry.src,root)),title);
  }
 });
+// Owner, 2026-11-29: GQ × Pinkoi links to the 設計場 event page and shows its photograph. The photograph is from an
+// earlier session of the series (its screen reads GQ 商業講堂 002), so it keeps 示意照片 until the owner says otherwise.
+test('GQ × Pinkoi links to its own event page and shows the photograph from it',async()=>{
+ const {record}=await import('../src/content/record.js');
+ const gq=record.find(event=>event.outlet==='GQ × Pinkoi');
+ assert.equal(gq.href,'https://www.accupass.com/event/1811130954331303191520');
+ assert.equal(gq.src,'/assets/press/gq-pinkoi-forum-2018.webp');
+ assert(gq.generic&&!gq.img&&existsSync(new URL('public'+gq.src,root)));
+});
 // Owner, 2026-11-28: exports say the render is a reference and the piece is handmade; the 公版 step 02 photo shows the
 // current studio (3D preview beside the plate), set to the band's 4:3 frame.
 test('studio exports carry the handmade note and the 公版 flow shows the current studio',()=>{

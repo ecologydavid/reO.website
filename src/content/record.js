@@ -21,6 +21,9 @@
 // (/assets/press/; taken at the event, so not 示意照片). The 2026 talk's outlet reads TISDC演講, like 2025's.
 // Paths are written out in full (not built from a name) so the build can give each photo its content-named address
 // with a year's cache and an 800px copy for phones (tools/images.mjs only rewrites whole literal /assets/ paths; v1.15.0).
+// Owner, 2026-11-29: GQ × Pinkoi links to the 設計場 event page (2018-12-08, 李東陽 among the speakers) and shows the
+// photograph from that page. The page was published before the event and the screen in the photograph reads 「GQ 商業
+// 講堂 002・點子成真」, an earlier session of the series, so it stays marked 示意照片 until the owner says otherwise.
 const press=(src,w,h,alt)=>({src,w,h,alt});
 export const kinds=['設計獲獎','產業參與','展覽活動','講座課程','媒體報導'];
 const booth2={img:'3f79e8aa9566350803',w:960,h:640,alt:'展場陳列的再生材質作品',generic:true};
@@ -56,7 +59,7 @@ export const record=[
  {kind:'媒體報導',sort:2019,year:'2019',outlet:'東森新聞',title:'復刻天然石紋 環保藝術「再生」商機',line:'網路平台興起的設計師。',href:'https://news.ebc.net.tw/News/living/173159',img:'4d583523776e0af614',w:1440,h:720,alt:'東森新聞報導畫面，設計師李東陽於工作室'},
  {kind:'媒體報導',sort:2019,year:'2019',outlet:'The Femin',title:'沉穩石紋堆砌出的一方天地',line:'台灣品牌 Chanz studio 以再生大理石塑造創意家飾。',href:'https://thefemin.com/2019/01/chanz-studio-brand/',src:'/assets/press-femin-desk.webp',w:770,h:461,alt:'匠子 CHANZ studio 再生大理石文具收納'},
  {kind:'設計獲獎',sort:2018,year:'2018',outlet:'金點設計獎',title:'積木文具收納組',img:'6b4b9c911d975c8a87',w:1080,h:1440,pos:'50% 72%',alt:'金點獎得獎商品，摺紙花器與積木文具組'},
- {kind:'講座課程',sort:2018,year:'2018',outlet:'GQ × Pinkoi',title:'BUSINESS FORUM 設計場：看台灣設計如何走向國際市場',line:'與 Pinkoi、Alto 分享設計品牌的海外經營。',href:'https://www.accupass.com/event/1811131015405616959940',img:'8adb10dc0ad1b38e8f',w:1440,h:960,alt:'職人手中灑落的再生材料粉末',generic:true},
+ {kind:'講座課程',sort:2018,year:'2018',outlet:'GQ × Pinkoi',title:'BUSINESS FORUM 設計場：看台灣設計如何走向國際市場',line:'與 Pinkoi、Alto 分享設計品牌的海外經營。',href:'https://www.accupass.com/event/1811130954331303191520',...press('/assets/press/gq-pinkoi-forum-2018.webp',1280,853,'GQ 商業講堂的講座現場，觀眾坐滿會場'),generic:true},
  {kind:'展覽活動',sort:2017,year:'2017',outlet:'泰國清邁展覽 - 台北的街角',title:'泰國清邁',img:'81b531ab83c6d4d03d',w:1440,h:960,alt:'泰國清邁「台北的街角」展覽現場'},
  {kind:'講座課程',sort:2017,year:'2017',outlet:'小賣所通路分享',title:'通路分享',...eventPhoto('/assets/about-events/xiaomaisuo.webp',1440,960,'小賣所通路分享的講座聽眾與投影幕')},
  // Broadcasts whose air dates are not on record close the list.

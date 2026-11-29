@@ -62,6 +62,7 @@ ${classic.map(m => `- [${m.id} 款 ${names[m.id]}](${site}/products/${m.slug}/)�
 - [匠子 CHANZ STUDIO](${url('#/read/pages/chanz-studio')})：自有生活品牌與歷年展覽、課程。
 - [3D 建模與設計](${url('#/read/pages/3d-modeling')})
 - [常見問題](${url('#/read/pages/faq')})：訂製方式、交期、校稿、配送與材質。
+- [企業與機關採購指南](${url('#/read/pages/procurement-guide')})：re.O 是社會創新平台登錄的社會創新組織，向 re.O 的採購可以計入 Buying Power 社會創新採購金額；公版獎盃的再生料約占 60–80%，在台灣製作；也說明適合的場合、永續案例、報價與廠商資料。
 - [運送政策](${url('#/read/about/delivery-policy')})
 
 ## 常見問題

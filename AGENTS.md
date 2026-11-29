@@ -1357,4 +1357,19 @@ material pages' main photo in 9–15 s.
   every line still turns at punctuation. Organisation knowsAbout and llms.txt carry the same words.
 - Never on the site: 碳足跡, 碳權 (owner), and no claim of 綠色採購, 環保標章 or an ESG rating: re.O has none yet and is
   working towards an eco-label (owner, 2026-11-29).
-- Not yet live: a 企業與機關採購指南 page (branch draft/procurement-guide), waiting for the owner's facts.
+- 企業與機關採購指南 was drafted on branch draft/procurement-guide and went live in v1.16.0.
+
+## 企業與機關採購指南, GQ × Pinkoi photo (v1.16.0, 2026-11-29)
+- /pages/procurement-guide/ (src/content/ProcurementPage.jsx, FAQ styles, 4 groups × 3 questions) is listed under
+  服務指南 as 採購指南 (supportLinks: menu, header panel, footer), in content-index (support), the sitemap and llms.txt.
+  Owner's answers: re.O is a registered social innovation organisation, so purchases from it count towards Buying Power
+  (purchase targets = the 社會創新組織登錄資料庫, 112 簡章, 2023; each year's 簡章 decides); classic trophies are about
+  60–80% recycled material (no figure for other items, so none given); made in Taiwan, but never say every raw material
+  is Taiwanese; a quotation can be given, a material-source statement is not ready (not offered); no kind of invoice
+  is promised. 綠色採購: 「目前還不行」 (no eco-label; working towards one). The page title names 「綠色採購說明」 as a topic;
+  tests/search-words.test.mjs allows the word only there (tests/procurement.test.mjs holds the answers).
+- 服務指南's title and description now name the guide.
+- About record: GQ × Pinkoi links to the 設計場 event page (accupass 1811130954331303191520, 2018-12-08) and shows the
+  photograph from that page (public/assets/press/gq-pinkoi-forum-2018.webp, 1280×853). The page was published before
+  the event and the screen reads 「GQ 商業講堂 002・點子成真」, an earlier session, so it stays marked 示意照片 until the
+  owner decides.
