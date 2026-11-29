@@ -6,14 +6,15 @@
 //                       design drawing starts, and not after (it is made to the buyer's order).
 //   the site            delivery (運送說明), the seven-day exchange for damage in transit and the handmade notes
 //                       (product pages), contact details (footer).
-//   the law             消費者保護法 第 19 條 (seven days to withdraw from a distance sale, no reason or cost) and
-//                       第 19 條之 2 (refund within 15 days of receiving the goods or the notice); 通訊交易解除權合理例外情事
+//   the law             消費者保護法 第 19 條 (seven days to withdraw from a distance sale, no reason or cost); 通訊交易解除權合理例外情事
 //                       適用準則 第 2 條第 2 款 (made-to-order goods may be excluded if the buyer is told first); 個人資料
 //                       保護法 第 3 條 (the buyer's rights over personal data). Ready-made goods cannot be excluded from the
 //                       seven days, so the store sells only ready-made pieces (goods.js).
 //   ECPay               交易支付服務由綠界科技股份有限公司提供; no card fee is added (會員服務規範 1140224).
-// Owner, 2026-11-30: the representative is 李東陽; the list prices stand. Not written because the owner has not said:
-// the kind of invoice (發票).
+// Owner, 2026-11-30: the representative is 李東陽; the list prices stand; invoices are electronic (電子發票). He asked to
+// list as few return promises as possible: the shipping-before cancellation, out-of-stock refund, e-mail confirmation and
+// a refund deadline are left out. The seven-day withdrawal stays, in the law's own words: the pieces sold here are
+// ready-made, and for ready-made goods it cannot be excluded (only made-to-order work can, see `custom`).
 import {merchant, payment, providerLine, updated} from './shopInfo.js';
 
 const contact = `Email ${merchant.email}、電話 ${merchant.phone}（${merchant.hours}）`;
@@ -30,16 +31,18 @@ export const guide = [
   {id: 'order', title: '訂購流程', body: [[
     '選擇商品的顏色或款式與數量，加入購物車。',
     '在購物車填寫訂購人、收件人與配送方式。',
-    '確認商品、數量、金額與資料無誤後，前往綠界科技付款頁完成付款。',
-    '付款完成後，我們會以 Email 與您確認訂單。'
+    '確認商品、數量、金額與資料無誤後，前往綠界科技付款頁完成付款。'
   ]]},
+  {id: 'invoice', title: '發票', body: [
+    '開立電子發票。公司訂單需要統一編號時，請在結帳的備註欄填寫統一編號與公司抬頭。'
+  ]},
   {id: 'shipping', title: '出貨與配送', body: [
     '現貨商品於付款完成後（不含當天），約 2～3 個工作天寄出，不含例假日。出貨時間為週一至週五；節慶訂單較多或遇天災等不可抗力因素時，可能延後出貨。',
     ['宅配到府：台灣本島以順豐速運配送，約 1～3 天；外島以中華郵政寄送。', '超商取貨：7-11（台灣本島門市）、全家（台灣本島、外島門市），約 3～4 天到店。到店後會收到簡訊通知，請於 7 天內取貨。'],
     '目前只寄送台灣（本島與外島）。完整說明見[運送說明](#/read/about/delivery-policy)。'
   ]},
   {id: 'returns', title: '退換貨', body: [
-    '現貨商品享有收到商品次日起七天的猶豫期，可以不說明理由辦理退貨。收到時如有嚴重瑕疵或運送損壞，請保留完整包裝，於七日內與我們聯絡，更換同款商品。',
+    '依《消費者保護法》，現貨商品享有收到商品次日起七天的猶豫期。收到時如有嚴重瑕疵或運送損壞，請保留完整包裝，於七日內與我們聯絡，更換同款商品。',
     '詳細規則見[退換貨與退款政策](#/read/shop/returns)。'
   ]},
   {id: 'company', title: '企業採購與客製', body: [
@@ -54,21 +57,18 @@ export const guide = [
 
 export const returns = [
   {id: 'withdraw', title: '七天猶豫期', body: [
-    '依《消費者保護法》第 19 條，在本站購買的現貨商品，享有收到商品（或於超商取件）次日起七天的猶豫期。猶豫期內，您可以不說明理由解除契約、辦理退貨，也不需要負擔任何費用。',
+    '依《消費者保護法》第 19 條，在本站購買的現貨商品，享有收到商品（或於超商取件）次日起七天的猶豫期，可以退回商品或以書面通知解除契約，無須說明理由。',
     '猶豫期不是試用期。退回時，請連同商品的完整包裝與配件一起寄回。'
   ]},
   {id: 'how', title: '申請方式', body: [
     `請於猶豫期內以 Email 或電話告訴我們訂購人姓名與要退回的商品：${contact}。我們會回覆退貨的寄送方式。`
   ]},
   {id: 'refund', title: '退款', body: [
-    '依《消費者保護法》第 19 條之 2，我們會在收到退回商品或您解除契約通知的次日起 15 日內，辦理信用卡刷退。刷退款項何時出現在帳單上，依各發卡銀行的作業時間為準。'
+    '收到退回的商品後，以信用卡刷退。刷退款項何時出現在帳單上，依各發卡銀行的作業時間為準。'
   ]},
   {id: 'defect', title: '瑕疵與運送損壞', body: [
     '運送途中如遇嚴重瑕疵或損壞，請保留完整包裝，於收到商品七日內與我們聯絡，我們會更換同款商品。',
     '每件石紋都是自然流動而成，彼此不同；手工研磨也會留下細微的高低落差。這些是材質與手工的特性，訂購前請先看過商品頁的注意事項。'
-  ]},
-  {id: 'cancel', title: '出貨前取消', body: [
-    '商品寄出前，可以來信或來電取消訂單，我們會全額刷退。'
   ]},
   {id: 'custom', title: '客製化商品', body: [
     '公版獎盃的專屬銘版、刻字等依您的要求製作的商品，不在本頁販售，以報價方式訂購，規則如下：',
@@ -88,10 +88,11 @@ export const terms = [
     '價格以新台幣標示，已含營業稅。全館免運費，信用卡付款不另收手續費。除商品頁與結帳頁列出的金額外，不會再向您收取其他費用。'
   ]},
   {id: 'order', title: '訂購與契約成立', body: [
-    '送出訂單前，結帳頁會列出商品、數量、金額、收件與配送資料，請確認無誤後再付款。付款完成後，我們會以 Email 與您確認訂單；如商品缺貨，我們會通知您並全額刷退。'
+    '送出訂單前，結帳頁會列出商品、數量、金額、收件與配送資料，請確認無誤後再付款。'
   ]},
-  {id: 'payment', title: '付款', body: [
-    `付款方式為${payment.method}。${providerLine}信用卡資料在綠界科技的付款頁面輸入，re.O 不經手、也不保存您的卡號。`
+  {id: 'payment', title: '付款與發票', body: [
+    `付款方式為${payment.method}。${providerLine}信用卡資料在綠界科技的付款頁面輸入，re.O 不經手、也不保存您的卡號。`,
+    '本站開立電子發票。'
   ]},
   {id: 'delivery', title: '配送', body: [
     '現貨商品於付款完成後約 2～3 個工作天寄出（不含例假日），配送方式與天數見[購物須知](#/read/shop/guide)。目前只寄送台灣（本島與外島）。'
@@ -123,12 +124,12 @@ export const privacy = [
   {id: 'what', title: '蒐集的資料', body: [[
     '訂購人與收件人的姓名、手機號碼、Email。',
     '收件地址，或超商取貨門市。',
-    '訂購的商品、數量、金額與您填寫的備註。'
+    '訂購的商品、數量、金額與您填寫的備註（例如開立發票用的統一編號與抬頭）。'
   ],
   '信用卡卡號在綠界科技股份有限公司的付款頁面輸入，由綠界科技處理；我們不經手、也不保存您的卡號。'
   ]},
   {id: 'why', title: '使用目的', body: [
-    '處理訂單與付款確認、出貨與配送、客服聯繫、退換貨與退款，以及依法令保存交易紀錄。我們不會把您的資料用於上述以外的目的，也不會出售給任何人。'
+    '處理訂單與付款確認、開立發票、出貨與配送、客服聯繫、退換貨與退款，以及依法令保存交易紀錄。我們不會把您的資料用於上述以外的目的，也不會出售給任何人。'
   ]},
   {id: 'share', title: '提供給第三人', body: [
     '只在完成訂單所必要的範圍內，提供給以下對象：',

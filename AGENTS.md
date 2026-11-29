@@ -1381,7 +1381,7 @@ material pages' main photo in 9–15 s.
   發展協會 (IDDAT); the entry's outlet still reads 台北市工業發展協會 as on the old site, waiting for the owner.
 - Still 示意照片: 三創頒獎典禮, 香港理工大學 校內展, 新北市循環設計展 異百貨 (shared exhibition photos).
 
-## 匠子生活選物: verification store for ECPay (branch shop-verify, 2026-11-30; not live yet)
+## 匠子生活選物: verification store for ECPay (v1.17.0, 2026-11-30)
 - By request: a basic store that meets ECPay's credit-card review, kept apart from the main site. /shop/ (list),
   /shop/<slug>/ (8 pieces), /shop/cart/ (購物車 → 訂購資料 → 確認訂單), /shop/guide/, /returns/, /terms/, /privacy/.
 - Code: src/shop/ only (goods.js data, shopInfo.js facts + addresses, policies.js texts, cart.js, ShopSite.jsx,
@@ -1393,9 +1393,12 @@ material pages' main photo in 9–15 s.
 - Owner, 2026-11-30: goods = 匠子 lifestyle pieces; prices incl. tax, free shipping; custom work may be cancelled with a
   full refund before the design drawing starts, not after. Prices are Pinkoi list prices read 2026-11-30. Only the
   classic (no lettering) version is sold, so the legal seven-day withdrawal applies (消保法 19, refund 19-2 within 15
-  days); the custom rule is stated for quoted custom work (準則 2-2).
+  days); the custom rule is stated for quoted custom work (準則 2-2). Owner (later the same day): list as few return
+  promises as possible, so cancellation before shipping, the out-of-stock refund, e-mail confirmation and the refund
+  deadline are not written; the seven days stay in the law's words because the pieces are ready-made (only real
+  made-to-order work, e.g. lettering, could use the custom rule). Invoices: 電子發票 (統編 and 抬頭 in the order note).
 - Card payment: payment.open = false. After ECPay approval the merchant keys go on a server (never in the page) that
   builds the AioCheckOut form; until then step 03 offers 「以 Email 送出訂單」 (mailto service@re-o.co).
 - Owner, 2026-11-30 (second note): list prices stand (花器 1,280, 杯墊 480, 壁掛 1,680); 負責人 李東陽 (in the terms).
-- Waiting for the owner: invoice type (發票), the return wording added from the law, the e-mail or telephone registered
-  with ECPay, colours in stock. tests/shop.test.mjs keeps 發票 out until then.
+- Contact details: the owner submits to ECPay with the site's details as they are (service@re-o.co, +886-2-8966-5369,
+  統編 83502057). Colours in stock not yet confirmed.

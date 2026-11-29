@@ -73,7 +73,7 @@ export default function Checkout(){
      <fieldset><legend>訂購人</legend>
       <Field id="es-name" label="姓名" error={errors.name}><input {...input('name',{autoComplete:'name'})}/></Field>
       <Field id="es-mobile" label="手機" error={errors.mobile}><input {...input('mobile',{type:'tel',inputMode:'tel',autoComplete:'tel',placeholder:'0912345678'})}/></Field>
-      <Field id="es-email" label="Email" error={errors.email} hint="訂單確認會寄到這個信箱"><input {...input('email',{type:'email',autoComplete:'email'})}/></Field>
+      <Field id="es-email" label="Email" error={errors.email}><input {...input('email',{type:'email',autoComplete:'email'})}/></Field>
      </fieldset>
      <fieldset><legend>收件人</legend>
       <label className="es-check"><input type="checkbox" checked={form.same} onChange={e=>set('same',e.target.checked)}/>與訂購人相同</label>
@@ -89,7 +89,7 @@ export default function Checkout(){
      <fieldset><legend>付款方式</legend>
       <label className="es-radio is-only"><input type="radio" checked readOnly name="es-pay"/><span><strong>{payment.method}</strong><small>{providerLine}</small></span></label>
      </fieldset>
-     <Field id="es-note" label="備註（選填）"><textarea {...input('note',{rows:3,maxLength:200})}/></Field>
+     <Field id="es-note" label="備註（選填）" hint="開立電子發票。公司訂單需要統一編號，請在這裡填寫統一編號與抬頭。"><textarea {...input('note',{rows:3,maxLength:200})}/></Field>
      <div className={`es-agree${errors.agree?' is-error':''}`}>
       <label className="es-check"><input type="checkbox" id="es-agree" checked={form.agree} onChange={e=>set('agree',e.target.checked)} aria-invalid={errors.agree?true:undefined} aria-describedby={errors.agree?'es-agree-error':undefined}/>
        <span>我已閱讀並同意<a href="#/read/shop/terms" target="_blank" rel="noopener">服務條款</a>、<a href="#/read/shop/returns" target="_blank" rel="noopener">退換貨與退款政策</a>與<a href="#/read/shop/privacy" target="_blank" rel="noopener">隱私權政策</a>。</span></label>
@@ -123,7 +123,7 @@ export default function Checkout(){
      <div><dt>運費</dt><dd>免運費</dd></div>
      <div className="is-total"><dt>應付總額</dt><dd>{priceText(order.total)}</dd></div>
     </dl>
-    <p>價格以新台幣標示，已含營業稅；信用卡付款不另收手續費。</p>
+    <p>價格以新台幣標示，已含營業稅；信用卡付款不另收手續費。開立電子發票。</p>
     <p>現貨商品享有收到商品次日起七天猶豫期。<a href="#/read/shop/returns">退換貨與退款政策</a></p>
    </aside>
   </div>}

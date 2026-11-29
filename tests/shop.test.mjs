@@ -48,14 +48,16 @@ test('what ECPay asks to be shown before payment is on the store pages', () => {
 
 test('returns follow the law and the owner\'s rule for custom work', () => {
   const returns = text(policies.returns);
-  for (const words of ['《消費者保護法》第 19 條', '不需要負擔任何費用', '第 19 條之 2', '15 日內', '於收到商品七日內與我們聯絡，我們會更換同款商品', '開始繪製設計圖之前，可以取消訂單並全額退款', '客製化給付', '第 2 條第 2 款']) assert(returns.includes(words), words);
+  for (const words of ['《消費者保護法》第 19 條', '無須說明理由', '於收到商品七日內與我們聯絡，我們會更換同款商品', '開始繪製設計圖之前，可以取消訂單並全額退款', '客製化給付', '第 2 條第 2 款']) assert(returns.includes(words), words);
+  // Owner, 2026-11-30: as few promises as possible; these four are left out (the seven days stay: ready-made goods).
+  for (const words of ['出貨前取消', '缺貨', '以 Email 與您確認訂單', '15 日內']) assert(!(allPolicy + pages).includes(words), words);
   for (const words of ['一律不退', '不接受退貨', '恕不退', '拆封後不']) assert(!allPolicy.includes(words), words);
   const privacy = text(policies.privacy);
   for (const words of ['《個人資料保護法》第 3 條', '綠界科技股份有限公司', 'Google Analytics', '不會出售']) assert(privacy.includes(words), words);
-  // The representative is named in the terms (owner, 2026-11-30); invoices stay out until the owner says which kind.
+  // Owner, 2026-11-30: the representative is named in the terms; invoices are electronic.
   assert.equal(merchant.representative, '李東陽');
   assert(text(policies.terms).includes('負責人：李東陽'));
-  assert(!/發票/.test(allPolicy + pages));
+  assert(text(policies.guide).includes('開立電子發票') && text(policies.terms).includes('電子發票') && pages.includes('電子發票'));
 });
 
 test('the store stays apart from the main site and out of search results', () => {
