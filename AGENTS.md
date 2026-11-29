@@ -1396,5 +1396,6 @@ material pages' main photo in 9–15 s.
   days); the custom rule is stated for quoted custom work (準則 2-2).
 - Card payment: payment.open = false. After ECPay approval the merchant keys go on a server (never in the page) that
   builds the AioCheckOut form; until then step 03 offers 「以 Email 送出訂單」 (mailto service@re-o.co).
-- Waiting for the owner: 負責人 name, invoice type (發票), confirmation of prices and the return wording, the e-mail
-  or telephone registered with ECPay. tests/shop.test.mjs keeps 發票 and 負責人 out until then.
+- Owner, 2026-11-30 (second note): list prices stand (花器 1,280, 杯墊 480, 壁掛 1,680); 負責人 李東陽 (in the terms).
+- Waiting for the owner: invoice type (發票), the return wording added from the law, the e-mail or telephone registered
+  with ECPay, colours in stock. tests/shop.test.mjs keeps 發票 out until then.

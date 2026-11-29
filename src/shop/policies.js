@@ -12,7 +12,8 @@
 //                       保護法 第 3 條 (the buyer's rights over personal data). Ready-made goods cannot be excluded from the
 //                       seven days, so the store sells only ready-made pieces (goods.js).
 //   ECPay               交易支付服務由綠界科技股份有限公司提供; no card fee is added (會員服務規範 1140224).
-// Not written because the owner has not said: the kind of invoice (發票), the legal representative's name.
+// Owner, 2026-11-30: the representative is 李東陽; the list prices stand. Not written because the owner has not said:
+// the kind of invoice (發票).
 import {merchant, payment, providerLine, updated} from './shopInfo.js';
 
 const contact = `Email ${merchant.email}、電話 ${merchant.phone}（${merchant.hours}）`;
@@ -78,7 +79,7 @@ export const returns = [
 export const terms = [
   {id: 'scope', title: '適用範圍與賣方資訊', body: [
     '本條款適用於在 re.O 網站「匠子生活選物」頁面購買商品的交易。下單前請詳閱本條款，以及[退換貨與退款政策](#/read/shop/returns)與[隱私權政策](#/read/shop/privacy)；完成訂購，即表示您同意這些內容。',
-    [`賣方：${merchant.company}（${merchant.brand}），統一編號 ${merchant.taxId}`, `地址：${merchant.address}`, `電話：${merchant.phone}　Email：${merchant.email}`, `客服時間：${merchant.hours}`]
+    [`賣方：${merchant.company}（${merchant.brand}），統一編號 ${merchant.taxId}`, `負責人：${merchant.representative}`, `地址：${merchant.address}`, `電話：${merchant.phone}　Email：${merchant.email}`, `客服時間：${merchant.hours}`]
   ]},
   {id: 'goods', title: '商品資訊', body: [
     '商品的名稱、材質、尺寸、重量、價格與注意事項，以各商品頁所載為準。商品為手工製作，石紋與手工痕跡每件不同，照片僅供參考。'

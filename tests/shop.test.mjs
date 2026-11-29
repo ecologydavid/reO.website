@@ -13,6 +13,8 @@ const pages = ['src/shop/ShopSite.jsx', 'src/shop/Checkout.jsx'].map(read).join(
 
 test('every piece has a price, a photo for each choice and its facts; only ready-made pieces are sold', () => {
   assert.equal(goods.length, 8);
+  // Owner, 2026-11-30: the list prices stand.
+  assert.deepEqual(Object.fromEntries(goods.map(g => [g.slug, g.price])), {'re-angle': 1280, 'origami-vase': 1280, coaster: 480, tray: 580, 'card-stand': 380, 'pen-holder': 300, 'ring-stand': 220, 'wall-hook': 1680});
   assert.equal(new Set(goods.map(g => g.slug)).size, goods.length);
   for (const g of goods) {
     assert(Number.isInteger(g.price) && g.price > 0, g.slug);
@@ -50,8 +52,10 @@ test('returns follow the law and the owner\'s rule for custom work', () => {
   for (const words of ['一律不退', '不接受退貨', '恕不退', '拆封後不']) assert(!allPolicy.includes(words), words);
   const privacy = text(policies.privacy);
   for (const words of ['《個人資料保護法》第 3 條', '綠界科技股份有限公司', 'Google Analytics', '不會出售']) assert(privacy.includes(words), words);
-  // Not written until the owner says: invoices and the representative's name.
-  assert(!/發票|負責人/.test(allPolicy + pages));
+  // The representative is named in the terms (owner, 2026-11-30); invoices stay out until the owner says which kind.
+  assert.equal(merchant.representative, '李東陽');
+  assert(text(policies.terms).includes('負責人：李東陽'));
+  assert(!/發票/.test(allPolicy + pages));
 });
 
 test('the store stays apart from the main site and out of search results', () => {

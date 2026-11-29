@@ -4,7 +4,8 @@
 //
 // Sources (nothing here is invented):
 //   names, colours, styles and prices  匠子 CHANZ STUDIO on Pinkoi, read 2026-11-30 (list prices; Pinkoi's own sale
-//                                      prices are not copied). Owner, 2026-11-30: prices include tax, free shipping.
+//                                      prices are not copied). Owner, 2026-11-30: prices include tax, free shipping;
+//                                      the list prices stand (花器 1,280, 杯墊 480, 壁掛 1,680).
 //   texts, sizes, weights, notes       the migrated product pages (public/content/pages, from re-o.co/products/…);
 //                                      翻轉鏡's material, size and weight from its Pinkoi page (the old page had none).
 //   photos                             re.O's own product photos on those pages (/content/images).

@@ -11,9 +11,11 @@
 // plainly, and no card fee added for the buyer. Each of these is on the pages below.
 import {goods} from './goods.js';
 
-// The same details as the footer (SiteFooter.jsx); tests/shop.test.mjs keeps the two equal.
+// The same details as the footer (SiteFooter.jsx); tests/shop.test.mjs keeps the two equal. The representative is named
+// in the terms, as the rules for online retail contracts require (owner, 2026-11-30: 李東陽).
 export const merchant = {
   company: '或心國際設計有限公司',
+  representative: '李東陽',
   brand: 're.O',
   taxId: '83502057',
   address: '新北市板橋區實踐路93巷43弄1號1樓',
