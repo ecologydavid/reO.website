@@ -5,12 +5,15 @@
 .folio-home .brand-ledger{background:#f4f2ec;padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px);border-top:0}
 .folio-home .brand-ledger .folio-section-heading{margin-bottom:40px}
 .folio-home .brand-ledger .site-logo-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;border:0;background:none}
-.folio-home .brand-ledger .site-logo-cell{aspect-ratio:5/4;border:0;background:#fff;transition:opacity .45s ease,background .45s ease}
+.folio-home .brand-ledger .site-logo-cell{border:0;background:#fff;transition:opacity .45s ease,background .45s ease}
 .folio-home .brand-ledger .site-logo-cell.is-dark{background:var(--folio-ink)}
-.folio-home .brand-ledger .site-logo-cell>.brand-card-link{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;padding:0;border:0;background:none;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.folio-home .brand-ledger .site-logo-cell>.brand-card-link{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:100%;min-height:0;padding:0 0 12px;border:0;background:none;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .folio-home .brand-ledger .brand-card-link:focus-visible{outline:2px solid var(--folio-ink);outline-offset:3px}
-/* v1.5.0: the mark is a picture of the tile's own shape (tools/logos.py decides its size); it simply fills the tile. */
-.folio-home .brand-ledger .site-logo-cell img.brand-mark{display:block;width:100%;height:100%;max-height:none;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+/* v1.18.0: the mark is a 2:1 picture (tools/logos.py decides its size) across the tile, the partner's name under it in
+   one line of small text: the same for every tile (owner, 2026-11-30). */
+.folio-home .brand-ledger .site-logo-cell img.brand-mark{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:none;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.folio-home .brand-ledger .brand-name{display:block;padding:0 8px;font:400 12px/1.5 var(--tx-sans,inherit);letter-spacing:.04em;color:#686d65;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folio-home .brand-ledger .site-logo-cell.is-dark .brand-name{color:rgba(255,255,255,.74)}
 .folio-home .brand-ledger .site-logo-cell.is-active img.brand-mark{transform:scale(1.08)}
 /* Only the mark under the pointer stays at full strength. */
 @media(hover:hover){.folio-home .brand-ledger .site-logo-grid:has(.is-active) .site-logo-cell:not(.is-active){opacity:.32}}
@@ -29,7 +32,7 @@
 @media(max-width:600px){
  .folio-home .brand-ledger{padding-top:44px;padding-bottom:48px}
  .folio-home .brand-ledger .folio-section-heading{margin-bottom:28px}
- .folio-home .brand-ledger .site-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .folio-home .brand-ledger .site-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 }
 @media(prefers-reduced-motion:reduce){.brand-preview,.folio-home .brand-ledger .site-logo-cell,.folio-home .brand-ledger .site-logo-cell img.brand-mark{transition:none}}
 .site-brand-links{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:flex-end}

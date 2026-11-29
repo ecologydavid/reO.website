@@ -119,6 +119,8 @@ test('every partner mark has its picture, made to the one rule (tools/logos.py)'
   for (const l of logos) {
     assert.equal(l.mark?.src, `/assets/logos/${l.id}.webp`, l.id + ': run tools/logos.py');
     assert(existsSync(new URL('public' + l.mark.src, root)), l.mark.src);
-    assert.equal(l.mark.width / l.mark.height, 5 / 4);
+    assert.equal(l.mark.width / l.mark.height, 2);
+    // The name under the mark fits one line of the narrowest desktop tile: about 11 Chinese characters (Latin ≈ 0.6).
+    assert(l.label && [...l.label].reduce((n, c) => n + (c.codePointAt(0) < 0x2000 ? 0.6 : 1), 0) <= 11, l.id + ': a short name for under the mark');
   }
 });

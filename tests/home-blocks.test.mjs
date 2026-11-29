@@ -18,7 +18,7 @@ test('no two neighbouring home blocks share a ground', () => {
 
 test('a desktop block is sized from the height of the window', () => {
   assert(css.includes('--fit:calc(100svh - 72px)') && css.includes('main>section:not(.rv-hero){min-height:var(--fit)'));
-  for (const part of ['.rv-products{--rv-row:', '.rv-modes .rv-frame{aspect-ratio:auto;height:', '.rv-swatches .rv-frame{aspect-ratio:auto;height:', 'main>section.rv-process{', '.site-logo-grid{grid-template-columns:repeat(12']) assert(css.includes(part), part);
+  for (const part of ['.rv-products{--rv-row:', '.rv-modes .rv-frame{aspect-ratio:auto;height:', '.rv-swatches .rv-frame{aspect-ratio:auto;height:', 'main>section.rv-process{', '.site-logo-grid{grid-template-columns:repeat(8']) assert(css.includes(part), part);
   const home = read('src/components/Home.jsx');
   // The Process heading stands in the ring's left column on desktop, across the top on phones.
   assert(home.includes('{compact && <div className="rv-gutter">{head}</div>}') && /rv-cycle-side is-left">\s*\{head\}/.test(home));

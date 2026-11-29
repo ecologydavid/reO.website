@@ -8,6 +8,9 @@ const ordered = [...logos].sort((a, b) => { const x = priority.indexOf(a.id), y 
 // 木客's and 木田工場's marks are drawn for dark grounds, so their tiles are ink. (DCC's black and white inks print as
 // one dark shape; that is made in the file itself now.)
 const tone = { muke: 'is-dark', muteam: 'is-dark' };
+// v1.18.0 (owner, 2026-11-30: "規格一致，然後閱讀清晰，三秒內就能看出這是哪間廠商"): eight tiles to a row on desktop, each
+// mark as large as its part of the tile allows (small print inside marks left out, tools/logos.py), and the partner's
+// short name (`label`) under every mark, so an emblem without words is known at a glance too.
 // v1.5.0 (owner, 2026-11-26): every mark is a picture made by tools/logos.py to ONE rule (background off, trimmed,
 // sized by area, centred on a canvas of the tile's shape). The tile shows that canvas whole; nothing here or in the
 // stylesheet sizes a mark. A new partner: add it to logo-wall.json and run the script.
@@ -54,11 +57,11 @@ export default function LogoWall() {
         <div className="folio-section-heading"><h2>與品牌共創，<br /><span style={{ whiteSpace: 'nowrap' }}>值得留下的作品。</span></h2><p>企業委製、品牌合作與授權設計案例。</p></div>
         <div className="site-logo-grid" onPointerMove={e => { if (mouse(e) && motion.current.on) aim(e.clientX, e.clientY) }} onPointerLeave={e => { if (mouse(e)) hide() }}>
             {ordered.map(logo => <article className={`site-logo-cell brand-card ${tone[logo.id] || ''}${active === logo.id ? ' is-active' : ''}`} key={logo.id}>
-                {!logo.href ? <span className="brand-card-link"><img className="brand-mark" src={logo.mark.src} alt={logo.name} width={logo.mark.width} height={logo.mark.height} loading="lazy" decoding="async" /></span> : <a className="brand-card-link" href={logo.href}
+                {!logo.href ? <span className="brand-card-link"><img className="brand-mark" src={logo.mark.src} alt="" width={logo.mark.width} height={logo.mark.height} loading="lazy" decoding="async" /><span className="brand-name">{logo.label}</span></span> : <a className="brand-card-link" href={logo.href}
                     onPointerEnter={e => { if (mouse(e)) show(logo, e.clientX, e.clientY) }}
                     onFocus={e => { if (!e.currentTarget.matches(':focus-visible')) return; const b = e.currentTarget.getBoundingClientRect(); show(logo, b.right - 12, b.top + b.height / 2) }}
                     onBlur={hide}>
-                    <img className="brand-mark" src={logo.mark.src} alt={logo.name} width={logo.mark.width} height={logo.mark.height} loading="lazy" decoding="async" /><span className="sr-only">：{logo.project?.split('｜')[0] || '合作案例'}</span>
+                    <img className="brand-mark" src={logo.mark.src} alt="" width={logo.mark.width} height={logo.mark.height} loading="lazy" decoding="async" /><span className="brand-name">{logo.label}</span><span className="sr-only">：{logo.project?.split('｜')[0] || '合作案例'}</span>
                 </a>}
             </article>)}
         </div>

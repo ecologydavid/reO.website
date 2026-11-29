@@ -113,10 +113,11 @@
  .folio-home.tx.rv-home .shop-items{max-width:calc((var(--fit) - 2*var(--pad))*1.5)}
  .folio-home.tx.rv-home .shop-actions{margin-top:0}
 }
+/* v1.18.0 (owner, 2026-11-30): partners are read before they are fitted. Eight marks to a row with the name under each,
+   so this block is taller than one screen; until v1.17 twelve to a row were squeezed into the window's height and the
+   lettering in many marks could not be read. */
 @media(min-width:1280px) and (min-height:640px){
- .folio-home.tx.rv-home .brand-ledger{--wall:calc(var(--fit) - 2*var(--pad) - 150px)}
- .folio-home.tx.rv-home .brand-ledger .site-logo-grid{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(64px,calc((var(--wall) - 40px)/5),calc((91.66vw - 110px)/15))}
- .folio-home.tx.rv-home .brand-ledger .site-logo-cell{aspect-ratio:auto;height:100%}
+ .folio-home.tx.rv-home .brand-ledger .site-logo-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
 }
 @media(max-width:1100px){
  .folio-home.tx.rv-home main>section:not(.rv-hero){padding-top:clamp(56px,9vw,88px);padding-bottom:clamp(56px,9vw,88px)}

@@ -1406,3 +1406,14 @@ material pages' main photo in 9–15 s.
 - Owner, 2026-11-30 (second note): list prices stand (花器 1,280, 杯墊 480, 壁掛 1,680); 負責人 李東陽 (in the terms).
 - Contact details: the owner submits to ECPay with the site's details as they are (service@re-o.co, +886-2-8966-5369,
   統編 83502057). Colours in stock not yet confirmed.
+
+## Partner wall: larger marks, small print out, a name under each (v1.18.0, 2026-11-30, by request)
+- Owner: "規格一致，然後閱讀清晰，三秒內就能看出這是哪間廠商" (marks too small, many with small lettering, some upright).
+- tools/logos.py: each mark fills a 2:1 box (88% × 78% of a 640 × 320 canvas) unless it would cover more than 40% of
+  the canvas; light weight correction (±8%). Small print inside marks (English subtitles, slogans, a badge beside the
+  name) is left out with `image.bounds` (a line at the top or bottom) or `image.erase` (beside the emblem, source pixels);
+  emblems and main names are never changed. 26 marks were trimmed this way (see logo-wall.json).
+- Every entry has `label`, the short name shown under its mark (one line; tests/geo.test.mjs limits its width). The
+  picture is then decorative (alt=""); the name is the text.
+- The wall: eight tiles to a row from 1280px (6 / 4 / 2 below), tile = mark + name. The block is now taller than one
+  screen (about 1.3 screens at 1440 × 900): legibility comes first here (home-fit.css no longer squeezes 12 a row).
