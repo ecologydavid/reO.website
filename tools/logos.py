@@ -13,15 +13,19 @@
 #      from the picture's border) is removed and antialiased edges are un-mixed from it, so no white or grey fringe is
 #      left. `image.matteMode: "monochrome"` (DCC: black and white ink on a red field) keeps the ink as one dark shape.
 #   2. Trimmed to the ink itself (inside `image.bounds` when the source holds more than the mark).
-#   3. As large as the box allows (v1.18.0, owner 2026-11-30: "再大一點讓文字清晰……三秒內就能看出這是哪間廠商"): each mark
-#      is fitted into the box (88% × 78% of the canvas), so a long wordmark runs the full width and an upright or
-#      square mark the full height. Only a mark that would then be much heavier than the rest (a short, wide block
-#      such as 日月光 or BIG DATA) is brought back to AREA_MAX. A light correction for weight follows: thin lines or
-#      small lettering up to 8% larger, a solid block up to 8% smaller, always inside the box.
-#      (Until v1.17: every mark had the same area and long wordmarks stopped at 68% of the tile, which left the small
-#      lettering in them unreadable.)
-#   4. Centred on a transparent 2:1 canvas, 640 × 320: the mark's part of the tile, above the partner's name (the
-#      name is text in LogoWall.jsx). The tile shows the canvas whole, so the size is decided here and nowhere else.
+#   3. Sized by AREA, not by its box: every mark covers the same area of the tile, so a square emblem and a long
+#      wordmark carry the same visual weight (width = √(area × ratio), height = √(area ÷ ratio)).
+#      Then two corrections:
+#        - weight: a mark of thin lines or small lettering reads lighter than a solid block of the same area, so it
+#          is drawn up to 18% larger and a solid block up to 12% smaller (from the share of its box that is ink);
+#        - limits: never wider than 82% of the tile or taller than 56% of it (very long wordmarks meet the width limit).
+#   4. Centred on a transparent 5:4 canvas (the tile's shape), 640 × 512, saved as public/assets/logos/<id>.webp.
+#      The tile shows the canvas whole, so the size is decided here and nowhere else.
+#
+# Size, owner 2026-11-30: first "再大一點讓文字清晰……三秒內就能看出這是哪間廠商" (v1.18.0 filled a 2:1 box, eight tiles to
+# a row with the name under each), then "太大太醜了，一樣置中排列就好，不要下方的小文字" (v1.18.1): back to the centred
+# 5:4 tiles, twelve to a row, no names, with each mark somewhat larger than until v1.17 (a square one 46% of the
+# tile's height, was 39%; limits 82% / 56%, were 68% / 46%) and the small print below left out.
 #
 # Small print inside a mark (an English subtitle, a slogan, a ring of tiny letters beside the name) cannot be read on
 # the wall and only makes the name smaller, so it is left out (owner, 2026-11-30): `bounds` crops it off when it is a
@@ -45,10 +49,10 @@ from PIL import Image, ImageDraw
 root = Path(__file__).resolve().parents[1]
 data_file = root / 'src/data/logo-wall.json'
 out_dir = root / 'public/assets/logos'
-CANVAS = (640, 320)                      # 2:1, the mark's part of the tile; about 3 times the largest tile on screen
-BOX_W, BOX_H = 0.88 * CANVAS[0], 0.78 * CANVAS[1]
-AREA_MAX = 0.40 * CANVAS[0] * CANVAS[1]  # a mark covers at most 40% of the canvas (a square one fills the height)
-INK = 0.28                               # the share of ink in its box at which no weight correction is made
+CANVAS = (640, 512)                      # 5:4, the tile's shape; about 2.8 times the largest tile on screen
+AREA = (0.46 * CANVAS[1]) ** 2           # a square mark is 46% of the tile's height
+MAX_W, MAX_H = 0.82 * CANVAS[0], 0.56 * CANVAS[1]
+INK = 0.28                               # the share of ink in its box at which a mark is drawn at exactly AREA
 
 def plate(rgb):
     """The background colour: the commonest colour along the picture's border."""
@@ -104,19 +108,17 @@ def make(logo):
     art = art[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1]
     h, w = art.shape[:2]
     ratio, ink = w / h, float(art[..., 3].mean() / 255)
-    weight = min(1.08, max(0.92, (INK / max(ink, 0.02)) ** 0.2))
-    scale = min(BOX_W / w, BOX_H / h)
-    scale *= min(1, (AREA_MAX / (w * h * scale * scale)) ** 0.5)
-    scale = min(scale * weight, BOX_W / w, BOX_H / h)
-    fit = scale < min(BOX_W / w, BOX_H / h) * 0.999
-    tw, th = max(1, round(w * scale)), max(1, round(h * scale))
+    weight = min(1.18, max(0.88, (INK / max(ink, 0.02)) ** 0.25))
+    tw, th = (AREA * ratio) ** 0.5 * weight, (AREA / ratio) ** 0.5 * weight
+    fit = min(1, MAX_W / tw, MAX_H / th)
+    tw, th = max(1, round(tw * fit)), max(1, round(th * fit))
     mark = Image.fromarray(art, 'RGBA').resize((tw, th), Image.LANCZOS)
     canvas = Image.new('RGBA', CANVAS, (0, 0, 0, 0))
     canvas.alpha_composite(mark, ((CANVAS[0] - tw) // 2, (CANVAS[1] - th) // 2))
     out_dir.mkdir(parents=True, exist_ok=True)
     canvas.save(out_dir / f"{logo['id']}.webp", 'WEBP', quality=92, method=6, exact=False)
     logo['mark'] = {'src': f"/assets/logos/{logo['id']}.webp", 'width': CANVAS[0], 'height': CANVAS[1]}
-    return {'id': logo['id'], 'source': (w, h), 'drawn': (tw, th), 'ratio': ratio, 'ink': ink, 'weight': weight, 'limited': fit, 'enlarged': tw / w}, canvas
+    return {'id': logo['id'], 'source': (w, h), 'drawn': (tw, th), 'ratio': ratio, 'ink': ink, 'weight': weight, 'limited': fit < 1, 'enlarged': tw / w}, canvas
 
 only = set(sys.argv[1:])
 logos = json.loads(data_file.read_text(encoding='utf8'))
@@ -124,18 +126,18 @@ made = [(logo, *make(logo)) for logo in logos if not only or logo['id'] in only]
 raw = data_file.read_text(encoding='utf8')
 data_file.write_text(json.dumps(logos, ensure_ascii=False, indent=2 if raw.startswith('[\n') else None, separators=None if raw.startswith('[\n') else (',', ':')) + ('\n' if raw.endswith('\n') else ''), encoding='utf8')
 
-# A sheet to look at: every mark on its tile (white, or ink for marks drawn in white), in the wall's eight columns,
-# at about the size a 1440px-wide screen shows it.
+# A sheet to look at: every mark on its tile (white, or ink for marks drawn in white), in the wall's twelve columns,
+# at about the size a 1840px-wide screen shows it.
 dark = {'muke', 'muteam'}
 cell = (CANVAS[0] // 4, CANVAS[1] // 4)
-sheet = Image.new('RGB', (8 * (cell[0] + 8) + 8, ((len(made) + 7) // 8) * (cell[1] + 8) + 8), '#f4f2ec')
+sheet = Image.new('RGB', (12 * (cell[0] + 8) + 8, ((len(made) + 11) // 12) * (cell[1] + 8) + 8), '#f4f2ec')
 for i, (logo, info, canvas) in enumerate(made):
     tile = Image.new('RGBA', CANVAS, '#1f2320' if logo['id'] in dark else '#ffffff')
     tile.alpha_composite(canvas)
-    sheet.paste(tile.convert('RGB').resize(cell, Image.LANCZOS), (8 + (i % 8) * (cell[0] + 8), 8 + (i // 8) * (cell[1] + 8)))
+    sheet.paste(tile.convert('RGB').resize(cell, Image.LANCZOS), (8 + (i % 12) * (cell[0] + 8), 8 + (i // 12) * (cell[1] + 8)))
 (root / '.cache').mkdir(exist_ok=True)
 sheet.save(root / '.cache/logos-sheet.png')
 for logo, info, _ in made:
-    note = ('  held to the area limit' if info['limited'] else '') + (f"  ENLARGED ×{info['enlarged']:.2f}: ask for a larger file" if info['enlarged'] > 1.15 else '')
+    note = ('  at the size limit' if info['limited'] else '') + (f"  ENLARGED ×{info['enlarged']:.2f}: ask for a larger file" if info['enlarged'] > 1.15 else '')
     print(f"{info['id']:<16} source {info['source'][0]:>4}×{info['source'][1]:<4} ratio {info['ratio']:>5.2f}  ink {info['ink']:.2f}  weight ×{info['weight']:.2f}  drawn {info['drawn'][0]}×{info['drawn'][1]}{note}")
 print(f"{len(made)} marks → {out_dir.relative_to(root)}; sheet: .cache/logos-sheet.png")

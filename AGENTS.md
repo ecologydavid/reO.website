@@ -1417,3 +1417,13 @@ material pages' main photo in 9–15 s.
   picture is then decorative (alt=""); the name is the text.
 - The wall: eight tiles to a row from 1280px (6 / 4 / 2 below), tile = mark + name. The block is now taller than one
   screen (about 1.3 screens at 1440 × 900): legibility comes first here (home-fit.css no longer squeezes 12 a row).
+
+## Partner wall back to the centred grid, marks only (v1.18.1, 2026-11-30, by request)
+- Owner on v1.18.0: "現在得太大太醜了!! 一樣置中排列就好，然後不要下方的小文字，單純logo牆就好".
+- Superseded from v1.18.0: the 2:1 box, the names under the marks (`label` removed from logo-wall.json) and the eight
+  large tiles. Back as before (v1.17): 5:4 tiles, mark centred, twelve to a row inside one screen (home-fit.css),
+  8 / 6 / 4 / 3 below, alt = the partner's name. Do not add names or captions under the marks again unasked.
+- Kept from v1.18.0: the small print left out of 26 marks (`bounds` / `erase`).
+- tools/logos.py sizes by area again (equal visual weight), a little larger than v1.17: a square mark 46% of the tile's
+  height (was 39%), limits 82% wide / 56% high (were 68% / 46%). Six sources are small and drawn enlarged
+  (golden-horse, hccepb, settour, ftis and others the script lists): ask the partners for larger files.
