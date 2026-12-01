@@ -1446,3 +1446,12 @@ material pages' main photo in 9–15 s.
 - Q15 links to the official social innovation registry and Buying Power mechanism. Q16 records an eco-label application
   in progress and asks buyers to specify the certifications, reports or ratings they need. The four group figures use
   real re.O photographs, with subject captions.
+
+## Reframed case covers (2026-12-02)
+- The owner flagged visible stretched edges. Pinkoi (202361_230601_43.jpg), Delta dragon boat (2022817_220822_84.jpg),
+  樂玻璃底座 (IMG_6047.jpg), 客家音符比賽獎杯 (IMG_4289.JPG), and 台達木橫擔退休獎盃 (20211014匠子作品拍攝_211014_115.jpg)
+  use square crops from the owner's original photographs. 王金花 (d5db1cb71cd8999595.webp), 金門戰地音箱
+  (831eba2ad44c1f8d53.webp), 台電煤灰衛浴組 (5acf85ca90f66bc44e.webp, cropping off the lower-left wordmark), and
+  再生大理石擴香基座 (case-jsl-diffuser.webp) use clean square crops from their original photographs.
+- For 國家永續發展獎 and 約翰走路, the narrow extensions continue the original backdrop and paper, preserving the
+  product and lettering. The eleven new cover addresses and the small copies are in case-photos.json and case-cards.json.
