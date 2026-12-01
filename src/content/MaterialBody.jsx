@@ -4,6 +4,7 @@ import {small,half,third} from '../components/site/responsive.js';
 import {Held} from '../components/site/Statement.jsx';
 import {notes} from './materialNotes.js';
 import {photos,stepPhotos} from './materialPhotos.js';
+import {brandName} from '../brand.js';
 import './material-body.css';
 // The reading part of a material page. v1.13.0 made it a reference entry (file, the studio's three steps, background
 // with sources); the owner then found it read as text with the photographs set apart below. v1.14.0 (2026-11-28)
@@ -33,14 +34,14 @@ export default function MaterialBody({slug,onOpen}){
   <section className={`mb-lead${p.lead?'':' is-text'}`} aria-labelledby="mb-file" data-reveal>
    {p.lead&&<Photo image={p.lead} onOpen={onOpen}/>}
    <div className="mb-lead-text">
-    <Head en="Material file" id="mb-file">re.O 的{name}</Head>
+    <Head en="Material file" id="mb-file">{brandName}的{name}</Head>
     <p className="mb-about"><Held text={n.about} max={20} hold="mb-hold"/></p>
     <dl className="mb-table">{n.file.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
    </div>
   </section>
 
   <section className="mb-process" aria-labelledby="mb-steps" data-reveal>
-   <div className="mb-process-top"><Head en="From waste to material" id="mb-steps">從廢料到材料</Head><p className="mb-by">以下三個步驟為 re.O 工作室的說明。</p></div>
+   <div className="mb-process-top"><Head en="From waste to material" id="mb-steps">從廢料到材料</Head><p className="mb-by">以下三個步驟為 {brandName}工作室的說明。</p></div>
    <ol className="mb-steps">{n.steps.map((s,i)=><li key={s.title}>
     <img src={stepPhotos[slug][i]} alt={`${name}：${s.title}，${s.sub}`} width="300" height="300" loading="lazy"/>
     <div><span className="mb-num" aria-hidden="true">{pad(i+1)}</span><h3>{s.title}<em>{s.sub}</em></h3><p>{s.text}</p></div>
@@ -54,7 +55,7 @@ export default function MaterialBody({slug,onOpen}){
      <dt><span aria-hidden="true">Q{i+1}</span>{f.q}</dt>
      <dd>{f.a.map((text,k)=><p key={k}>{text}{k===f.a.length-1&&(f.sources||[]).map(s=><sup key={s.url}><a href={`#mb-source-${ref(s)}`} aria-label={`資料來源 ${ref(s)}`}>{ref(s)}</a></sup>)}</p>)}</dd>
     </div>)}</dl>
-    {!!sources.length&&<div className="mb-sources"><h3>資料來源</h3><ol>{sources.map((s,i)=><li key={s.url} id={`mb-source-${i+1}`}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>{s.year&&<span>{s.year}</span>}</li>)}</ol><p>背景知識整理自上列公開資料，數字以各來源標示的年度為準；與 re.O 的製程說明分開標示。</p></div>}
+    {!!sources.length&&<div className="mb-sources"><h3>資料來源</h3><ol>{sources.map((s,i)=><li key={s.url} id={`mb-source-${i+1}`}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>{s.year&&<span>{s.year}</span>}</li>)}</ol><p>背景知識依上列公開資料整理，數字以各來源標示的年度為準。{brandName}的製程另見「從廢料到材料」。</p></div>}
    </div>
   </section>}
 

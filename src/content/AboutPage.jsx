@@ -4,6 +4,7 @@ import {small,half,third} from '../components/site/responsive.js';
 import {Button,ArrowLink} from '../components/site/ui.jsx';
 import {setPageMeta} from '../seo.js';
 import {written} from './pageMeta.js';
+import {aboutLabel,brandName,brandIntro,retailBrandNote} from '../brand.js';
 import {record,kinds} from './record.js';
 import './pages.css';
 // About, awards and contact share one page: contact details first, then the studio told in photographs,
@@ -64,7 +65,7 @@ function focusRecord(sectionId,behavior='instant'){
 }
 export default function AboutPage({focus}){
  const root=useRef(null);
- useEffect(()=>{setPageMeta({...written['#/read/pages/about'],trail:[['首頁','#/'],['關於 re.O','#/read/pages/about']],canonical:'#/read/pages/about'});const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08});root.current.querySelectorAll('[data-reveal]').forEach(e=>observer.observe(e));return()=>observer.disconnect()},[]);
+ useEffect(()=>{setPageMeta({...written['#/read/pages/about'],trail:[['首頁','#/'],[aboutLabel,'#/read/pages/about']],canonical:'#/read/pages/about'});const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08});root.current.querySelectorAll('[data-reveal]').forEach(e=>observer.observe(e));return()=>observer.disconnect()},[]);
  useEffect(()=>{
   if(!focus)return;
   let frame;
@@ -74,13 +75,13 @@ export default function AboutPage({focus}){
   return()=>{cancelAnimationFrame(frame);window.removeEventListener('route-revisit',position)};
  },[focus]);
  return <main className="pg pg-about" ref={root}>
-  <div className="folio-gutter"><nav className="content-breadcrumb" aria-label="麵包屑"><a href="#/">首頁</a><span>/</span><span>關於 re.O</span></nav></div>
+  <div className="folio-gutter"><nav className="content-breadcrumb" aria-label="麵包屑"><a href="#/">首頁</a><span>/</span><span>{aboutLabel}</span></nav></div>
   {/* v1.11.0 (owner, 2026-11-28): the studio photograph lies under the opening words instead of taking a block of its
       own below them. It is darkened towards the text side so the white words read easily; the contact panel stays a
       light sheet with dark type. */}
   <header className="pg-top pg-top-photo folio-gutter" id="about-contact">
    <img className="pg-ground" src={img('8adb10dc0ad1b38e8f')} {...small({src:img('8adb10dc0ad1b38e8f'),width:1440})} alt="職人手中灑落的再生材料粉末" width="1440" height="960" fetchPriority="high"/>
-   <div className="pg-title"><p className="content-display" aria-hidden="true">Studio</p><h1>關於 re.O</h1>{/* v1.4.1: who re.O is and how 匠子 relates to it, in the owner's approved wording (2026-11-26). */}<Statement text="re.O（或心國際設計有限公司）以再生材質為企業、機關與賽事設計製作獎盃與禮贈品。匠子 CHANZ STUDIO 是 re.O 的自有生活品牌，在 Pinkoi 販售。以再生材質開發為起點，整合品牌語彙、立體建模、排版、灌模與工作室組裝。"/></div>
+   <div className="pg-title"><p className="content-display" aria-hidden="true">Studio</p><h1>{aboutLabel}</h1><Statement text={brandIntro}/></div>
    <div className="pg-contact">
     <dl>{contact.map(([en,label,value])=><div key={en}><dt><span>{en}</span>{label}</dt><dd>{value}</dd></div>)}</dl>
     <div className="pg-actions"><Button href="mailto:service@re-o.co">寄信洽詢</Button><Button variant="ghost" href="tel:+886289665369">來電預約</Button><Button variant="ghost" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer">地圖導航</Button></div>
@@ -91,12 +92,13 @@ export default function AboutPage({focus}){
       designer (TISDC talk deck 2026, 東森新聞 2019), the two Golden Pin awards and the talks listed in the record below.
       The portrait is the owner's own. A fuller biography waits for the owner's text. */}
   <section className="pg-founder folio-gutter" id="about-founder" aria-labelledby="pg-founder-title">
-   <figure data-reveal><img src="/assets/founder-dong-profile.webp" alt="re.O 創辦人李東陽的側面肖像" width="900" height="900" loading="lazy"/></figure>
+   <figure data-reveal><img src="/assets/founder-dong-profile.webp" alt={`${brandName}創辦人李東陽的側面肖像`} width="900" height="900" loading="lazy"/></figure>
    <div data-reveal>
     <p className="pg-kicker"><span>01</span>Founder</p>
     <h2 id="pg-founder-title">李東陽<span lang="en">Dong</span></h2>
     <p className="pg-founder-role">或心國際設計有限公司 負責人・設計師</p>
-    <p>李東陽以回收石材為起點，帶領 re.O 研發再生材質，把企業與產業的廢料重新設計成獎盃、禮贈品與生活物件；也以匠子 CHANZ STUDIO 發表自有設計系列。</p>
+    <p>李東陽以回收石材為起點，帶領 {brandName}研發再生材質，把企業與產業的廢料重新設計成獎盃、禮贈品與生活物件。</p>
+    <p>{retailBrandNote}</p>
     <dl>
      <div><dt>設計獲獎</dt><dd>金點設計獎：摺紙花器花瓶組（2019）、積木文具收納組（2018）</dd></div>
      <div><dt>講座分享</dt><dd>TISDC 校園循環經濟講座「從實踐到未來：永續設計」（2025–2026）</dd></div>
@@ -107,7 +109,7 @@ export default function AboutPage({focus}){
   </section>
 
   <section className="pg-studio" aria-labelledby="pg-studio-title">
-   <div className="pg-split folio-gutter" data-reveal><p className="pg-kicker"><span>02</span>Material · Design · Making</p><div><h2 id="pg-studio-title">材料、設計、製造。</h2><p>re.O 獨家研發再生材質，將廢料重新再利用。從品牌語彙設計、立體建模到文字排版，透過灌模製造與工作室組裝，把關每一步過程。</p></div></div>
+   <div className="pg-split folio-gutter" data-reveal><p className="pg-kicker"><span>02</span>Material · Design · Making</p><div><h2 id="pg-studio-title">材料、設計、製造。</h2><p>{brandName}獨家研發再生材質，將廢料重新再利用。從品牌語彙設計、立體建模到文字排版，透過灌模製造與工作室組裝，把關每一步過程。</p></div></div>
    <div className="pg-reel" aria-label="工作室照片"><ul>{[...studio,...studio].map(([id,alt],i)=><li key={i} className={i%studio.length%2?'is-low':undefined} aria-hidden={i>=studio.length||undefined}><img src={img(id)} {...small({src:img(id),width:1440},third)} alt={i<studio.length?alt:''} width="1440" height="1440" loading="lazy"/></li>)}</ul></div>
   </section>
 

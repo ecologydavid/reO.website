@@ -1,3 +1,5 @@
+import {aboutLabel, brandName} from '../../brand.js';
+
 // Six groups: the bar links to each landing page; the menu overlay shows every destination on one page.
 // Standard (公版) and custom (客製化) trophies are separate groups; deeper filters live on the library pages.
 // v52 (owner, 2026-11-09): 客製化獎盃 is renamed 品牌訂製 (same page and links); 禮贈品訂製 (formerly 生活設計商品)
@@ -27,7 +29,7 @@ export const navigation = [
     { id: 'gifts', menu: [['禮贈品訂製流程', '#/explore/products', '品牌禮贈、器物與 IP聯名設計'], ...giftWorks], label: '禮贈品訂製', short: '禮贈品訂製', en: 'Gifts', href: '#/explore/products', match: ['#/explore/products'], image: '/content/images/5239c1559eb6e8363c.webp', links: [] },
     { id: 'cases', menu: [['全部合作案例', '#/explore/cases', '企業獎盃、品牌禮贈與 IP 聯名'], ['合作品牌牆', '#/brands', '依委製與合作關係展示']], label: '企業與IP案例', short: '合作案例', en: 'Works', href: '#/explore/cases', match: ['#/explore/cases'], image: '/assets/case-ase.webp', links: [['合作品牌牆', '#/brands']] },
     { id: 'materials', menu: [['九種循環材料', '#/explore/materials', '從回收原材到可用的材質'], ['再生大理石', '#/read/pages/material-recycled-marble', '石材邊料研磨再生'], ['工藝與工作室文章', '#/explore/journal', '材料試驗與製程紀錄']], label: '材料與工藝', short: '循環材料', en: 'Materials', href: '#/explore/materials', match: ['#/explore/materials', '#/explore/journal', '#/read/pages/material', '#/read/pages/glass', '#/read/pages/coffee-waste', '#/read/pages/wooden-beam', '#/read/pages/reservoir-silt', '#/read/pages/fly-ash', '#/read/pages/wood-', '#/read/pages/incineration', '#/read/blog'], image: '/content/images/4c8f7e6331677eaa2e.webp', links: [['再生大理石', '#/read/pages/material-recycled-marble'], ['工藝與工作室文章', '#/explore/journal']] },
-    { id: 'about', menu: [['品牌與創辦人', '#/read/pages/about', '理念、聯絡方式與工作室'], ['設計講座與產業報導', '#/read/pages/awards', '獲獎、展覽與媒體紀錄'], ['匠子 CHANZ STUDIO', '#/read/pages/chanz-studio', '同一個工作室的設計品牌']], label: '關於 re.O', short: '關於 re.O', en: 'Studio', href: '#/read/pages/about', match: ['#/read/pages/about', '#/read/pages/awards', '#/explore/about', '#/read/pages/contact', '#/read/pages/chanz-studio'], image: '/content/images/8adb10dc0ad1b38e8f.webp', links: [['設計講座與產業報導', '#/read/pages/awards'], ['匠子 CHANZ STUDIO', '#/read/pages/chanz-studio']] }
+    { id: 'about', menu: [['品牌與創辦人', '#/read/pages/about', '理念、聯絡方式與工作室'], ['設計講座與產業報導', '#/read/pages/awards', '獲獎、展覽與媒體紀錄'], ['匠子 CHANZ STUDIO', '#/read/pages/chanz-studio', '或心國際設計旗下生活品牌']], label: aboutLabel, short: aboutLabel, en: 'Studio', href: '#/read/pages/about', match: ['#/read/pages/about', '#/read/pages/awards', '#/explore/about', '#/read/pages/contact', '#/read/pages/chanz-studio'], image: '/content/images/8adb10dc0ad1b38e8f.webp', links: [['設計講座與產業報導', '#/read/pages/awards'], ['匠子 CHANZ STUDIO', '#/read/pages/chanz-studio']] }
 ];
 // 服務指南: the home of the FAQ, the procurement guide (v1.16.0) and the shipping policy.
 export const supportLinks = [['常見問題', '#/read/pages/faq'], ['採購指南', '#/read/pages/procurement-guide'], ['運送說明', '#/read/about/delivery-policy']];
@@ -38,7 +40,7 @@ export const categoryInfo = {
     cases: { label: '企業與IP案例', title: '每件作品，都有它的出發點。', intro: '從企業回收材料、品牌識別，到授權生活設計，閱讀完整的合作故事。' },
     materials: { label: '循環材料', title: '材料的下一站。', intro: '從回收原材的特性出發，探索設計與製造的可能。' },
     journal: { label: '設計與工藝', title: '從試驗，到成形。', intro: '走進工作室，閱讀材料試驗、立體設計與手作製程。' },
-    about: { label: '關於 re.O', title: '以設計，延續材料的生命。', intro: '認識或心、匠子，以及作品背後的理念與專業足跡。' },
+    about: { label: aboutLabel, title: '以設計，延續材料的生命。', intro: `認識 ${brandName}、匠子，以及作品背後的理念與專業足跡。` },
     support: { label: '服務指南', title: '讓每一步，都更清楚。', intro: '訂製流程、校稿與運送，開始合作前的實用資訊。' }
 };
 export function contentHref(url) { try { return '#/read/' + decodeURIComponent(new URL(url, 'https://www.re-o.co').pathname.replace(/^\//, '')) } catch { return '#/explore/cases' } }

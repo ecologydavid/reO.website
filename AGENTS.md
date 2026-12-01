@@ -1427,3 +1427,22 @@ material pages' main photo in 9–15 s.
 - tools/logos.py sizes by area again (equal visual weight), a little larger than v1.17: a square mark 46% of the tile's
   height (was 39%), limits 82% wide / 56% high (were 68% / 46%). Six sources are small and drawn enlarged
   (golden-horse, hccepb, settour, ftis and others the script lists): ask the partners for larger files.
+
+## re.O 禮優 (v1.19.0, 2026-12-01, owner-approved wording)
+- src/brand.js holds the public brand name, homepage title and full introduction. Use the introduction on home,
+  About, homepage metadata and llms.txt. The legal company is 或心國際設計有限公司, which also owns 匠子 CHANZ STUDIO.
+- The animated logo and historical project credits keep their original artwork and wording. Navigation, the footer,
+  current service copy, and search and social metadata use the public brand name. Existing domains and addresses stay.
+- index.html and the generated pages tie Organization, WebSite and Brand to stable IDs, with existing names as
+  aliases. Brand references in Product and provider references in Service point to these nodes.
+- The homepage leads with 廢料循環 and explains how existing recycled materials and suitable client by-products can be
+  made into custom trophies and corporate gifts. Keep the wordmark case `re.O` in site copy, including case credits.
+  Preserve technical identifiers and official artwork as supplied.
+
+## 採購指南的 16 題（2026-12-01）
+- The owner's shared guide specifies the four groups, the 16 public questions and the example schedule for 100 custom
+  pieces. See ProcurementPage.jsx. Its Q03–Q11 supply the order minimums, discount, plaque files, deposit, final
+  payment and lead times. The 58 working days are an estimate for the example. The numbered questions have deep links.
+- Q15 links to the official social innovation registry and Buying Power mechanism. Q16 records an eco-label application
+  in progress and asks buyers to specify the certifications, reports or ratings they need. The four group figures use
+  real re.O photographs, with subject captions.

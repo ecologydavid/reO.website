@@ -11,6 +11,8 @@ import { materials } from './site/materials.js';
 import GoldDust from './GoldDust.jsx';
 import ClassicTab from './site/ClassicTab.jsx';
 import { setPageMeta } from '../seo.js';
+import { brandIntro, brandName } from '../brand.js';
+import Statement from './site/Statement.jsx';
 import { Arrow, ArrowLink, Button, SectionHead, Frame, ActionIcon } from './site/ui.jsx';
 import './hero-v64.css';
 import './home.css';
@@ -24,8 +26,8 @@ const sequence = [
   { label: '石材切割', line: '大理石原塊切割後，留下破碎邊角料。', src: '/content/images/28a451782e04bc72f1.webp', alt: '切割機正在切割大理石原塊', width: 1440, height: 960 },
   { label: '廢棄回收', line: '回收邊角料，重新成為材料來源。', src: '/content/images/4c8f7e6331677eaa2e.webp', alt: '回收的大理石加工邊角料', width: 810, height: 1440 },
   { label: '破碎研磨', line: '破碎、粉碎、研磨成統一粉末。', src: '/content/images/f7cf2451cb151f0457.webp', alt: '破碎後的大理石邊料', width: 1440, height: 1440 },
-  { label: '比例調配', line: '經材質實驗與比例優化，與樹脂調和。', src: '/content/images/002e36c018ceece1c4.webp', alt: 're.O 工作室的材料調配容器', width: 1440, height: 1080 },
-  { label: '真空脫泡', line: '真空除泡，去除氣泡孔洞。', src: '/content/images/70c8dcab73d64c4d81.webp', alt: 're.O 工作室的真空脫氣設備', width: 1440, height: 1080 },
+  { label: '比例調配', line: '經材質實驗與比例優化，與樹脂調和。', src: '/content/images/002e36c018ceece1c4.webp', alt: `${brandName}工作室的材料調配容器`, width: 1440, height: 1080 },
+  { label: '真空脫泡', line: '真空除泡，去除氣泡孔洞。', src: '/content/images/70c8dcab73d64c4d81.webp', alt: `${brandName}工作室的真空脫氣設備`, width: 1440, height: 1080 },
   { label: '灌注成型', line: '以矽膠模具灌注成形。', src: '/content/images/0b9cc353f2982e96ef.webp', alt: '成排的灌注模具', width: 1440, height: 1440 },
   { label: '品質檢驗', line: '逐件挑選排除氣孔、白點、刮痕。', src: '/content/images/eaa0be28bf809c8400.webp', alt: 'B 款獎盃再生大理石構件與木質盃身的表面細節', width: 1317, height: 988 },
   { label: '異材結合', line: '結合各式異材，完成作品。', src: '/content/images/e8b500fc458fa120e4.webp', alt: 'B 款獎盃 木客微光 × 匠子 × re.O 完成品', width: 1440, height: 1080, top: true }
@@ -41,14 +43,14 @@ const phases = [
 // claims), a few keywords, and a second photo from the same article. A `pair` is a side-by-side pair of photos
 // in one file, split into public/assets/process/<id>-a|b.webp so the side column can stack them full width.
 const processNotes = [
-  { article: '重新定義「廢料」', text: '再生大理石的循環從石材加工開始：大板切割後，剩下的邊角料被回收。切割、研磨時用來冷卻鋸片的水，也帶走細微顆粒形成石粉漿；re.O 正研究它的固液分離與再利用。', points: ['大板', '切割', '剩餘邊角料', '回收'], more: { id: '93f6cd5245d1b2decf', w: 1200, h: 630, caption: '切割後留下的大理石邊角料' } },
-  { article: '實驗再生材質', text: '將各種廢棄物回收，或與政府合作收購，經過多次實驗，為它們重新找回價值。re.O 工作室現已有近 30 種不同的廢棄原材。', points: ['回收', '分選', '近 30 種廢棄原材'], more: { id: '8a959cd06cce7ed889', w: 1440, h: 1080, caption: '工作室分類存放的廢棄原材' } },
+  { article: '重新定義「廢料」', text: `再生大理石的循環從石材加工開始：大板切割後，剩下的邊角料被回收。切割、研磨時用來冷卻鋸片的水，也帶走細微顆粒形成石粉漿；${brandName}正研究它的固液分離與再利用。`, points: ['大板', '切割', '剩餘邊角料', '回收'], more: { id: '93f6cd5245d1b2decf', w: 1200, h: 630, caption: '切割後留下的大理石邊角料' } },
+  { article: '實驗再生材質', text: `將各種廢棄物回收，或與政府合作收購，經過多次實驗，為它們重新找回價值。${brandName}工作室現已有近 30 種不同的廢棄原材。`, points: ['回收', '分選', '近 30 種廢棄原材'], more: { id: '8a959cd06cce7ed889', w: 1440, h: 1080, caption: '工作室分類存放的廢棄原材' } },
   { article: '重新定義「廢料」', text: '將原本視作廢棄物的邊角料破碎、粉碎、研磨，再灌以比例樹脂，製作獨有的再生材質。', points: ['破碎', '粉碎', '研磨'], more: { id: '54382647cf832e1ef6', pair: true, caption: '破碎後的石材與粉末' } },
   { article: '實驗再生材質', text: '透過不斷實驗，建立可重複驗證的再製材料配方，讓廢棄物從不穩定的來源，轉為可控的複合材料。氣泡、沈底、固化碎裂、分佈不均，每一道難題跨過後，才成為材質的獨特性。', points: ['材質實驗', '比例優化', '可重複驗證的配方'], more: { id: '62d4e165d65fcd2e3f', w: 1440, h: 1440, caption: '調配中的再生材料' } },
   { article: '強化材質脫氣升級', text: '回收粉末的顆粒與氣孔不同，倒模時容易產生氣泡，讓產品沿著裂隙斷裂。工作室以真空機高壓脫氣；較濃稠的原材，再以真空腔的壓力差讓氣泡上浮破裂。真空機的馬達，是回收的船用馬達。', points: ['高頻振動', '真空腔', '回收船用馬達'], more: { id: '15d9ed8f0e8a40780c', w: 1440, h: 1080, caption: '高壓真空脫氣用的真空機' } },
   { article: '實驗再生材質', text: '設計開模、固化外觀。配方成功與否，最後的關鍵在模具設計，讓後續成品的損耗率降至 3%。', points: ['可重複量產成型', '尺寸、強度、收縮率的穩定'], more: { id: '5c56baec4a1a1dcc1a', pair: true, caption: '模具與材質的成型測試' } },
   { article: '工廠步驟把關', text: '直接前往工廠，在零件塗裝前一一挑出毛刺、白點、指痕或灰塵等不良品。若一份訂單有 500 件商品、每件 5 個零件，就要檢驗 2,500 次。', points: ['毛刺', '白點', '指痕', '灰塵'], more: { id: 'b94278256c0641e7c5', w: 1440, h: 1080, caption: '排列整齊、等待檢驗的零件' } },
-  { article: '工廠步驟把關', text: '經過篩選的零件，才會送回 re.O 工作室進行最後加工。設計不因環保標籤而降低品質，從源頭把關，成品才讓客戶與我們都滿意。', points: ['篩選', '最後加工', '完成作品'], more: { id: '25d378e5481c1d60e6', w: 1440, h: 1080, caption: '篩選後送回工作室的零件' } }
+  { article: '工廠步驟把關', text: `經過篩選的零件，才會送回 ${brandName}工作室進行最後加工。設計不因環保標籤而降低品質，從源頭把關，成品才讓客戶與我們都滿意。`, points: ['篩選', '最後加工', '完成作品'], more: { id: '25d378e5481c1d60e6', w: 1440, h: 1080, caption: '篩選後送回工作室的零件' } }
 ];
 const pad = n => String(n).padStart(2, '0');
 // v64 (owner, 2026-11-17): the hero promotes three classic models, D, E and B, one whole-trophy photograph each
@@ -90,9 +92,12 @@ function Hero({ onPreview }) {
     <GoldDust gust={active} running={!paused} />
     <div className="rv-hero-panel">
       {heroSlides.map((s, i) => <img key={s.id} className={`rv-hero-haze${s.id === (heroSlides.some(h => h.id === slide.id) ? slide.id : heroSlides[active].id) ? ' is-active' : ''}`} src={s.haze} alt="" aria-hidden="true" />)}
-      <p className="rv-hero-kicker"><span>Classic</span>公版獎盃</p>
+      <p className="rv-hero-kicker"><span>{brandName}</span>客製獎盃・企業禮贈品</p>
       <div className="rv-hero-copy">
-        <h1 id="rv-hero-title"><span><span>再生大理石，</span></span><span><span>成就高雅的榮譽。</span></span></h1>
+        <div className="rv-hero-positioning">
+          <h1 id="rv-hero-title"><span><span>廢料循環，</span></span><span><span>成為品牌作品。</span></span></h1>
+          <p>企業可提供自有副產物，評估開發專屬材質。</p>
+        </div>
         {/* Follows the slide. key restarts its entrance on each change; aria-live reads the new model once. */}
         <div className="rv-hero-model" key={slide.id} aria-live="polite">
           <p className="rv-hero-name"><span lang="en" aria-label={classicNames[slide.id]}><b>{slide.id}</b>{classicNames[slide.id].slice(1)}</span><em>{slide.id} 款公版獎盃</em></p>
@@ -265,7 +270,7 @@ function Process() {
           <figure className="rv-cycle-layer rv-cycle-material" aria-hidden={shown != null || undefined}>
             <img src={img('55069d17278e6fd5db')} {...small({src: img('55069d17278e6fd5db'), width: 1440}, third)} alt="再生大理石的材質樣本" width="1440" height="961" loading="lazy" />
             <figcaption>
-              <p className="rv-cycle-figure"><strong><small>近</small>30</strong><span>種廢棄原材，<br />re.O 工作室現有</span></p>
+              <p className="rv-cycle-figure"><strong><small>近</small>30</strong><span>種廢棄原材，<br />工作室現有</span></p>
               <p className="rv-cycle-text">將大理石邊料研磨為粉末，再與樹脂結合，重新應用於獎盃、器物與品牌作品。</p>
               <ArrowLink href="#/read/pages/material-recycled-marble">認識再生大理石</ArrowLink>
             </figcaption>
@@ -274,7 +279,7 @@ function Process() {
         </div>}
       </div>
       {compact && <button type="button" className="rv-cycle-playback" onClick={() => setPaused(value => !value)}>{paused ? '繼續自動播放' : '暫停自動播放'}</button>}
-      <p className="rv-process-source">依 re.O 材料頁與工作室文章〈實驗再生材質〉〈重新定義「廢料」〉〈強化材質脫氣升級〉〈工廠步驟把關〉整理</p>
+      <p className="rv-process-source">依 {brandName}材料頁與工作室文章〈實驗再生材質〉〈重新定義「廢料」〉〈強化材質脫氣升級〉〈工廠步驟把關〉整理</p>
     </div>
   </section>;
 }
@@ -315,6 +320,9 @@ export default function Home({ onPreview, section }) {
     <SiteHeader />
     <main>
       <Hero onPreview={onPreview} />
+      <div className="rv-brand-intro rv-gutter">
+        <Statement text={brandIntro} />
+      </div>
       <Process />
 
       <section className="rv-section rv-gutter" id="classic" aria-labelledby="rv-classic-title">

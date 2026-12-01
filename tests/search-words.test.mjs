@@ -10,6 +10,8 @@ import {written} from '../src/content/pageMeta.js';
 import {stepPhotos} from '../src/content/materialPhotos.js';
 import {studioMeta} from '../src/studioMeta.js';
 import {llmsText} from '../tools/llms.mjs';
+import {brandAliases, brandName, companyName} from '../src/brand.js';
+import {fillSiteHtml} from '../vite.config.js';
 
 const root = new URL('../', import.meta.url), read = file => readFileSync(new URL(file, root), 'utf8');
 const walk = dir => readdirSync(new URL(dir, root), {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(dir + e.name + '/') : [dir + e.name]);
@@ -40,7 +42,7 @@ test('saved pages show the still logo, and each studio address has its own title
   const titles = new Set();
   for (const id of 'ABCDE') {
     const {title, description} = studioMeta(id);
-    assert(title.startsWith(`${id} 款 `) && title.includes('銘版排版工作室') && title.endsWith('｜re.O'), title);
+    assert(title.startsWith(`${id} 款 `) && title.includes('銘版排版工作室') && title.endsWith(`｜${brandName}`), title);
     assert(!/線上排版/.test(title + description) && description.includes('PDF 與 EPS'), description);
     titles.add(title);
   }
@@ -50,17 +52,30 @@ test('saved pages show the still logo, and each studio address has its own title
 
 test('the owner\'s search words are in the titles and descriptions where they are true', () => {
   const t = route => written[route].title, d = route => written[route].description;
-  for (const word of ['客製化獎盃', '企業禮贈品', '台灣設計']) assert(t('#/').includes(word), 'home title: ' + word);
-  for (const word of ['廢料再生', '環保材質', '獎牌']) assert(d('#/').includes(word), 'home description: ' + word);
-  assert(t('#/read/pages/custom').includes('客製化獎盃') && t('#/read/pages/custom').includes('客製獎牌'));
+  assert.equal(t('#/'), '廢料再生循環設計・客製獎盃・企業禮贈品｜re.O 禮優');
+  assert(d('#/').startsWith('廢料與加工邊料經循環再製'));
+  assert(d('#/').includes('評估開發專屬材質') && d('#/').includes('從選材、造型、打樣到製作'));
+  assert(d('#/').endsWith(`${brandName}是${companyName}旗下的台灣設計品牌。`));
+  assert(t('#/read/pages/custom').includes('客製化獎盃') && t('#/read/pages/custom').includes('永續獎盃') && t('#/read/pages/custom').includes('客製獎牌'));
   assert(d('#/read/pages/custom').includes('客製化獎盃與獎牌') && d('#/read/pages/custom').includes('企業 ESG 活動與永續主題'));
-  assert(t('#/explore/products').includes('企業禮贈品') && t('#/explore/products').includes('ESG'));
+  assert(t('#/explore/products').includes('企業禮贈品設計') && t('#/explore/products').includes('ESG'));
   assert(d('#/explore/products').includes('企業禮贈品') && d('#/explore/products').includes('廢料再生的環保材質'));
   assert(t('#/explore/materials').includes('廢料再生的九種環保材質'));
   assert(t('#/explore/standard').includes('環保獎盃') && t('#/read/pages/about').includes('台灣設計'));
-  const index = read('index.html');
+  const index = fillSiteHtml(read('index.html'));
   assert(index.includes(`<title>${t('#/')}</title>`) && index.includes(`<meta name="description" content="${d('#/')}" />`));
   assert(index.includes('"客製化獎盃","客製獎盃","獎牌","企業禮贈品","廢料再生","環保材質","台灣設計"'));
+  for (const key of ['property="og:title"', 'name="twitter:title"']) assert(index.includes(`<meta ${key} content="${t('#/')}" />`), key);
+  for (const key of ['property="og:description"', 'name="twitter:description"']) assert(index.includes(`<meta ${key} content="${d('#/')}" />`), key);
+  const graph = JSON.parse(index.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
+  const [org, site, brand] = graph;
+  assert.deepEqual([org.name, site.name, brand.name], [brandName, brandName, brandName]);
+  assert.equal(org.legalName, companyName);
+  assert.equal(org.description, d('#/'));
+  assert.deepEqual(org.alternateName, brandAliases);
+  assert.equal(site.publisher['@id'], org['@id']);
+  assert.equal(org.brand[0]['@id'], brand['@id']);
+  assert.equal(org.brand[1].name, '匠子 CHANZ STUDIO');
 });
 
 test('no carbon words and no claim of an eco-label, green procurement or an ESG rating', () => {
@@ -71,7 +86,7 @@ test('no carbon words and no claim of an eco-label, green procurement or an ESG 
   const others = Object.fromEntries(Object.entries(written).filter(([route]) => !route.includes('procurement-guide')));
   assert.equal(guide.title.split('綠色採購').length - 1, 1);
   assert(guide.title.includes('綠色採購說明') && !guide.description.includes('綠色採購'));
-  assert(read('src/content/ProcurementPage.jsx').includes('目前還不行'));
+  assert(read('src/content/ProcurementPage.jsx').includes('尚未取得標章'));
   const all = [JSON.stringify(others), JSON.stringify({...guide, title: guide.title.replace('綠色採購說明', '')}), read('index.html'), llmsText({site: 'https://www.re-o.co', index: contentIndex, models})].join('\n');
   for (const word of ['碳足跡', '碳權', '綠色採購', '環保標章', 'ESG 評級', 'ESG評級', '符合 ESG']) assert(!all.includes(word), word);
   // ESG appears only as a use.

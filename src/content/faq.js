@@ -21,6 +21,8 @@
 // `id` is the address and must never change once published; the number may, as questions are added.
 //
 // `rich` names an answer the page draws with pictures (FaqPage.jsx); `a` is always the full answer in words.
+import {brandName, retailBrandNote} from '../brand.js';
+
 const img = id => `/content/images/${id}.webp`;
 export const groups = [
   {id: 'order', en: 'Ordering', title: '下單與報價', photo: [img('78a844104cdc098c56'), '設計師手繪與量測模型草圖', '從公版款式，到品牌專屬設計', '50% 50%'], items: [
@@ -42,9 +44,9 @@ export const groups = [
     {id: 'own-waste', q: '可以用品牌的廢料做專屬材料嗎？', a: '可以。請先提供顆粒、粉末化可再利用的廢棄物料，我們評估可行性後，進行材質測試與設計。'},
     {id: 'packaging', q: '包裝可以客製嗎？', rich: 'packaging', a: '可以，依照預算規劃不同訂製包裝。'},
     {id: 'gifts', q: '禮贈品可以訂製哪些品項？', a: '品牌禮贈品、品牌器物、IP 授權與聯名商品，以及場域紀念品，都從材質與使用情境開始設計。'},
-    {id: 'retail', q: '個人想買單件的生活器物，要去哪裡？', a: '請到 Pinkoi 的匠子 CHANZ STUDIO 設計館。匠子是 re.O 的自有生活品牌，販售再生大理石生活器物。'}
+    {id: 'retail', q: '個人想買單件的生活器物，要去哪裡？', a: `請到 Pinkoi 的匠子 CHANZ STUDIO 設計館。${retailBrandNote}`}
   ]},
-  {id: 'delivery', en: 'Delivery', title: '製作與配送', photo: [img('9c539bc9ebc1b804f7'), '以膠帶封箱出貨', '包裝出貨，皆由 re.O 把關', '50% 50%'], items: [
+  {id: 'delivery', en: 'Delivery', title: '製作與配送', photo: [img('9c539bc9ebc1b804f7'), '以膠帶封箱出貨', `包裝出貨，皆由 ${brandName}把關`, '50% 50%'], items: [
     {id: 'lead-time', q: '製作需要多久？', a: '公版約 3 個工作天，10 座以上工期另計；現貨約 2～3 個工作天寄出。實際交期請與我們確認。'},
     {id: 'shipping', q: '有哪些配送方式？', a: '台灣本島順豐宅配約 1～3 天；外島以郵局寄送；7-11、全家超商取貨約 3～4 天。節慶或訂單較多時可能延遲。'},
     {id: 'damage', q: '收到時有損壞怎麼辦？', a: '運送途中如遇嚴重瑕疵或損壞，請保留完整包裝，於七日內與我們聯絡，更換同款商品。'}

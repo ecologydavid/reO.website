@@ -1,5 +1,6 @@
 import React from 'react';
 import {versionLabel} from '../../version.js';
+import {brandName,companyName} from '../../brand.js';
 import {navigation,supportLinks,shopLink,isExternal} from './navigation.js';
 import {BrandLogo,studioTab} from './ui.jsx';
 import './footer-v6.css';
@@ -26,9 +27,9 @@ const Link=({name,href})=>isExternal(href)
 export default function SiteFooter(){return <footer className="site-footer-v6">
  <div className="sf-main folio-gutter">
   <section className="sf-company" aria-label="公司資訊">
-   <a className="sf-logo" href="#/" aria-label="re.O 首頁"><BrandLogo alt="" size={300}/></a>
+   <a className="sf-logo" href="#/" aria-label={`${brandName} 首頁`}><BrandLogo alt="" size={300}/></a>
    <div>
-    <p className="sf-name">或心國際設計有限公司<span>統編 83502057</span></p>
+    <p className="sf-name">{companyName}<span>統編 83502057</span></p>
     <address>新北市板橋區實踐路93巷43弄1號1樓</address>
     <p>週一至週五 10:30–18:00・來訪請事先預約</p>
     <p className="sf-contact"><a href="mailto:service@re-o.co">service@re-o.co</a><a href="tel:+886289665369">+886-2-8966-5369</a></p>
@@ -38,8 +39,8 @@ export default function SiteFooter(){return <footer className="site-footer-v6">
   {columns.map(([title,links])=><nav key={title} aria-label={title}><h2>{title}</h2><ul>{links.map(([name,href])=><li key={href}><Link name={name} href={href}/></li>)}</ul></nav>)}
  </div>
  <div className="sf-end folio-gutter">
-  <p><span lang="en">re.O</span>材質再生 循環設計</p>
-  <p className="sf-legal">© {new Date().getFullYear()} 或心國際設計有限公司<small className="sf-version" title="網站版本">{versionLabel}</small></p>
+  <p>{brandName}｜廢料再生循環設計</p>
+  <p className="sf-legal">© {new Date().getFullYear()} {companyName}<small className="sf-version" title="網站版本">{versionLabel}</small></p>
   <button type="button" onClick={toTop}>回到頂部<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
  </div>
 </footer>}

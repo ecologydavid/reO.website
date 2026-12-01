@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {aliases, merged, isAlias, redirectsFile, rewriteLinks} from '../tools/aliases.mjs';
 import {llmsText} from '../tools/llms.mjs';
+import {brandIntro, brandName, retailBrandNote, withSiteName} from '../src/brand.js';
 
 const root = new URL('../', import.meta.url);
 const index = JSON.parse(readFileSync(new URL('src/data/content-index.json', root), 'utf8'));
@@ -37,8 +38,8 @@ test('the redirect file answers both spellings of an address, and saved pages li
 
 test('llms.txt introduces the company, how to order, the prices and every listed case, with no old address', () => {
   const text = llmsText({site: 'https://www.re-o.co', index, models});
-  assert(text.startsWith('# re.O\n\n> '));
-  for (const fact of ['或心國際設計有限公司', '匠子 CHANZ STUDIO 是 re.O 的自有生活品牌', 'service@re-o.co', '+886-2-8966-5369', 'NT$ 2,300', '都接少量訂單', '設計與開模費用']) assert(text.includes(fact), fact);
+  assert(text.startsWith(`# ${brandName}\n\n> ${brandIntro}\n`));
+  for (const fact of ['或心國際設計有限公司', retailBrandNote, 'service@re-o.co', '+886-2-8966-5369', 'NT$ 2,300', '都接少量訂單', '設計與開模費用']) assert(text.includes(fact), fact);
   const cases = index.pages.filter(p => p.category === 'cases' && !p.hidden && !isAlias(decodeURIComponent(p.path).replace(/^#\/read\//, '')));
   assert(cases.length >= 70);
   for (const p of cases) assert(text.includes(`](https://www.re-o.co/${p.path.replace(/^#\/read\//, '')}/)`), p.title);
@@ -50,10 +51,11 @@ test('llms.txt introduces the company, how to order, the prices and every listed
 const {written, articleMeta, articleData, faqData, nameOf, org} = await import('../src/content/pageMeta.js');
 const count = text => [...text].length;
 
-test('hand-written titles and descriptions fit a search result and name re.O', () => {
+test('hand-written titles and descriptions fit a search result and name the public brand once', () => {
   for (const [route, {title, description}] of Object.entries(written)) {
-    const shown = title.includes('re.O') ? title : title + '｜re.O';
-    assert(count(shown) <= 38, route + ' title too long: ' + count(shown));
+    const shown = withSiteName(title);
+    assert.equal(shown.split(brandName).length - 1, 1, shown);
+    assert(count(shown) <= 41, route + ' title too long: ' + count(shown));
     assert(count(description) >= 35 && count(description) <= 150, route + ' description: ' + count(description));
     assert(route === '#/' || route.startsWith('#/explore/') || known.has(route.replace(/^#\/read\//, '')), 'unknown route ' + route);
   }

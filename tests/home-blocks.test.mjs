@@ -7,6 +7,13 @@ import {readFileSync} from 'node:fs';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const css = read('src/components/home-fit.css').replace(/\/\*[\s\S]*?\*\//g, '');
 
+test('the hero leads with 廢料循環 and preserves the case of re.O', () => {
+  const home = read('src/components/Home.jsx');
+  assert.match(home, /className="rv-hero-kicker"><span>\{brandName\}<\/span>/);
+  assert.match(home, /id="rv-hero-title"><span><span>廢料循環，<\/span>/);
+  assert.match(read('src/components/hero-v64.css'), /\.rv-hero\.is-v64 \.rv-hero-kicker>span\{[^}]*text-transform:none/);
+});
+
 test('no two neighbouring home blocks share a ground', () => {
   const tone = Object.fromEntries([...css.matchAll(/--h-([a-z]+):(#[0-9a-f]{3,6})/g)].map(m => [m[1], m[2]]));
   const ground = selector => { const m = css.match(new RegExp(selector.replace(/[.#]/g, '\\$&') + '\\{background:var\\(--h-([a-z]+)\\)')); assert(m, selector); return tone[m[1]]; };

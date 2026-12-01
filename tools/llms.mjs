@@ -3,11 +3,9 @@
 // It is written by the build from the same data the pages use (content index, models), so it cannot go stale.
 // Honest scope: this is a young convention; no large assistant has promised to read it. It costs nothing to keep.
 //
-// Every statement here is on the site or was given by the owner (2026-11-26): re.O is the company name and the main
-// name; 匠子 CHANZ STUDIO is its own lifestyle brand, sold on Pinkoi; the main work is company orders, small orders are
-// taken too, the classic trophies suit a tighter budget, and orders are agreed by e-mail or telephone.
 import {isAlias} from './aliases.mjs';
 import {questions} from '../src/content/faq.js';
+import {aboutLabel, brandAliases, brandIntro, brandName, companyName, retailBrandNote} from '../src/brand.js';
 
 const names = {A: 'APEX', B: 'BOND', C: 'CRYSTAL', D: 'DELTA', E: 'EXCEED'};
 const toPath = name => { let p = name.slice(2).split('?')[0]; if (p.startsWith('read/')) p = p.slice(5); p = p.replace(/\/+$/, ''); return p ? p + '/' : ''; };
@@ -24,15 +22,15 @@ export function llmsText({site, index, models}) {
   const journal = pages.filter(p => p.category === 'journal');
   const classic = models.filter(m => names[m.id]);
   const size = m => Array.isArray(m.dimensions_mm) ? `高 ${Math.max(...m.dimensions_mm) / 10} cm` : '';
-  return `# re.O
+  return `# ${brandName}
 
-> re.O（或心國際設計有限公司）是台灣設計工作室，以廢料再生的環保材質為企業、機關與賽事設計製作客製化獎盃、獎牌與企業禮贈品，工作室在台灣新北市板橋區。以再生材質開發為起點，整合品牌語彙、立體建模、排版、灌模與工作室組裝。
+> ${brandIntro}
 
-## 關於 re.O
+## ${aboutLabel}
 
-- 名稱：re.O（也寫作 re.o、reO、或心）。公司全名：或心國際設計有限公司，統一編號 83502057。
+- 品牌名稱為 ${brandName}。既有名稱包括 ${brandAliases.join('、')}。公司全名為${companyName}，統一編號 83502057。
 - 負責人・設計師：李東陽（Dong）。
-- 匠子 CHANZ STUDIO 是 re.O 的自有生活品牌，在 Pinkoi 販售再生大理石生活器物：https://www.pinkoi.com/store/chanzstudio
+- ${retailBrandNote} [Pinkoi 匠子設計館](https://www.pinkoi.com/store/chanzstudio)
 - 地址：220 新北市板橋區實踐路93巷43弄1號1樓（來訪請事先預約）。服務時間：週一至週五 10:30–18:00。
 - Instagram：https://www.instagram.com/re.o_upcycle/　Facebook：https://www.facebook.com/re.O.upcycle/
 
@@ -58,18 +56,18 @@ ${classic.map(m => `- [${m.id} 款 ${names[m.id]}](${site}/products/${m.slug}/)�
 
 - [首頁](${site}/)
 - [企業與IP案例](${url('#/explore/cases')})：全部合作案例。
-- [關於 re.O](${url('#/read/pages/about')})：聯絡方式、創辦人、設計獲獎、展覽、講座與媒體報導。
+- [${aboutLabel}](${url('#/read/pages/about')})：聯絡方式、創辦人、設計獲獎、展覽、講座與媒體報導。
 - [匠子 CHANZ STUDIO](${url('#/read/pages/chanz-studio')})：自有生活品牌與歷年展覽、課程。
 - [3D 建模與設計](${url('#/read/pages/3d-modeling')})
 - [常見問題](${url('#/read/pages/faq')})：訂製方式、交期、校稿、配送與材質。
-- [企業與機關採購指南](${url('#/read/pages/procurement-guide')})：re.O 是社會創新平台登錄的社會創新組織，向 re.O 的採購可以計入 Buying Power 社會創新採購金額；公版獎盃的再生料約占 60–80%，在台灣製作；也說明適合的場合、永續案例、報價與廠商資料。
+- [企業與機關採購指南](${url('#/read/pages/procurement-guide')})：公版與全客製的起訂量、銘版檔案、交期、付款及 100 件全客製時程範例。也說明再生材質、企業廢料評估、Buying Power 社會創新採購及認證進度。
 - [運送政策](${url('#/read/about/delivery-policy')})
 
 ## 常見問題
 
 ${questions.map(q => `- ${q.q} ${q.a}`).join('\n')}
 
-## 合作案例（re.O 設計製作）
+## 合作案例（${brandName}）
 
 ${cases.map(p => link(p, caseNote(p))).join('\n')}
 

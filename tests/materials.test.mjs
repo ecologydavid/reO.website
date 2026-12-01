@@ -52,10 +52,10 @@ test('the page shows the notes, opens on a framed photograph and describes itsel
   assert(reader.includes('{noted&&<MaterialBody slug={slug} onOpen={setLightbox}/>}') && reader.includes('materialData(extra.material'));
   // v1.14.0: the page places its own photographs beside the words; the loose gallery under them is gone.
   assert(reader.includes('shown=classic||noted?[]:photos'));
-  for (const part of ['re.O 的{name}', '從廢料到材料', '背景知識', '現場紀錄', '資料來源', 'rel="noopener noreferrer"']) assert(body.includes(part), part);
+  for (const part of ['{brandName}的{name}', '從廢料到材料', '背景知識', '現場紀錄', '資料來源', 'rel="noopener noreferrer"']) assert(body.includes(part), part);
   // The photograph is never spread past its own size (the owner found it soft at full width).
   assert(intro.includes("style={{'--nat':hero.width}}") && css.includes('calc(var(--nat,800)*1.12px)') && !css.includes('inset:0}\n.mat-intro-stage::after'));
-  assert(meta.includes('｜re.O 循環材料') && meta.includes("'@type': 'Article'"));
+  assert(meta.includes('｜${brandName} 循環材料') && meta.includes("'@type': 'Article'"));
 });
 
 // v1.14.0 (owner, 2026-11-28): words and photographs set together; his own photographs from 物料照片 are used,

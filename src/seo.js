@@ -1,6 +1,7 @@
 import {toPath} from './router.js';
 import {recordPage} from './analytics.js';
-import {written,org} from './content/pageMeta.js';
+import {withSiteName} from './brand.js';
+import {written,org,brand} from './content/pageMeta.js';
 // One place sets the document title, description and their social-card copies, so every route reads
 // as its own page to search engines and link previews. Routes call setPageMeta from their own effect;
 // App only handles the editor, so a parent effect never overwrites a page's title.
@@ -12,13 +13,14 @@ function meta(attr,key,value){
  if(!el){el=document.createElement('meta');el.setAttribute(attr,key);document.head.append(el)}
  el.setAttribute('content',value);
 }
-// The deployed address comes from index.html's canonical (%SITE_URL%, filled at build time); empty in local builds.
-// Read from the link-preview image, whose address never changes (the canonical is rewritten per page). A pattern, not
-// the literal path: the sub-path build rewrites quoted /assets/ paths, which would also strip the repository name.
-const site=typeof document==='undefined'?'':(document.head.querySelector('meta[property="og:image"]')?.getAttribute('content')||'').replace(/\/[a-z]+\/og-image\.jpg$/,'');
+// Both the shell and the prerendered pages carry an absolute Open Graph image URL.
+// Its suffix differs when the build has generated a page-specific JPEG.
+const pageCard=/\/og\/[a-f0-9]{14}\.jpg$/;
+const firstImage=typeof document==='undefined'?'':document.head.querySelector('meta[property="og:image"]')?.content||'';
+const site=firstImage.replace(pageCard,'').replace(/\/assets\/og-image\.jpg$/,'');
 const appBase=import.meta.env?.BASE_URL||'/';
-// The site-wide share picture and its description (index.html), used by pages that name no picture of their own.
-const shared=typeof document==='undefined'?{}:{image:document.head.querySelector('meta[property="og:image"]')?.getAttribute('content')||'',alt:document.head.querySelector('meta[property="og:image:alt"]')?.getAttribute('content')||''};
+const firstCanonical=typeof document==='undefined'?'':document.head.querySelector('link[rel="canonical"]')?.href||'';
+const shared={image:site?new URL('assets/og-image.jpg',site+'/').href:'',alt:'E 款 The way to PEAK 再生大理石公版獎盃'};
 // trail: [[label, route name], …] from home to this page; written as BreadcrumbList data for search engines.
 // canonical (v1.3.0): the route that holds this content, when the page is reached at another address (/brands/ is the
 //   home page at the wall; About also opens as contact and awards). Left out, the page's own address is used.
@@ -41,17 +43,16 @@ export function setPageMeta({title,description,trail,canonical,image,data}={}){
  const items=[].concat(data||[]).filter(Boolean);
  if(items.length){
   const full=v=>typeof v==='string'&&v.startsWith('/')?site+'/'+(v.startsWith(appBase)?v.slice(appBase.length):v.slice(1)):v;
-  const fill=v=>Array.isArray(v)?v.map(fill):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([,x])=>x!==undefined).map(([k,x])=>[k,k==='@id'&&x===org?site+'/'+org:k==='image'||k==='url'?full(x):fill(x)])):v;
+  const fill=v=>Array.isArray(v)?v.map(fill):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([,x])=>x!==undefined).map(([k,x])=>[k,k==='@id'&&(x===org||x===brand)?site+'/'+x:k==='image'||k==='url'?full(x):fill(x)])):v;
   if(!own){own=document.createElement('script');own.type='application/ld+json';own.id='reo-data';document.head.append(own)}
   own.textContent=JSON.stringify({'@context':'https://schema.org','@graph':items.map(item=>fill({...item,url:here}))});
  }else own?.remove();
- // v1.4.0: what the page is comes first, the brand last (a title that already names re.O is left as written).
- const t=title?(title.includes('re.O')?title:`${title}｜re.O`):fallback.title,d=clip(description)||fallback.description;
+ const t=title?withSiteName(title):fallback.title,d=clip(description)||fallback.description;
  document.title=t;
  meta('name','description',d);meta('property','og:title',t);meta('property','og:description',d);
  meta('name','twitter:title',t);meta('name','twitter:description',d);
  if(shared.image){
-  const own=image?.src?site+'/'+(image.src.startsWith(appBase)?image.src.slice(appBase.length):image.src.replace(/^\//,'')):'';
+  const own=image?.src?(here===firstCanonical&&pageCard.test(firstImage)?firstImage:site+'/'+(image.src.startsWith(appBase)?image.src.slice(appBase.length):image.src.replace(/^\//,''))):'';
   meta('property','og:image',own||shared.image);meta('name','twitter:image',own||shared.image);
   meta('property','og:image:alt',own?(image.alt||title||shared.alt):shared.alt);
  }

@@ -1,5 +1,6 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {materials} from '../components/site/materials.js';
+import {brandName} from '../brand.js';
 import './material-intro.css';
 // v65 (owner, 2026-11-18): a material page opens on the material itself, full width, and the photograph is
 // "crushed and reborn": it holds for a moment, comes apart, then gathers back into the picture. Drawn on a canvas
@@ -200,7 +201,7 @@ export default function MaterialIntro({page,lead,onWorks}){
  const hero=page.hero;
  return <header className="mat-intro">
   <div className="mat-intro-text">
-   <p className="mat-intro-no">{at>=0&&<><b>{String(at+1).padStart(2,'0')}</b><span>/ {String(materials.length).padStart(2,'0')}</span></>}<em>re.O 循環材料</em></p>
+   <p className="mat-intro-no">{at>=0&&<><b>{String(at+1).padStart(2,'0')}</b><span>/ {String(materials.length).padStart(2,'0')}</span></>}<em>{brandName} 循環材料</em></p>
    <h1>{m?m[0]:page.title}</h1>
    {m&&<p className="mat-intro-en" lang="en">{m[1]}</p>}
    {lead.map((p,i)=><p className="mat-intro-lead" key={i}>{p}</p>)}
@@ -211,7 +212,7 @@ export default function MaterialIntro({page,lead,onWorks}){
   </div>
   {/* v1.13.0: the stage is a frame beside the words, no wider than the photograph can hold (--nat). */}
   <div className="mat-intro-stage" style={{'--nat':hero.width}}>
-   <img ref={image} src={hero.src} alt={`re.O 循環材料：${m?m[0]:page.title}的原料`} width={hero.width} height={hero.height} fetchPriority="high"/>
+   <img ref={image} src={hero.src} alt={`${brandName} 循環材料：${m?m[0]:page.title}的原料`} width={hero.width} height={hero.height} fetchPriority="high"/>
    <canvas ref={canvas} aria-hidden="true"/>
   </div>
  </header>;

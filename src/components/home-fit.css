@@ -32,6 +32,8 @@
 .folio-home.tx.rv-home .shop-thumb{background:var(--h-stone)}
 /* Every block carries its own space above and below (a block used to borrow the next one's top space). */
 .folio-home.tx.rv-home main>section:not(.rv-hero){padding-top:var(--rv-space);padding-bottom:var(--rv-space);margin-top:0}
+.folio-home.tx.rv-home .rv-brand-intro{padding-block:clamp(40px,6vw,88px);background:#fff}
+.folio-home.tx.rv-home .rv-brand-intro .st{max-width:720px;margin:0 auto}
 
 /* Process on ivory: the ring's stone tiles a tone deeper, so they still read against the ground. */
 .folio-home.tx.rv-home .rv-cycle{--tile:#e7e3d9;--tile-on:#dcd7ca;--tile-line:#d9d4c8}

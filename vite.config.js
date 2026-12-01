@@ -1,5 +1,6 @@
 import {defineConfig} from 'vite';
 import adminDev from './admin-service/dev-plugin.mjs';
+import {brandAliases, brandIntro, brandName, companyName, homeTitle, retailBrandNote} from './src/brand.js';
 
 // GitHub Pages serves the site under /<repo>/. Source code keeps root paths such as '/assets/x.webp'
 // and '/content/images/x.webp'; for a sub-path build (BASE_PATH=/repo/) this plugin prefixes those
@@ -21,9 +22,19 @@ const rebase={
 const site=(process.env.SITE_URL||'').replace(/\/$/,'');
 // Without SITE_URL (a local build) the placeholder is http://localhost: an empty value left href="/" in the canonical,
 // which the HTML build step tried to read as a file.
+const htmlValues = {
+  SITE_URL: site || 'http://localhost',
+  BRAND_NAME: brandName,
+  COMPANY_NAME: companyName,
+  BRAND_ALIASES: JSON.stringify(brandAliases),
+  HOME_TITLE: homeTitle,
+  BRAND_INTRO: brandIntro,
+  RETAIL_BRAND_NOTE: retailBrandNote
+};
+export const fillSiteHtml = html => html.replace(/%([A-Z_]+)%/g, (token, key) => htmlValues[key] ?? token);
 const seo={
  name:'reo-seo-files',
- transformIndexHtml:{order:'pre',handler:html=>html.replaceAll('%SITE_URL%',site||'http://localhost')},
+ transformIndexHtml:{order:'pre',handler:fillSiteHtml},
  generateBundle(){
   const today=new Date().toISOString().slice(0,10);
   this.emitFile({type:'asset',fileName:'robots.txt',source:`User-agent: *\nAllow: /\nDisallow: /admin/\n${site?`\nSitemap: ${site}/sitemap.xml\n`:''}`});

@@ -17,7 +17,6 @@
 .sf-end{display:flex;align-items:center;gap:12px 32px;min-height:60px;border-top:1px solid rgba(31,35,32,.12);font-size:13px;color:#4a5047}
 .sf-end p{margin:0}
 .sf-end p:first-child{font-family:var(--tx-serif,serif);font-weight:600;letter-spacing:.12em;color:#1f2320}
-.sf-end p:first-child span{margin-right:10px;font-family:var(--tx-latin,sans-serif);font-size:16px;font-weight:500;letter-spacing:.01em}
 .sf-legal{margin-left:auto!important;font-variant-numeric:tabular-nums}
 /* v76: the release name, build date and commit after the copyright, small and quiet. */
 .sf-version{margin-left:14px;font:400 12px/1 var(--tx-latin,"Inter",sans-serif);letter-spacing:.04em;opacity:.62;white-space:nowrap}

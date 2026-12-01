@@ -2,12 +2,13 @@ import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {navigation,shopLink,supportLinks,isExternal} from './navigation.js';
 import {ActionIcon,ArrowIcon,BrandLogo,Button,Chip,MenuIcon,studioTab} from './ui.jsx';
 import {useRoute,toPath} from '../../router.js';
+import {brandName} from '../../brand.js';
 import './site.css';
 import './header-v6.css';
 // Content pages and the brand wall import the shared arrow from here.
 export function SiteArrow(){return <Chip/>}
 // The header carries the animated circle mark alone (by request the "for real" signature is gone).
-function HomeMark({onClick}){return <a className="site-brand" href="#/" onClick={onClick} aria-label="re.O 首頁"><span className="folio-brand"><BrandLogo/></span></a>}
+function HomeMark({onClick}){return <a className="site-brand" href="#/" onClick={onClick} aria-label={`${brandName} 首頁`}><span className="folio-brand"><BrandLogo alt=""/></span></a>}
 // Product pages share #/read/products/: the classic trophies (trophy…, F款…) belong to 公版獎盃, the rest to 禮贈品訂製.
 const decode=hash=>{try{return decodeURIComponent(hash)}catch{return hash}};
 const activeGroup=hash=>{const h=decode(hash);if(h.startsWith('#/read/products/')&&!['trophy','the-way-to-peak','f款'].some(k=>h.slice(16).toLowerCase().startsWith(k)))return 'gifts';return navigation.find(n=>n.match.some(prefix=>hash.startsWith(prefix)))?.id};

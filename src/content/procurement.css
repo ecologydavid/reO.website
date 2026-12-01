@@ -1,13 +1,35 @@
-/* 企業與機關採購指南 (ProcurementPage.jsx). The page wears the FAQ's styles (pg-faq); this file adds only what the
-   answers need: paragraphs, a case list and the source line. */
-.folio-home .pc-keep{white-space:nowrap}
-.folio-home .pc-answer p+p,.folio-home .pc-answer p+ul,.folio-home .pc-answer ul+p{margin-top:10px}
-.folio-home .pc-cases{margin:0;padding:0;list-style:none}
-.folio-home .pc-cases li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:8px 0;border-bottom:1px solid #e4e2db}
-.folio-home .pc-cases li:first-child{padding-top:0}
-.folio-home .pc-cases li:last-child{border-bottom:0}
-.folio-home .pc-cases a{color:var(--tx-ink);text-decoration:underline;text-decoration-color:#cfccc2;text-underline-offset:5px}
-.folio-home .pc-cases a:hover,.folio-home .pc-cases a:focus-visible{text-decoration-color:var(--tx-ink)}
-.folio-home .pc-cases span{font-size:13px;letter-spacing:.06em;color:var(--tx-muted)}
-.folio-home .pc-source{font-size:13px;letter-spacing:.04em;color:var(--tx-muted)}
-.folio-home .pc-ref{color:inherit;text-decoration:underline;text-decoration-color:#cfccc2;text-underline-offset:4px;overflow-wrap:anywhere}
+.pc .pg-faq-photo img{height:auto;aspect-ratio:auto}
+.pc .pg-faq-photo figcaption{font-size:var(--tx-small,13px);line-height:1.65}
+.pc-questions{min-width:0;border-top:1px solid var(--tx-ink)}
+.pc-question{padding:24px 0 26px;border-bottom:1px solid var(--folio-rule,#d9d6cc);scroll-margin-top:112px}
+.pc-question h3{display:flex;align-items:baseline;gap:0 14px;margin:0 0 10px}
+.pc-question:target,.pc-question:has(.pc-anchor:target){background:#f4f2ec}
+.pc-anchor,.pc-related-title,.pc .pg-faq-contact{scroll-margin-top:112px}
+.pc-anchor{display:block}
+.pc-answer{max-width:43em;font:400 var(--tx-lead)/1.85 var(--tx-sans);letter-spacing:.02em;color:var(--tx-ink-2);overflow-wrap:anywhere}
+.pc-answer > * + *{margin-top:10px}
+.pc-answer strong{font-weight:600;color:var(--tx-ink)}
+.pc-answer a{color:var(--tx-ink);text-decoration:underline;text-decoration-color:#aba899;text-underline-offset:4px}
+.pc-answer a:is(:hover,:focus-visible){text-decoration-color:var(--tx-ink)}
+.pc-answer .pc-related-title{font-weight:600;font-size:15px;margin-top:18px}
+.pc-cases{padding:0;list-style:none}
+.pc-cases li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:8px 0;border-bottom:1px solid #e4e2db}
+.pc-cases li:last-child{border-bottom:0}
+.pc-cases li span{font-size:13px;color:var(--tx-muted)}
+.pc-timeline{width:100%;border-collapse:collapse;font-size:15px;line-height:1.7;text-align:left}
+.pc-timeline caption{text-align:left;font-weight:600;padding-bottom:6px}
+.pc-timeline :is(th,td){padding:9px 10px;border-bottom:1px solid #dedbd2;vertical-align:top}
+.pc-timeline thead{background:#f4f2ec}
+.pc-timeline td:nth-child(2){text-align:center;font-variant-numeric:tabular-nums}
+.pc-timeline th:nth-child(2){text-align:center;white-space:nowrap}
+.pc-timeline tbody th{width:7em}
+@media(max-width:900px){
+ .pc .pg-faq-photo{max-width:520px}
+ .pc-question{padding-block:20px}
+}
+@media(max-width:600px){
+ .pc-question h3{gap:0 10px}
+ .pc-timeline{font-size:14px}
+ .pc-timeline :is(th,td){padding:8px 6px}
+ .pc-timeline tbody th{width:4.5em}
+}
