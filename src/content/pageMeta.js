@@ -62,6 +62,10 @@ export const written = {
     title: '企業與機關採購指南｜獎盃報價、交期與綠色採購說明',
     description: `${brandName}的企業採購指南。比較公版和全客製獎盃，查詢起訂量、銘版、交期、付款與再生材質，並了解 Buying Power 社會創新採購與環保認證申請進度。`
   },
+  '#/read/pages/inquiry': {
+    title: '洽詢訂製｜客製化獎盃與企業禮贈品報價',
+    description: '線上填寫想做的品項（公版獎盃、全客製獎盃、企業禮贈品或專料評估）、數量與需要的日期，我們以 Email 回覆報價與時程；也可以直接來信或來電。'
+  },
   '#/read/about/delivery-policy': {
     title: '運送政策｜宅配、超商取貨與出貨時間',
     description: `${brandName}的配送方式：台灣本島順豐宅配、外島郵局寄送、7-11 與全家超商取貨（約 3 至 4 天）。現貨下單後約 2 至 3 個工作天寄出，週一至週五出貨。`

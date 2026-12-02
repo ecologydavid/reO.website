@@ -44,7 +44,7 @@ const actionPaths={
  studio:<><path d="M10.3 3.2 12.8 5.7 5.7 12.8H3.2V10.3Z"/><path d="m8.8 4.7 2.5 2.5"/></>
 };
 export function ActionIcon({name}){return <svg className="rv-icon is-action" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{actionPaths[name]}</svg>}
-export const iconFor=href=>href.startsWith('mailto:')?<ActionIcon name="mail"/>:href.startsWith('tel:')?<ActionIcon name="phone"/>:href.includes('pages/faq')?<ActionIcon name="faq"/>:href.startsWith('#/preview/')?<ActionIcon name="studio"/>:undefined;
+export const iconFor=href=>(href.startsWith('mailto:')||href.includes('pages/inquiry'))?<ActionIcon name="mail"/>:href.startsWith('tel:')?<ActionIcon name="phone"/>:href.includes('pages/faq')?<ActionIcon name="faq"/>:href.startsWith('#/preview/')?<ActionIcon name="studio"/>:undefined;
 export function Chip({children}){return <span className="rv-chip" aria-hidden="true">{children||<ArrowIcon/>}</span>}
 // Kept as `Arrow` so existing captions and sequence labels read the same.
 export const Arrow=Chip;

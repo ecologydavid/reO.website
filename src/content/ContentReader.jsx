@@ -3,7 +3,7 @@ import {small,half,third} from '../components/site/responsive.js';
 import {findPage,loadPage,pages,resolveHref,editorFor,isIndexPage,isBanner,classicPages,splitCase,peekPage,cardImage} from './catalogue.js';
 import {categoryInfo} from '../components/site/navigation.js';
 import {SiteArrow} from '../components/site/SiteHeader.jsx';
-import {studioTab} from '../components/site/ui.jsx';
+import {studioTab,Button,ActionIcon} from '../components/site/ui.jsx';
 import {ContentCard} from './ContentLibrary.jsx';
 import {justifyRows} from './justify.js';
 import {setPageMeta} from '../seo.js';
@@ -113,6 +113,7 @@ export default function ContentReader({path,draft}){
    {material&&<span id="material-works" className="content-anchor"/>}
    {works&&<Works works={works}/>}
    {!works&&!classic&&!!page.links.length&&<section className="content-local-links"><h2>延伸閱讀與相關內容</h2>{page.links.map(l=><a href={resolveHref(l.path)} key={l.path}>{l.label}<SiteArrow/></a>)}</section>}
+   {['cases','products'].includes(page.category)&&!classic&&<section className="content-ask"><p>想做類似的作品？</p><Button href={`#/read/pages/inquiry?from=case&ref=${encodeURIComponent(page.title)}`} icon={<ActionIcon name="mail"/>}>洽詢訂製</Button></section>}
    {(prev||next)&&<nav className="content-pager" aria-label="同一列表的上一篇與下一篇">
     {prev?<a className="is-prev" href={prev.path}><em><span aria-hidden="true">←</span>上一則</em><strong>{short(prev)}</strong></a>:<span/>}
     <a className="is-all" href={`#/explore/${category}`}>回到{label}</a>

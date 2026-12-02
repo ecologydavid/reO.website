@@ -69,3 +69,19 @@ export function recordPage() {
   window.gtag('set', {page_location: page, page_referrer: referrer, page_title: document.title});
   window.gtag('event', 'page_view', {page_location: page, page_referrer: referrer, page_title: document.title});
 }
+
+// Standard GA4 conversion event for enterprise / public-sector inquiry submissions.
+export function recordLead(params = {}) {
+  const payload = {
+    currency: 'TWD',
+    ...params,
+    page_location: typeof location !== 'undefined' ? location.origin + location.pathname : ''
+  };
+  if (import.meta.env?.PROD && /^G-[A-Z0-9]+$/.test(measurementId || '') &&
+      typeof location !== 'undefined' && publicHosts.includes(location.hostname) &&
+      !/\/admin(?:\/|$)/.test(location.pathname)) {
+    if (!initialized) initialize();
+    window.gtag('event', 'generate_lead', payload);
+  }
+  return payload;
+}

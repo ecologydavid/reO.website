@@ -15,7 +15,7 @@ const columns=[
  ['訂製服務',group('products','custom','gifts')],
  ['作品與材料',group('cases','materials')],
  ['關於',[...group('about'),shopLink]],
- ['服務指南',supportLinks]
+ ['服務指南',[...supportLinks,['洽詢訂製','#/read/pages/inquiry?from=footer']]]
 ];
 const socialLinks=[
  ['Facebook','facebook','https://www.facebook.com/re.O.upcycle/'],

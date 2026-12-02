@@ -101,7 +101,7 @@ export default function SiteHeader(){
        (new tab, arrow tilted to say so). Company orders are agreed by e-mail or telephone: 洽詢訂製 is the header's
        main action, in ink, so it reads before the shop. */}
    <Button href={shopLink[1]} target="_blank" rel="noopener noreferrer" variant="ghost" className="site-shop" icon={<ArrowIcon/>} aria-label="匠子生活選物：Pinkoi 設計館（另開新視窗）" title="匠子生活選物｜Pinkoi 設計館"><img className="site-shop-logo" src="/assets/pinkoi-logo.png" alt="Pinkoi" width="213" height="64"/><span className="site-shop-label">匠子生活選物</span></Button>
-   <Button href="mailto:service@re-o.co" variant="dark" className="site-ask" icon={<ActionIcon name="mail"/>} aria-label="洽詢訂製：寄信至 service@re-o.co"><span className="site-ask-label">洽詢訂製</span></Button>
+   <Button href="#/read/pages/inquiry?from=header" variant="dark" className="site-ask" icon={<ActionIcon name="mail"/>} aria-label="洽詢訂製：前往表單與聯絡方式"><span className="site-ask-label">洽詢訂製</span></Button>
    <Button variant="ghost" className="site-menu-button" ref={trigger} aria-expanded={open} aria-controls="site-menu" onClick={()=>setOpen(true)} icon={<MenuIcon/>}>選單</Button>
   </div>
   {open&&<SiteMenu onClose={close} onDismiss={dismiss} route={hash}/>}

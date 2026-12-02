@@ -1455,3 +1455,19 @@ material pages' main photo in 9–15 s.
   再生大理石擴香基座 (case-jsl-diffuser.webp) use clean square crops from their original photographs.
 - For 國家永續發展獎 and 約翰走路, the narrow extensions continue the original backdrop and paper, preserving the
   product and lettering. The eleven new cover addresses and the small copies are in case-photos.json and case-cards.json.
+
+## 洽詢訂製 form (v1.20.0, 2026-12-02, by request)
+- /pages/inquiry/ (InquiryPage.jsx, inquiry.css, inquiryService.js): the owner asked for the first trial to be
+  redesigned, the fields made more visible, and a free form service. Three questions (what, from four photographs;
+  how many and when; who to answer), direct e-mail and telephone kept in view on the left. White ground, boxed
+  fields, hairlines. The page promises no reply time.
+- Sending: Web3Forms to service@re-o.co. The access key is in inquiryService.js (it is made to sit in page code and
+  only sends to that inbox; free plan, 250 messages a month). Web3Forms mails every field it is given, so it gets
+  subject, name, email (the address it answers to) and the written message only. Without a key the page writes the
+  e-mail and opens the visitor's mail program. Web3Forms refuses headless browsers: test with an ordinary user agent.
+- Entries, each with its own `from` so GA4 shows where inquiries start: header button (header), footer 服務指南
+  (footer), 公版獎盃 (standard), each model page (classic-A … E, with the model in the note), 品牌獎盃訂製 (custom),
+  禮贈品訂製 (gifts), 採購指南 (procurement), and 「想做類似的作品？」 at the end of every case and product page (case,
+  with the case title in the note). The header button used to open an e-mail; it opens this page now.
+- GA4: generate_lead with inquiry_type, quantity_range, buying_power, entry, method. Never a name, e-mail, telephone
+  or company (analytics.js recordLead). Who wrote is in the inbox, not in GA.

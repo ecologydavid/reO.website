@@ -131,7 +131,7 @@ export default function ClassicPage({page,id,data,onOpen}){
      {!!circular.length&&<div><dt>循環材料</dt><dd><span className="cp-stuff">{circular.map(([stuff,,slug],i)=><React.Fragment key={slug}>{i>0&&'、'}<a href={`#/read/pages/${slug}`}>{stuff}</a></React.Fragment>)}</span></dd></div>}
      {page.metadata?.designer&&<div><dt>合作設計師</dt><dd><span className="cp-price"><b>{page.metadata.designer}</b></span></dd></div>}
     </dl>
-    <div className="cp-actions"><StudioButton id={id}/><Button href={`mailto:${mail}`} variant="ghost" icon={<ActionIcon name="mail"/>}>寄信洽詢</Button></div>
+    <div className="cp-actions"><StudioButton id={id}/><Button href={`#/read/pages/inquiry?type=公版獎盃&model=${id}&from=classic-${id}`} variant="ghost" icon={<ActionIcon name="mail"/>}>洽詢這一款</Button></div>
     <p className="cp-hint">在銘版排版工作室編排文字與 LOGO，完成後可下載 PDF 與 EPS 檔。</p>
    </div>
   </header>
@@ -168,7 +168,7 @@ export default function ClassicPage({page,id,data,onOpen}){
 
   <aside className="cp-cta" aria-label="銘版排版工作室" data-reveal>
    <p>選擇這款公版獎盃，<wbr/>編排你的專屬文字與圖案。</p>
-   <div className="cp-actions"><StudioButton id={id}/><Button href={`mailto:${mail}`} variant="ghost" icon={<ActionIcon name="mail"/>}>寄信洽詢</Button><Button href={`tel:${phone}`} variant="ghost" icon={<ActionIcon name="phone"/>}>來電洽詢</Button></div>
+   <div className="cp-actions"><StudioButton id={id}/><Button href={`#/read/pages/inquiry?type=公版獎盃&model=${id}&from=classic-${id}`} variant="ghost" icon={<ActionIcon name="mail"/>}>洽詢這一款</Button><Button href={`tel:${phone}`} variant="ghost" icon={<ActionIcon name="phone"/>}>來電洽詢</Button></div>
   </aside>
  </article>;
 }

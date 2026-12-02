@@ -140,3 +140,7 @@
 @media(max-width:760px){.content-works-client{padding:10px 14px 9px 12px}}
 @media(prefers-reduced-motion:reduce){.content-works-photo.has-details>.content-works-main,.content-works-detail{transition:none;animation:none!important}}
 .content-entry.is-text{padding-top:20px;border-top:1px solid var(--folio-ink)}
+
+/* Case pages end by asking (2026-12-02): one line and the 洽詢訂製 button, between hairlines. */
+.content-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:clamp(48px,6vw,88px);padding:28px 0;border-top:1px solid var(--folio-ink);border-bottom:1px solid var(--folio-rule,#d9d6cc)}
+.content-ask p{margin:0;font:500 clamp(20px,1.8vw,26px)/1.5 var(--folio-serif,serif);letter-spacing:.04em;color:var(--folio-ink)}

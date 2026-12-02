@@ -186,7 +186,7 @@ export default function ProcurementPage() {
         <p>請提供用途、數量與希望到貨日。我們可以提供報價單，其他採購文件請先告知用途。</p>
         <p>{companyName}・統一編號 83502057<br/>新北市板橋區實踐路93巷43弄1號1樓</p>
       </div>
-      <div className="pg-actions"><Button href="mailto:service@re-o.co">service@re-o.co</Button><Button variant="ghost" href="tel:+886289665369">+886-2-8966-5369</Button></div>
+      <div className="pg-actions"><Button href="#/read/pages/inquiry?from=procurement">洽詢訂製</Button><Button variant="ghost" href="mailto:service@re-o.co">service@re-o.co</Button><Button variant="ghost" href="tel:+886289665369">+886-2-8966-5369</Button></div>
       <nav className="pg-faq-more" aria-label="更多服務說明"><ArrowLink href="#/read/pages/faq">常見問題</ArrowLink></nav>
     </section>
   </main>;
