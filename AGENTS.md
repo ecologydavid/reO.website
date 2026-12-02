@@ -1471,3 +1471,10 @@ material pages' main photo in 9–15 s.
   with the case title in the note). The header button used to open an e-mail; it opens this page now.
 - GA4: generate_lead with inquiry_type, quantity_range, buying_power, entry, method. Never a name, e-mail, telephone
   or company (analytics.js recordLead). Who wrote is in the inbox, not in GA.
+
+## Header link names never cut, procurement figures on phones (v1.20.1, 2026-12-03, owner's screenshots)
+- Header: the links had been allowed to shrink, so windows a little over 1100px (less the scrollbar) showed 「首」「公版獎」.
+  Links keep their own width (flex:none, nowrap). Room is made by range in header-v6.css: 1101–1240 smaller type and
+  spacing; 1241–1359 洽詢訂製 as its icon; 1321–1439 links closer; 1500–1719 a 22px header gap. When a label or
+  button in the header gets longer, measure the row again at each range, leaving 15px for a scrollbar.
+- 採購指南: on phones (≤600px) the three figures are rows, not columns (procurement.css); its units and labels are long.

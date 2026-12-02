@@ -33,3 +33,14 @@
  .pc-timeline :is(th,td){padding:8px 6px}
  .pc-timeline tbody th{width:4.5em}
 }
+
+/* v1.20.1 (owner, 2026-12-03: the three figures ran into each other on a phone): this page's units and labels are
+   long (個工作天可寄出 / 公版 1 至 9 件・銘版確認後), so on a phone the figures are three rows, not three columns. */
+@media(max-width:600px){
+ .folio-home.tx .pc .pg-faq-facts{grid-template-columns:minmax(0,1fr);gap:0}
+ .folio-home.tx .pc .pg-faq-facts>div{gap:4px;padding:14px 0;border-left:0;border-top:1px solid rgba(31,35,32,.16)}
+ .folio-home.tx .pc .pg-faq-facts>div:first-child{padding-top:0;border-top:0}
+ .folio-home.tx .pc .pg-faq-facts>div:last-child{padding-bottom:0}
+ .folio-home.tx .pc .pg-faq-facts dd{flex-direction:row;align-items:baseline;gap:8px}
+ .folio-home.tx .pc .pg-faq-facts dt{font-size:14px}
+}

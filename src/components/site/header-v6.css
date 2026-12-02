@@ -76,3 +76,22 @@
 @media(max-width:1240px) and (min-width:1101px){.folio-home .site-actions .site-ask{padding:6px;gap:0}.site-ask-label{display:none}}
 @media(max-width:760px){.folio-home .site-actions .site-ask{padding:6px;gap:0}.site-ask-label{display:none}}
 @media(max-width:400px){.folio-home .site-actions{gap:8px}}
+
+/* v1.20.1 (owner, 2026-12-03: link names were cut short, 「首」「公版獎」): a link never gives up part of its name. The
+   links had been allowed to shrink (overflow:hidden makes their smallest width zero), so a window a little over
+   1100px, less its scrollbar, clipped each name. They keep their own width now, and from 1101 to 1240 the type and
+   spacing step down so the whole row fits beside the mark and the two buttons. */
+.folio-home .site-links{flex:none}
+.folio-home .site-links>a{flex:none;white-space:nowrap}
+@media(max-width:1240px) and (min-width:1101px){
+ .folio-home .site-header-v5{gap:16px}
+ .folio-home .site-links{gap:0}
+ .folio-home .site-links>a{padding:0 9px;font-size:14px;letter-spacing:.02em}
+ .folio-home .site-links>a.has-sub{padding-right:22px}
+ .folio-home .site-links>a.has-sub::before{right:9px}
+}
+/* Since the links no longer shrink, the row is given its room in the two ranges where it had none:
+   1241 to 1359 洽詢訂製 is its mail icon alone (as below 1240); 1321 to 1439 the links sit closer. */
+@media(max-width:1359px) and (min-width:1241px){.folio-home .site-actions .site-ask{padding:6px;gap:0}.site-ask-label{display:none}}
+@media(max-width:1439px) and (min-width:1321px){.folio-home .site-links>a{padding:0 15px;font-size:15px;letter-spacing:.04em}.folio-home .site-links>a.has-sub{padding-right:28px}.folio-home .site-links>a.has-sub::before{right:12px}}
+@media(max-width:1719px) and (min-width:1500px){.folio-home .site-header-v5{gap:22px}}
