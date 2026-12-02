@@ -4,6 +4,31 @@ let initialized = false;
 let lastPage = '';
 let milestones = new Set();
 
+// Microsoft Clarity (owner, 2026-12-03, v1.21.0): recordings and heat maps. Same rule as GA: the public site only,
+// never the admin, never a local or test build, and fetched after the page has loaded. Clarity hides what is typed
+// into fields by default; the inquiry form and its summary are also marked data-clarity-mask, so no name, e-mail,
+// telephone or company is recorded.
+const clarityId = 'zmuangev8q';
+let clarityStarted = false;
+function startClarity() {
+  if (clarityStarted) return;
+  clarityStarted = true;
+  window.clarity ||= function () { (window.clarity.q ||= []).push(arguments); };
+  let requested = false;
+  const request = () => {
+    if (requested) return;
+    requested = true;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.clarity.ms/tag/' + clarityId;
+    document.head.append(script);
+  };
+  if (document.readyState === 'complete') setTimeout(request, 1500);
+  else { window.addEventListener('load', () => setTimeout(request, 1500), {once: true}); setTimeout(request, 8000); }
+}
+const onPublicSite = () => import.meta.env?.PROD && typeof location !== 'undefined' &&
+  publicHosts.includes(location.hostname) && !/\/admin(?:\/|$)/.test(location.pathname);
+
 function initialize() {
   window.dataLayer ||= [];
   window.gtag ||= function () { window.dataLayer.push(arguments); };
@@ -58,6 +83,7 @@ function initialize() {
 }
 
 export function recordPage() {
+  if (onPublicSite()) startClarity();
   if (!import.meta.env.PROD || !/^G-[A-Z0-9]+$/.test(measurementId || '') ||
       !publicHosts.includes(location.hostname) || /\/admin(?:\/|$)/.test(location.pathname)) return;
   const page = location.origin + location.pathname;
@@ -82,6 +108,12 @@ export function recordLead(params = {}) {
       !/\/admin(?:\/|$)/.test(location.pathname)) {
     if (!initialized) initialize();
     window.gtag('event', 'generate_lead', payload);
+  }
+  // Clarity: mark the recording so sent inquiries can be found, with where they started (no personal data).
+  if (onPublicSite() && window.clarity) {
+    window.clarity('event', 'inquiry_sent');
+    window.clarity('set', 'inquiry_entry', String(payload.entry || 'direct'));
+    window.clarity('set', 'inquiry_type', String(payload.inquiry_type || ''));
   }
   return payload;
 }

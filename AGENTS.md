@@ -1478,3 +1478,10 @@ material pages' main photo in 9–15 s.
   spacing; 1241–1359 洽詢訂製 as its icon; 1321–1439 links closer; 1500–1719 a 22px header gap. When a label or
   button in the header gets longer, measure the row again at each range, leaving 15px for a scrollbar.
 - 採購指南: on phones (≤600px) the three figures are rows, not columns (procurement.css); its units and labels are long.
+
+## Microsoft Clarity (v1.21.0, 2026-12-03, by request)
+- analytics.js startClarity(): project zmuangev8q, loaded like GA (public hosts only, never /admin/, never local or
+  test builds, after the page has loaded). Route changes are followed by Clarity itself.
+- Nothing personal is recorded: Clarity masks typed text by default, and the inquiry form and its sent summary carry
+  data-clarity-mask. Keep that attribute on any new place that shows a visitor's name, e-mail, telephone or company.
+- A sent inquiry marks its recording: event inquiry_sent, tags inquiry_entry and inquiry_type.

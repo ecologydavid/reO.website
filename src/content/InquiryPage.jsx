@@ -81,7 +81,7 @@ export default function InquiryPage() {
         <p className="iq-side-note">機關與企業採購的文件、付款與社會創新採購（Buying Power），寫在<a href="#/read/pages/procurement-guide">企業與機關採購指南</a>。</p>
       </aside>
 
-      {result ? <section className="iq-done" ref={doneRef} tabIndex={-1} aria-live="polite" aria-labelledby="iq-done-title">
+      {result ? <section className="iq-done" data-clarity-mask="true" ref={doneRef} tabIndex={-1} aria-live="polite" aria-labelledby="iq-done-title">
         <p className="iq-done-mark"><Tick /></p>
         <h2 id="iq-done-title">{result.mode === 'preview' ? '信件已經寫好，請在郵件程式按下傳送' : '已收到您的需求'}</h2>
         <p className="iq-done-lead">{result.mode === 'preview'
@@ -101,7 +101,7 @@ export default function InquiryPage() {
           {result.body && <Button type="button" variant="ghost" onClick={() => copy(result.body, 'body')}>{copied === 'body' ? '已複製' : '複製內容'}</Button>}
           <Button type="button" variant="ghost" onClick={() => { setResult(null); setForm(initialInquiry('')) }}>再填一筆</Button>
         </div>
-      </section> : <form className="iq-form" onSubmit={send} noValidate aria-label="洽詢訂製表單">
+      </section> : <form className="iq-form" data-clarity-mask="true" onSubmit={send} noValidate aria-label="洽詢訂製表單">
         <div className="iq-hp" aria-hidden="true"><label htmlFor="iq-website">Website</label><input id="iq-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={e => set('website', e.target.value)} /></div>
 
         <fieldset className="iq-q">
