@@ -37,12 +37,6 @@ export const INQUIRY_TYPES = [
 
 export const QUANTITY_RANGES = ['1–9 件', '10–29 件', '30–99 件', '100 件以上', '尚未確定'];
 
-export const BUYING_POWER_OPTIONS = [
-  { value: '需要', note: '配合提供社創登錄資訊與報價文件' },
-  { value: '不需要', note: '一般企業或活動採購' },
-  { value: '想先了解', note: '回覆時一併說明申請與計入方式' }
-];
-
 // True when the build has somewhere to post to; otherwise the page writes an e-mail for the visitor to send.
 // Web3Forms (owner's choice, 2026-12-02): the access key is made to sit in page code; it only lets the form send to the
 // inbox it was created for (key given by the owner 2026-12-02, live from v1.20.0). Empty = the page falls back to
@@ -73,7 +67,6 @@ export function initialInquiry(search = '') {
     exactQuantity: '',
     dueDate: '',
     dueUndecided: false,
-    buyingPower: '不需要',
     notes: model ? `公版 ${model} 款` : ref ? `參考案例：${ref}` : '',
     entry,
     website: '' // honeypot
@@ -121,7 +114,6 @@ export function formatInquiryEmail(data) {
     `需求類型：${data.inquiryType}`,
     `預計數量：${qty}`,
     `預計交期：${due}`,
-    `Buying Power 採購憑證：${data.buyingPower}`,
     ...(notes ? ['', '補充說明：', notes] : []),
     ...(data.entry ? ['', `進入表單的位置：${data.entry}`] : []),
     '',
@@ -137,7 +129,6 @@ export function buildLeadParams(data, method = 'inquiry_form') {
     currency: 'TWD',
     inquiry_type: data.inquiryType,
     quantity_range: data.quantityRange || '尚未確定',
-    buying_power: data.buyingPower || '不需要',
     entry: data.entry || 'direct',
     method
   };
@@ -177,7 +168,6 @@ export async function submitInquiry(data, { endpoint = defaultEndpoint, fetchImp
     quantity: describeQuantity(data),
     quantityRange: data.quantityRange,
     dueDate: describeDueDate(data),
-    buyingPower: data.buyingPower,
     notes: clean(data.notes),
     entry: data.entry || 'direct',
     message: body,

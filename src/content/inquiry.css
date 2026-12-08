@@ -69,8 +69,6 @@
 .iq .iq-field ::placeholder{color:#8b8f88}
 .iq .iq-field [aria-invalid=true]{border-color:#a1361f;box-shadow:0 0 0 1px #a1361f}
 .iq-error{margin:6px 0 0;font-size:13px;line-height:1.6;color:#a1361f}
-.iq-check{display:flex;align-items:flex-start;gap:10px;margin-top:26px;font-size:15px;line-height:1.7;color:var(--iq-ink);cursor:pointer}
-.iq-check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--iq-ink)}
 
 .iq-alert{margin:0 0 20px;padding:12px 16px;border:1px solid #a1361f;font-size:14px;line-height:1.7;color:#a1361f}
 .iq-submit{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding-top:28px;border-top:1px solid var(--iq-ink)}

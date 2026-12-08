@@ -60,7 +60,7 @@ export const written = {
   // yet possible. tests/search-words.test.mjs allows 綠色採購 only here and only in that form.
   '#/read/pages/procurement-guide': {
     title: '企業與機關採購指南｜獎盃報價、交期與綠色採購說明',
-    description: `${brandName}的企業採購指南。比較公版和全客製獎盃，查詢起訂量、銘版、交期、付款與再生材質，並了解 Buying Power 社會創新採購與環保認證申請進度。`
+    description: `${brandName}的企業採購指南。比較公版和全客製獎盃，查詢起訂量、銘版、交期、付款與再生材質，並了解採購所需文件與環保認證申請進度。`
   },
   '#/read/pages/inquiry': {
     title: '洽詢訂製｜客製化獎盃與企業禮贈品報價',

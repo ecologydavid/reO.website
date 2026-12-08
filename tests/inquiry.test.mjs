@@ -30,7 +30,7 @@ test('inquiry validation checks required enterprise fields and email format', ()
   assert.deepEqual(valid, {});
 });
 
-test('inquiry email formatting and GA4 generate_lead payload preserve all fields', async () => {
+test('inquiry email and GA4 preserve current fields and ignore the retired procurement option', async () => {
   const data = {
     ...initialInquiry('?type=專料評估'),
     organization: '某某科技股份有限公司',
@@ -47,7 +47,8 @@ test('inquiry email formatting and GA4 generate_lead payload preserve all fields
 
   const { subject, body, mailtoHref } = formatInquiryEmail(data);
   assert(subject.includes('某某科技股份有限公司') && subject.includes('專料評估'));
-  assert(body.includes('50 件（30–99 件）') && body.includes('2027-03-15') && body.includes('Buying Power 採購憑證：需要'));
+  assert(body.includes('50 件（30–99 件）') && body.includes('2027-03-15'));
+  assert.doesNotMatch(body, /Buying Power/);
   assert(mailtoHref.startsWith('mailto:service@re-o.co?subject='));
 
   const lead = buildLeadParams(data, 'inquiry_form');
@@ -55,7 +56,6 @@ test('inquiry email formatting and GA4 generate_lead payload preserve all fields
     currency: 'TWD',
     inquiry_type: '專料評估',
     quantity_range: '30–99 件',
-    buying_power: '需要',
     entry: 'direct',
     method: 'inquiry_form'
   });
@@ -78,7 +78,10 @@ test('inquiry email formatting and GA4 generate_lead payload preserve all fields
   assert.equal(liveRes.mode, 'live');
   assert.equal(posted.url, 'https://example.test/inquiry');
   assert.equal(posted.opts.method, 'POST');
-  assert(JSON.parse(posted.opts.body).organization === '某某科技股份有限公司');
+  const payload = JSON.parse(posted.opts.body);
+  assert.equal(payload.organization, '某某科技股份有限公司');
+  assert(!Object.hasOwn(payload, 'buyingPower'));
+  assert.doesNotMatch(payload.message, /Buying Power/);
 
   // Honeypot silently filters spam without hitting the endpoint.
   let called = false;
@@ -93,6 +96,7 @@ test('inquiry email formatting and GA4 generate_lead payload preserve all fields
 test('inquiry page route is wired and indexed for prerender without cluttering public lists', () => {
   assert(read('src/content/ContentSite.jsx').includes("designed['#/read/pages/inquiry']=()=><InquiryPage/>;"));
   assert(read('src/analytics.js').includes("'generate_lead'"));
+  assert.doesNotMatch(read('src/content/InquiryPage.jsx'), /buying[ _-]*power/i);
   const index = JSON.parse(read('src/data/content-index.json'));
   const entry = index.pages.find(p => p.path === '#/read/pages/inquiry');
   assert(entry && entry.hidden === true && existsSync(new URL(`public/content/pages/${entry.id}.json`, root)));

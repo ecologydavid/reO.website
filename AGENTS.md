@@ -1485,3 +1485,8 @@ material pages' main photo in 9–15 s.
 - Nothing personal is recorded: Clarity masks typed text by default, and the inquiry form and its sent summary carry
   data-clarity-mask. Keep that attribute on any new place that shows a visitor's name, e-mail, telephone or company.
 - A sent inquiry marks its recording: event inquiry_sent, tags inquiry_entry and inquiry_type.
+
+## Public procurement information (v1.21.1, 2026-12-09, by request)
+- Remove Buying Power procurement information from public pages, metadata and llms.txt. The KPMG coal-ash trophy
+  case stays at its existing address, with work photographs and a description of the design.
+- The procurement guide has 15 questions. The inquiry form, email and lead event omit the retired procurement field.

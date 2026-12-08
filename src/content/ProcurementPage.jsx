@@ -25,8 +25,8 @@ const photos = {
     alt: '工作室內分類收存的再生材料原料', caption: '工作室收存的循環原料實照'
   },
   procurement: {
-    src: '/content/images/c8f63208cfee75a796.webp', width: 1440, height: 720,
-    alt: '以再生煤灰製作的 Buying Power 獎盃', caption: 'Buying Power 頒獎獎盃委製實照'
+    src: '/content/images/1ddeb38cafaf8510d0.webp', width: 1440, height: 720,
+    alt: '台電委製的再生煤灰衛浴組', caption: '台電煤灰衛浴組'
   }
 };
 
@@ -54,7 +54,6 @@ const caseLinks = [
   ['national-sustainability-award', '國家永續發展獎獎盃｜行政院國家永續發展委員會', '2024–2025・白色再生大理石'],
   ['national-sustainable-development-award-–-gift-keychain', 'SDGs 國家永續發展獎鑰匙圈｜行政院國家永續發展委員會', '2025・再生大理石'],
   ['environmental-education-action-plan-achievement-trophy', '環境教育行動方案執行成果獎盃｜環境部', '2025・焚化再生粒料、稻穀灰'],
-  ['kpmg-buying-power-trophy', 'Buying Power 社會創新採購獎勵獎盃｜KPMG', '2022–2025・煤灰'],
   ['taipower-bathroom-set', '煤灰衛浴組｜台灣電力公司', '2020・煤灰']
 ];
 
@@ -116,14 +115,7 @@ const groups = [
       <p>是，{brandName}的獎盃與禮贈品皆在台灣設計與製作。工作室位於新北市板橋區。</p>
     }
   ]},
-  {id: 'green', title: '社會創新採購與認證', photo: photos.procurement, items: [
-    {id: 'buying-power', question: '可以列入社會創新採購（Buying Power）嗎？', answer: <>
-      <p>可以。{brandName}所屬的{companyName}已登錄於經濟部中小及新創企業署的社會創新平台。符合當年度簡章規定的採購，可計入 Buying Power 採購獎的採購金額。採購計算期間、申請方式及應備文件，以當年度公告為準。</p>
-      <ul className="pc-cases">
-        <li><a href="https://startup.sme.gov.tw/sitaiwan/Home/Org?Fid=646" target="_blank" rel="noopener noreferrer">查看{companyName}的登錄資料</a></li>
-        <li><a href="https://startup.sme.gov.tw/sitaiwan/Home/BuyingPower/introduction/1" target="_blank" rel="noopener noreferrer">查看 Buying Power 採購獎勵機制</a></li>
-      </ul>
-    </>},
+  {id: 'green', title: '採購認證與文件', photo: photos.procurement, items: [
     {id: 'labels', alternate: 'green-procurement', question: '有環保標章、第三方認證、檢測報告或 ESG 評級嗎？', answer:
       <p>目前正辦理獎盃的環保標章申請，尚未取得標章。若貴公司有綠色採購要求，或指定第三方認證、檢測報告或 ESG 評級，請在詢價時提供所需項目，以便事先確認。</p>
     }
@@ -170,7 +162,7 @@ export default function ProcurementPage() {
       <div className="pg-title">
         <p className="content-display" aria-hidden="true">Procurement</p>
         <h1>{title}</h1>
-        <Statement text="在採購前比較公版與全客製，確認費用、交期，以及需要準備的資料。這裡也有再生材質選擇、企業自有廢料的評估方式，以及 Buying Power 採購與認證說明。"/>
+        <Statement text="在採購前比較公版與全客製，確認費用、交期，以及需要準備的資料。這裡也有再生材質選擇、企業自有廢料的評估方式，以及採購所需的認證與文件說明。"/>
       </div>
       <dl className="pg-faq-facts">{facts.map(([n, unit, label]) => <div key={label}>
         <dt>{label}</dt><dd><strong><CountUp value={n}/></strong><span>{unit}</span></dd>

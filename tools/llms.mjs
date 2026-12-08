@@ -60,7 +60,7 @@ ${classic.map(m => `- [${m.id} 款 ${names[m.id]}](${site}/products/${m.slug}/)�
 - [匠子 CHANZ STUDIO](${url('#/read/pages/chanz-studio')})：自有生活品牌與歷年展覽、課程。
 - [3D 建模與設計](${url('#/read/pages/3d-modeling')})
 - [常見問題](${url('#/read/pages/faq')})：訂製方式、交期、校稿、配送與材質。
-- [企業與機關採購指南](${url('#/read/pages/procurement-guide')})：公版與全客製的起訂量、銘版檔案、交期、付款及 100 件全客製時程範例。也說明再生材質、企業廢料評估、Buying Power 社會創新採購及認證進度。
+- [企業與機關採購指南](${url('#/read/pages/procurement-guide')})：公版與全客製的起訂量、銘版檔案、交期、付款及 100 件全客製時程範例。也說明再生材質、企業廢料評估、採購所需文件及認證進度。
 - [運送政策](${url('#/read/about/delivery-policy')})
 
 ## 常見問題

@@ -78,7 +78,7 @@ export default function InquiryPage() {
           <div><dt>電話</dt><dd><a href={INQUIRY_PHONE_HREF}>{INQUIRY_PHONE}</a><small>週一至週五 10:30–18:00</small></dd></div>
           <div><dt>公司</dt><dd>{companyName}<small>統一編號 83502057</small></dd></div>
         </dl>
-        <p className="iq-side-note">機關與企業採購的文件、付款與社會創新採購（Buying Power），寫在<a href="#/read/pages/procurement-guide">企業與機關採購指南</a>。</p>
+        <p className="iq-side-note">報價文件與付款說明，請參考<a href="#/read/pages/procurement-guide">企業與機關採購指南</a>。</p>
       </aside>
 
       {result ? <section className="iq-done" data-clarity-mask="true" ref={doneRef} tabIndex={-1} aria-live="polite" aria-labelledby="iq-done-title">
@@ -93,7 +93,6 @@ export default function InquiryPage() {
           <div><dt>需要的日期</dt><dd>{describeDueDate(result.form)}</dd></div>
           <div><dt>單位</dt><dd>{result.form.organization}</dd></div>
           <div><dt>聯絡人</dt><dd>{result.form.contactName}　{result.form.email}{result.form.phone ? `　${result.form.phone}` : ''}</dd></div>
-          {result.form.buyingPower === '需要' && <div><dt>採購文件</dt><dd>需要 Buying Power 相關文件</dd></div>}
           {result.form.notes && <div><dt>補充</dt><dd>{result.form.notes}</dd></div>}
         </dl>
         <div className="iq-done-actions">
@@ -139,7 +138,6 @@ export default function InquiryPage() {
               <textarea id="iq-notes" name="notes" rows={3} placeholder="例：公版 D 款 40 座；或想用廠內的回收粉料做年度獎盃。" value={form.notes} onChange={e => set('notes', e.target.value)} />
             </div>
           </div>
-          <label className="iq-check"><input type="checkbox" checked={form.buyingPower === '需要'} onChange={e => set('buyingPower', e.target.checked ? '需要' : '不需要')} /><span>需要社會創新採購（Buying Power）相關文件</span></label>
         </fieldset>
 
         {failed && <p className="iq-alert" role="alert">{failed}</p>}
