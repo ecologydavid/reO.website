@@ -535,3 +535,13 @@
  .folio-home .pg-top-photo .pg-contact{padding:8px 20px 24px}
  .folio-home .pg-top-photo .pg-contact dl>div:nth-last-child(2){border-bottom:1px solid rgba(31,35,32,.14)}
 }
+
+/* v1.22.0: 直接看案例 etc. — on a phone, straight past the opening to the list (ContentLibrary). */
+.pg-jump{display:none}
+@media(max-width:760px){
+ .pg-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:18px;padding:0 18px;border-radius:999px;background:#1f2320;color:#fff;font:600 15px/1 var(--tx-sans,sans-serif);letter-spacing:.04em;text-decoration:none}
+ .pg-jump svg{width:14px;height:14px}
+ .pg-jump:focus-visible{outline:2px solid #1f2320;outline-offset:3px}
+ .folio-home.tx .pg-top-photo .pg-jump{background:#fff;color:#1f2320}
+ .content-works-head{scroll-margin-top:72px}
+}

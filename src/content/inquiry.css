@@ -102,3 +102,18 @@
 @media(prefers-reduced-motion:reduce){.iq *{transition:none!important}}
 .iq-req-note{margin:-12px 0 20px;font-size:13px;color:var(--iq-muted)}
 .iq-req-note b{font-weight:400;color:#a1361f}
+
+/* v1.22.0 (owner, 2026-12-10): on a phone the questions start right under the heading; the company details and the
+   procurement note follow the form. The aside opens up (display:contents) so its parts can sit either side of it. */
+.iq-quick{display:none}
+@media(max-width:1000px){
+ .iq-layout{gap:0}
+ .iq-side{display:contents}
+ .iq-side>*{order:0}
+ .iq-form,.iq-done{order:1;margin-top:28px}
+ .iq-direct,.iq-side-note{order:2}
+ .iq-direct{margin-top:48px}
+ .iq-quick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+ .iq-quick a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(31,35,32,.24);border-radius:999px;font-size:15px;font-weight:500;color:var(--iq-ink);text-decoration:none}
+ .iq-quick .rv-icon{width:15px;height:15px}
+}

@@ -73,6 +73,8 @@ export default function InquiryPage() {
         <p className="iq-en" lang="en" aria-hidden="true">Inquiry</p>
         <h1>洽詢訂製</h1>
         <p className="iq-lead"><span>告訴我們想做什麼、</span><span>大約多少、何時需要，</span><span>我們以 Email 回覆報價與時程。</span></p>
+        {/* v1.22.0: phones get the form first; this one line keeps e-mail and telephone a tap away above it. */}
+        <p className="iq-quick" aria-label="直接聯繫"><a href={`mailto:${INQUIRY_EMAIL}`}><ActionIcon name="mail" />Email</a><a href={INQUIRY_PHONE_HREF}><ActionIcon name="phone" />來電</a></p>
         <dl className="iq-direct" aria-label="直接聯繫">
           <div><dt>信箱</dt><dd><a href={`mailto:${INQUIRY_EMAIL}`}>{INQUIRY_EMAIL}</a><button type="button" onClick={() => copy(INQUIRY_EMAIL, 'mail')}>{copied === 'mail' ? '已複製' : '複製'}</button></dd></div>
           <div><dt>電話</dt><dd><a href={INQUIRY_PHONE_HREF}>{INQUIRY_PHONE}</a><small>週一至週五 10:30–18:00</small></dd></div>

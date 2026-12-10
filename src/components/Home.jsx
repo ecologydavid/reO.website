@@ -92,6 +92,8 @@ function Hero({ onPreview }) {
     <GoldDust gust={active} running={!paused} />
     <div className="rv-hero-panel">
       {heroSlides.map((s, i) => <img key={s.id} className={`rv-hero-haze${s.id === (heroSlides.some(h => h.id === slide.id) ? slide.id : heroSlides[active].id) ? ' is-active' : ''}`} src={s.haze} alt="" aria-hidden="true" />)}
+      {/* v1.22.0 (owner, 2026-12-10): on a phone the three services are one tap away, just under the photograph. */}
+      <nav className="rv-hero-doors" aria-label="服務入口">{[['公版獎盃','#/explore/standard'],['品牌獎盃訂製','#/read/pages/custom'],['禮贈品訂製','#/explore/products']].map(([name,href])=><a key={href} href={href}>{name}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>)}</nav>
       <p className="rv-hero-kicker"><span>{brandName}</span>客製獎盃・企業禮贈品</p>
       <div className="rv-hero-copy">
         <div className="rv-hero-positioning">

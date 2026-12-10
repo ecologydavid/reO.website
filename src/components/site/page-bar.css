@@ -1,0 +1,30 @@
+/* v1.22.0: the way back while reading (PageBar.jsx). Phone: a bar along the bottom; computer: a pill at the lower left. */
+.page-bar{position:fixed;z-index:60;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.page-bar.is-shown{opacity:1;transform:none;pointer-events:auto}
+.page-bar a,.page-bar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:999px;font:600 15px/1 var(--tx-sans,sans-serif);letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.page-bar .page-bar-back{padding:0 18px 0 14px;background:#f3f1ec;color:#1f2320}
+.page-bar .page-bar-back span{font-weight:400;transition:transform .25s}
+.page-bar .page-bar-back:is(:hover,:focus-visible){background:#e9e6dd}
+.page-bar .page-bar-back:hover span{transform:translateX(-3px)}
+.page-bar .page-bar-ask{padding:0 18px;background:#1f2320;color:#fff}
+.page-bar .page-bar-ask .rv-icon{width:16px;height:16px}
+.page-bar .page-bar-top{flex:none;width:44px;padding:0;background:#f3f1ec;color:#1f2320}
+.page-bar .page-bar-top:is(:hover,:focus-visible){background:#e9e6dd}
+.page-bar .page-bar-top svg{width:16px;height:16px}
+.page-bar :focus-visible{outline:2px solid #1f2320;outline-offset:2px}
+/* Computer: a quiet pill, bottom left; the header (one scroll up) has 洽詢訂製. */
+@media(min-width:761px){
+ .page-bar{left:max(24px,env(safe-area-inset-left));bottom:24px;padding:5px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 1px 2px rgba(31,35,32,.08),0 10px 28px -12px rgba(31,35,32,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+ .page-bar .page-bar-ask{display:none}
+ .page-bar a,.page-bar button{min-height:40px;font-size:14px}
+ .page-bar .page-bar-top{width:40px}
+}
+/* Phone: the full width of the screen, above the home indicator. */
+@media(max-width:760px){
+ .page-bar{left:0;right:0;bottom:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid rgba(31,35,32,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+ .page-bar .page-bar-back{flex:1 1 auto;min-width:0;justify-content:flex-start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .page-bar .page-bar-ask{flex:none}
+ /* The page's end (footer) is never under the bar. */
+ .content-site:has(.page-bar){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.page-bar,.page-bar *{transition:none!important}}

@@ -6,6 +6,7 @@ import {setPageMeta} from '../seo.js';
 import {written,faqData} from './pageMeta.js';
 import {groups,questions} from './faq.js';
 import CountUp from '../components/site/CountUp.jsx';
+import PageBar,{useBack} from '../components/site/PageBar.jsx';
 import './pages.css';
 // 常見問題. The questions and answers live in faq.js (plain data, also read by the structured data and llms.txt);
 // this file is the page. Three numbers lead so the essentials read in seconds; every answer stays open (no accordion)
@@ -24,9 +25,10 @@ const rich={
 };
 const numberOf=Object.fromEntries(questions.map(q=>[q.id,q.n]));
 export default function FaqPage(){
+ const back=useBack('support'); // v1.22.0: the way back stays in reach on this long page
  useEffect(()=>{setPageMeta({...written['#/read/pages/faq'],trail:[['首頁','#/'],['常見問題','#/read/pages/faq']],data:faqData(questions.map(q=>[q.q,q.a]))})},[]);
  return <main className="pg pg-faq">
-  <div className="folio-gutter"><nav className="content-breadcrumb" aria-label="麵包屑"><a href="#/">首頁</a><span>/</span><span>服務指南</span><span>/</span><span>常見問題</span></nav></div>
+  <div className="folio-gutter"><nav className="content-breadcrumb" aria-label="麵包屑"><a href="#/">首頁</a><span>/</span><a href="#/explore/support">服務指南</a><span>/</span><span>常見問題</span></nav></div>
   <header className="pg-top folio-gutter">
    <div className="pg-title"><p className="content-display" aria-hidden="true">FAQ</p><h1>常見問題</h1><Statement text="訂製、交期與配送，先看這裡。"/></div>
    <dl className="pg-faq-facts">{facts.map(([n,unit,label])=><div key={label}><dt>{label}</dt><dd><strong><CountUp value={n}/></strong><span>{unit}</span></dd></div>)}</dl>
@@ -42,5 +44,6 @@ export default function FaqPage(){
    <div className="pg-actions"><Button href="mailto:service@re-o.co">service@re-o.co</Button><Button variant="ghost" href="tel:+886289665369">+886-2-8966-5369</Button></div>
    <nav className="pg-faq-more" aria-label="更多服務說明"><ArrowLink href="#/read/about/delivery-policy">運送說明</ArrowLink></nav>
   </section>
+  <PageBar back={back}/>
  </main>;
 }

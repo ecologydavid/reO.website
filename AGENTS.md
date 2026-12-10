@@ -1490,3 +1490,27 @@ material pages' main photo in 9–15 s.
 - Remove Buying Power procurement information from public pages, metadata and llms.txt. The KPMG coal-ash trophy
   case stays at its existing address, with work photographs and a description of the design.
 - The procurement guide has 15 questions. The inquiry form, email and lead event omit the retired procurement field.
+
+## Wayfinding: phone menu, back links, list state (v1.22.0, 2026-12-10, owner-approved plan)
+- Owner: the phone site felt hard to use (menu buttons spread out and hard to tell from pages; the breadcrumb leaves
+  with the scroll, so going back meant scrolling to the top). Plan approved and carried out in full.
+- Phone menu (SiteHeader.jsx SiteMenu): first level only, 首頁 + six groups + 服務指南 (#/explore/support). The name opens
+  the group's page; a separate round 48px button shows its pages (group.menu.slice(1), with notes and model letters).
+  The current group starts open. Then 洽詢訂製 (?from=menu), the Pinkoi shop marked as leaving the site, e-mail, phone.
+- Phone header: 洽詢訂製 and 選單 in words; the Pinkoi pill lives in the menu below 761px. Laptops 1241–1359 keep the word
+  洽詢訂製 (Pinkoi drops its arrow chip there). Measured with no overflow from 320 to 1920px.
+- Desktop header: a link's name opens its page; the arrow is its own button (.site-sub-toggle, lying over the link's
+  right padding so the row keeps its width) that opens or closes the panel. Mouse hover still opens panels.
+- History (router.js): each entry carries a key and the route it came from. scrollMemory.js keeps every entry's scroll
+  position and restores it on back/forward/reload (browser restoring is manual). A new page opens at its top.
+- Lists (ContentLibrary.jsx) keep filter and search in the address (?filter=…&q=…) through rewriteQuery, which does not
+  count as a new page; the last list address per category is in sessionStorage (reo:list:<category>).
+- Back links (PageBar.jsx useBack): if the visitor came from a list or home in this tab, 「← 返回…」 names it and goes back in
+  history (filter, search and scroll as they left them); otherwise the last list of that kind, else the list itself.
+  Used on detail pages (top back link, the pager's 回到…), the FAQ and the procurement guide.
+- PageBar: after the breadcrumb scrolls away, phones get a bottom bar (返回 | 洽詢訂製 | ↑, ?from=bar) and computers a
+  small pill at the lower left (返回 | ↑). The content area leaves room for the phone bar.
+- Phones: home shows three service doors under the hero photograph (rv-hero-doors); list pages have a 「直接看…」 link to
+  their list; the inquiry page shows the form right after its heading (Email / 來電 buttons above), company details after.
+- Checked: filter 企業獎盃 → case → read down → 返回 returns to the same 38 works at the same scroll position (phone and
+  desktop); a direct visit's back link leads to the list; a header link to the plain list clears filter and search.

@@ -6,6 +6,7 @@ import {small} from '../components/site/responsive.js';
 import {brandName, companyName} from '../brand.js';
 import {setPageMeta} from '../seo.js';
 import {written} from './pageMeta.js';
+import PageBar, {useBack} from '../components/site/PageBar.jsx';
 import './pages.css';
 import './procurement.css';
 
@@ -147,6 +148,7 @@ function GuideSection({group}) {
 }
 
 export default function ProcurementPage() {
+  const back = useBack('support'); // v1.22.0: the way back stays in reach on this long page
   const meta = written[route];
   useEffect(() => {
     setPageMeta({...meta, trail: [['首頁', '#/'], ['服務指南', '#/explore/support'], [title, route]], canonical: route, image: photos.selection});
@@ -181,5 +183,6 @@ export default function ProcurementPage() {
       <div className="pg-actions"><Button href="#/read/pages/inquiry?from=procurement">洽詢訂製</Button><Button variant="ghost" href="mailto:service@re-o.co">service@re-o.co</Button><Button variant="ghost" href="tel:+886289665369">+886-2-8966-5369</Button></div>
       <nav className="pg-faq-more" aria-label="更多服務說明"><ArrowLink href="#/read/pages/faq">常見問題</ArrowLink></nav>
     </section>
+    <PageBar back={back}/>
   </main>;
 }

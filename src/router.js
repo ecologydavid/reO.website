@@ -37,13 +37,27 @@ export function fromLocation(loc){
 }
 const browser=typeof window!=='undefined';
 let current=browser?fromLocation(window.location):'#/';
+// v1.22.0 (owner, 2026-12-10: going back should land where you were): every history entry carries a key and the route
+// it was opened from. App keeps each key's scroll position and puts it back on the browser's back and forward; a
+// detail page reads `from` to send its back link to the very list (filter included) the visitor came from.
+let lastMove='load';
+export const lastNavigation=()=>lastMove;
+export const historyKey=()=>browser?window.history.state?.k||'':'';
+export const cameFrom=()=>browser?window.history.state?.from||'':'';
+const entry=from=>({k:Math.random().toString(36).slice(2,10),from});
 const listeners=new Set();
-const emit=()=>{const next=fromLocation(window.location);if(next===current)return;current=next;listeners.forEach(f=>f(current))};
+// `rewritten`: a list wrote its filter into the address without telling the app (rewriteQuery). If a link then leads
+// back to the list's plain address, the route looks unchanged, so the list is told to start over ('route-reset').
+let rewritten=false;
+const emit=(move='push')=>{const next=fromLocation(window.location);if(next===current){if(rewritten){rewritten=false;window.dispatchEvent(new Event('route-reset'))}return}rewritten=false;lastMove=move;current=next;listeners.forEach(f=>f(current))};
 const revisit=()=>window.dispatchEvent(new Event('route-revisit'));
 export const currentRoute=()=>current;
 export function subscribe(f){listeners.add(f);return()=>listeners.delete(f)}
 export function useRoute(){return useSyncExternalStore(subscribe,currentRoute,currentRoute)}
-export function navigate(name,{replace=false}={}){if(name===current){revisit();return}if(offline){window.location.hash=name.slice(1);return}window.history[replace?'replaceState':'pushState'](null,'',toPath(name));emit()}
+export function navigate(name,{replace=false}={}){if(name===current){revisit();return}if(offline){window.location.hash=name.slice(1);return}window.history[replace?'replaceState':'pushState'](replace?{...window.history.state}:entry(current),'',toPath(name));emit(replace?'replace':'push')}
+// A list keeps its filter and search words in its own address without counting as a new page: the address changes,
+// the route and scroll stay (ContentLibrary calls this). Back from a case then returns to the same filtered list.
+export function rewriteQuery(name){if(offline||!browser)return;const to=toPath(name);if(to===window.location.pathname+window.location.search)return;window.history.replaceState({...window.history.state},'',to);rewritten=fromLocation(window.location)!==current}
 if(offline){
  window.addEventListener('hashchange',emit);
  document.addEventListener('click',event=>{
@@ -54,8 +68,10 @@ if(offline){
 }
 else if(browser){
  // An old hash link (#/read/…) arrives: show the same page at its new address.
- if(window.location.hash.startsWith('#/'))window.history.replaceState(null,'',toPath(window.location.hash));
- window.addEventListener('popstate',emit);
+ if(window.location.hash.startsWith('#/'))window.history.replaceState(window.history.state,'',toPath(window.location.hash));
+ if(!window.history.state?.k)window.history.replaceState({...entry(''),...window.history.state},'',window.location.href);
+ if('scrollRestoration' in window.history)window.history.scrollRestoration='manual';
+ window.addEventListener('popstate',()=>emit('pop'));
  // In-site links change the address without reloading. Left alone: new tabs, downloads, modified clicks, other
  // sites, files (anything with an extension) and links a component already handled.
  document.addEventListener('click',e=>{
@@ -66,7 +82,7 @@ else if(browser){
   if(a.pathname===window.location.pathname&&a.search===window.location.search&&a.hash)return;
   e.preventDefault();
   if(a.pathname===window.location.pathname&&a.search===window.location.search){revisit();return}
-  window.history.pushState(null,'',a.pathname+a.search);
+  window.history.pushState(entry(current),'',a.pathname+a.search);
   emit();
  });
 }

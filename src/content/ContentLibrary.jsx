@@ -16,6 +16,7 @@ import {serviceData,written} from './pageMeta.js';
 import DoorNote from '../components/site/DoorNote.jsx';
 import {edgeFill} from './edgeFill.js';
 import CountUp from '../components/site/CountUp.jsx';
+import {currentRoute,rewriteQuery} from '../router.js';
 import './pages.css';
 import './library-v71.css';
 const pad=n=>String(n).padStart(2,'0');
@@ -71,13 +72,24 @@ function MaterialEntry({page,index,group}){
 const filterKey=filter=>filter==='IP聯名設計'?'IP生活設計':filter;
 const filterLabel=filter=>filter==='IP生活設計'?'IP聯名設計':filter;
 
-export default function ContentLibrary({category,filter:routeFilter='',section=''}){
+// v1.22.0: on a phone the list sits about two screens down; one link under the opening words goes straight to it.
+const jumpLabels={cases:'直接看案例',materials:'直接看九種材料',standard:'直接看五款公版',products:'直接看禮贈品作品',journal:'直接看文章'};
+export default function ContentLibrary({category,filter:routeFilter='',query:routeQuery='',section=''}){
  const initialFilter=filterKey(routeFilter);
  const info=categoryInfo[category]||categoryInfo.cases,landing=landings[category]||{};
- const [filter,setFilter]=useState(initialFilter),[query,setQuery]=useState('');
- const routeKey=`${category}:${section}:${routeFilter}`;
+ const [filter,setFilter]=useState(initialFilter),[query,setQuery]=useState(routeQuery);
+ const routeKey=`${category}:${section}:${routeFilter}:${routeQuery}`;
  const [previousRoute,setPreviousRoute]=useState(routeKey);
- if(previousRoute!==routeKey){setPreviousRoute(routeKey);setFilter(initialFilter);setQuery('')}
+ if(previousRoute!==routeKey){setPreviousRoute(routeKey);setFilter(initialFilter);setQuery(routeQuery)}
+ // v1.22.0 (owner, 2026-12-10): the chosen filter and search words live in the list's address (?filter=…&q=…), so
+ // back from a case returns to the same filtered list, and a detail page's back link can lead to it (reo:list:…).
+ // Writing the address does not count as a new page (router.js rewriteQuery).
+ useEffect(()=>{
+  if(!currentRoute().startsWith(`#/explore/${category}`))return;
+  const write=()=>{const p=new URLSearchParams();if(filter)p.set('filter',filterLabel(filter));if(query.trim())p.set('q',query.trim());const name=`#/explore/${category}`+(String(p)?`?${p}`:'');rewriteQuery(name);try{sessionStorage.setItem(`reo:list:${category}`,name)}catch{/* private mode */}};
+  const timer=setTimeout(write,query?400:0);return()=>clearTimeout(timer);
+ },[category,filter,query]);
+ useEffect(()=>{const reset=()=>{const p=new URLSearchParams(window.location.search);setFilter(filterKey(p.get('filter')||''));setQuery(p.get('q')||'')};window.addEventListener('route-reset',reset);return()=>window.removeEventListener('route-reset',reset)},[]);
  // v64 (owner, 2026-11-17): the whole list shows at once, no 載入更多 button. The longest list is 64 cards; their photos
  // load lazily as they near the screen, so the cost is the card markup only, and every work is in the page for search.
  const limit=Infinity,setLimit=()=>{};
@@ -107,7 +119,7 @@ export default function ContentLibrary({category,filter:routeFilter='',section='
       block of its own below them. */}
   <header className={`pg-top folio-gutter${landing.hero?' pg-top-photo':''}`}>
    {landing.hero&&<img className="pg-ground" {...casePreview(landing.hero.src,'100vw')} alt={landing.hero.alt} width={landing.hero.width} height={landing.hero.height} fetchPriority="high" style={{objectPosition:landing.hero.position}}/>}
-   <div className="pg-title">{landing.en&&<p className="content-display" aria-hidden="true">{landing.en}</p>}<h1>{landing.title||info.label}</h1><Statement text={written[category==='custom'?'#/read/pages/custom':`#/explore/${category}`]?.description||info.intro}/></div>
+   <div className="pg-title">{landing.en&&<p className="content-display" aria-hidden="true">{landing.en}</p>}<h1>{landing.title||info.label}</h1><Statement text={written[category==='custom'?'#/read/pages/custom':`#/explore/${category}`]?.description||info.intro}/>{jumpLabels[category]&&<a className="pg-jump" href="#works" onClick={e=>{e.preventDefault();const head=document.getElementById('works');head?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});head?.focus({preventScroll:true})}}>{jumpLabels[category]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}</div>
    {landing.card&&<div className={`pg-contact${landing.stats?' is-stats':landing.card==='groups'?' is-groups':''}`}>
     <dl>{landing.stats?landing.stats.map(([label,value,unit])=><div key={label}><dt>{label}</dt><dd><strong><CountUp value={value}/></strong><span>{unit}</span></dd></div>):landing.card==='groups'?filters.map(f=><div key={f}><dt><button className="pg-filter-link" onClick={()=>choose(f)}>{f}</button></dt><dd><strong>{counts[f]}</strong><span>{landing.unit}</span></dd></div>):landing.card.map(([en,label,value,wide])=><div key={en} className={wide}><dt><span>{en}</span>{label}</dt><dd>{value}</dd></div>)}</dl>
     <div className="pg-actions">{landing.actions.map(([label,href,variant])=><Button key={href} href={href} {...(href.startsWith('#/preview/')?studioTab:{})} variant={variant} icon={iconFor(href)}>{label}</Button>)}</div>

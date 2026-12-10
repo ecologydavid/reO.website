@@ -2,7 +2,9 @@ import React,{lazy,Suspense,useEffect,useState} from 'react';
 import Home from './components/Home.jsx';
 import {setPageMeta} from './seo.js';
 import {studioMeta} from './studioMeta.js';
-import {useRoute,navigate} from './router.js';
+import {useRoute,navigate,lastNavigation} from './router.js';
+import {startScrollMemory,restoreScroll,savedScroll} from './scrollMemory.js';
+startScrollMemory();
 import {BrandLogo,openStudio} from './components/site/ui.jsx';
 const loaders={editor:()=>import('./editor/Editor.jsx'),content:()=>import('./content/ContentSite.jsx'),admin:()=>import('./admin/AdminSite.jsx')};
 const LazyEditor=lazy(loaders.editor),LazyContent=lazy(loaders.content),LazyAdmin=lazy(loaders.admin),ready={};
@@ -20,12 +22,17 @@ export async function preloadRoute(name){
  }
 }
 // #/brands is the brand wall on the home page; the hash is kept so existing links still land on it.
-function readRoute(hash){const m=hash.match(/^#\/preview\/([A-E])$/);if(m)return {kind:'editor',modelId:m[1]};const [path,query='']=hash.split('?'),params=new URLSearchParams(query),section=params.get('section')==='works'?'works':'';if(path.startsWith('#/read/'))return {kind:'read',path,section:path==='#/read/pages/custom'?section:''};if(path.startsWith('#/explore/')){const category=path.slice(10);return {kind:'explore',category,filter:params.get('filter')||'',section:category==='products'?section:''}}
+function readRoute(hash){const m=hash.match(/^#\/preview\/([A-E])$/);if(m)return {kind:'editor',modelId:m[1]};const [path,query='']=hash.split('?'),params=new URLSearchParams(query),section=params.get('section')==='works'?'works':'';if(path.startsWith('#/read/'))return {kind:'read',path,section:path==='#/read/pages/custom'?section:''};if(path.startsWith('#/explore/')){const category=path.slice(10);return {kind:'explore',category,filter:params.get('filter')||'',query:params.get('q')||'',section:category==='products'?section:''}}
 if(hash==='#/brands')return {kind:'home',section:'brands'};if(hash.split('?')[0]==='#/admin')return {kind:'admin',open:new URLSearchParams(hash.split('?')[1]||'').get('case')||''};return {kind:'home'};}
 export default function App(){
   const name=useRoute(),route=React.useMemo(()=>readRoute(name),[name]),first=React.useRef(true);
-  // A new page starts at its top (not on first load, where the browser restores the position).
-  useEffect(()=>{if(first.current){first.current=false;return}if(route.section!=='works'&&route.path!=='#/read/pages/awards')window.scrollTo(0,0)},[name,route.section,route.path]);
+  // A new page starts at its top. Back and forward (and a reload) return to where the visitor was (scrollMemory.js).
+  useEffect(()=>{
+   const move=first.current?'load':lastNavigation();first.current=false;
+   if(move==='pop'){restoreScroll();return}
+   if(move==='load'){const type=performance.getEntriesByType?.('navigation')?.[0]?.type;if((type==='reload'||type==='back_forward')&&savedScroll()!=null)restoreScroll();return}
+   if(route.section!=='works'&&route.path!=='#/read/pages/awards')window.scrollTo(0,0);
+  },[name,route.section,route.path]);
   // Pages set their own title and description (src/seo.js); App covers the editor only.
   useEffect(()=>{if(route.kind==='editor')setPageMeta(studioMeta(route.modelId))},[route.kind,route.modelId]);
   const EditorView=ready.editor||LazyEditor,ContentView=ready.content||LazyContent;
