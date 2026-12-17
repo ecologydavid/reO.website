@@ -3,7 +3,7 @@ import Statement from '../components/site/Statement.jsx';
 import {small,half,third} from '../components/site/responsive.js';
 import {Button,ArrowLink} from '../components/site/ui.jsx';
 import {setPageMeta} from '../seo.js';
-import {written} from './pageMeta.js';
+import {aboutData,written} from './pageMeta.js';
 import {aboutLabel,brandName,brandIntro,retailBrandNote} from '../brand.js';
 import {record,kinds} from './record.js';
 import './pages.css';
@@ -65,7 +65,7 @@ function focusRecord(sectionId,behavior='instant'){
 }
 export default function AboutPage({focus}){
  const root=useRef(null);
- useEffect(()=>{setPageMeta({...written['#/read/pages/about'],trail:[['首頁','#/'],[aboutLabel,'#/read/pages/about']],canonical:'#/read/pages/about'});const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08});root.current.querySelectorAll('[data-reveal]').forEach(e=>observer.observe(e));return()=>observer.disconnect()},[]);
+ useEffect(()=>{setPageMeta({...written['#/read/pages/about'],trail:[['首頁','#/'],[aboutLabel,'#/read/pages/about']],canonical:'#/read/pages/about',data:aboutData});const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08});root.current.querySelectorAll('[data-reveal]').forEach(e=>observer.observe(e));return()=>observer.disconnect()},[]);
  useEffect(()=>{
   if(!focus)return;
   let frame;

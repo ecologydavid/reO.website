@@ -5,7 +5,7 @@
 //
 import {isAlias} from './aliases.mjs';
 import {questions} from '../src/content/faq.js';
-import {aboutLabel, brandAliases, brandIntro, brandName, companyName, retailBrandNote} from '../src/brand.js';
+import {aboutLabel, aboutAlternateLabel, brandAliases, brandIntro, brandName, companyName, retailBrandNote} from '../src/brand.js';
 
 const names = {A: 'APEX', B: 'BOND', C: 'CRYSTAL', D: 'DELTA', E: 'EXCEED'};
 const toPath = name => { let p = name.slice(2).split('?')[0]; if (p.startsWith('read/')) p = p.slice(5); p = p.replace(/\/+$/, ''); return p ? p + '/' : ''; };
@@ -56,7 +56,7 @@ ${classic.map(m => `- [${m.id} 款 ${names[m.id]}](${site}/products/${m.slug}/)�
 
 - [首頁](${site}/)
 - [企業與IP案例](${url('#/explore/cases')})：全部合作案例。
-- [${aboutLabel}](${url('#/read/pages/about')})：聯絡方式、創辦人、設計獲獎、展覽、講座與媒體報導。
+- [${aboutLabel}](${url('#/read/pages/about')}) 與「${aboutAlternateLabel}」指同一個品牌介紹頁。頁面介紹${companyName}旗下的 ${brandName}、創辦人、聯絡方式、設計獲獎、展覽、講座與媒體報導。
 - [匠子 CHANZ STUDIO](${url('#/read/pages/chanz-studio')})：自有生活品牌與歷年展覽、課程。
 - [3D 建模與設計](${url('#/read/pages/3d-modeling')})
 - [常見問題](${url('#/read/pages/faq')})：訂製方式、交期、校稿、配送與材質。

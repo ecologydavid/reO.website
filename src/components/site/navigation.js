@@ -39,7 +39,7 @@ const byId = Object.fromEntries(navigation.map(group => [group.id, group]));
 const mainLink = id => [byId[id].short, byId[id].href];
 export const quickLinks = [
     mainLink('cases'), mainLink('materials'), byId.products.menu.find(([, href]) => href.startsWith('#/preview/')),
-    supportLinks[0], supportLinks[1], ['關於 re.O', byId.about.href]
+    supportLinks[0], supportLinks[1], mainLink('about')
 ];
 const quickHrefs = new Set(quickLinks.map(([, href]) => href));
 export const moreLinks = [

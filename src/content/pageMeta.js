@@ -1,5 +1,5 @@
 // Titles, descriptions and structured data for search engines and AI assistants (v1.4.0, by request after the GEO audit).
-import {aboutLabel, brandIntro, brandName, companyName, homeTitle} from '../brand.js';
+import {aboutLabel, aboutAlternateLabel, brandIntro, brandName, companyName, homeTitle} from '../brand.js';
 //
 // The audit (2026-11-25) found every title starting "re.O｜" with nothing about material, use or place, and
 // descriptions with a median of 37 characters (83 of 154 pages under 40, some just the product's name).
@@ -9,6 +9,15 @@ import {aboutLabel, brandIntro, brandName, companyName, homeTitle} from '../bran
 //   - only facts that are on the page or were given by the owner. No new claims.
 export const org = '#org';   // the organisation's node in index.html's structured data; src/seo.js completes the address
 export const brand = '#brand';
+
+// Both labels describe the same canonical page. Reference the existing company and brand in index.html.
+export const aboutData = {
+  '@type': 'AboutPage',
+  name: aboutLabel,
+  alternateName: aboutAlternateLabel,
+  mainEntity: {'@id': org},
+  about: {'@id': brand}
+};
 
 // ── Written by hand and approved by the owner (2026-11-26), keyed by route name ──
 // v1.15.0 (owner, 2026-11-29): his search words added where they are true — 客製化獎盃、客製獎牌、獎牌、企業禮贈品、

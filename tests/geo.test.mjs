@@ -48,8 +48,24 @@ test('llms.txt introduces the company, how to order, the prices and every listed
 });
 
 // v1.4.0: titles, descriptions and structured data (src/content/pageMeta.js).
-const {written, articleMeta, articleData, faqData, nameOf, org} = await import('../src/content/pageMeta.js');
+const {aboutData, written, articleMeta, articleData, faqData, nameOf, org} = await import('../src/content/pageMeta.js');
 const count = text => [...text].length;
+
+test('About uses one link and ties both page names to the same company and brand', async () => {
+  const {navigation, quickLinks, categoryInfo} = await import('../src/components/site/navigation.js');
+  const about = navigation.find(group => group.id === 'about');
+  assert.equal(about.href, '#/read/pages/about');
+  for (const label of [about.label, about.short, categoryInfo.about.label, aboutData.name]) {
+    assert.equal(label, '關於 re.O');
+  }
+  assert.deepEqual(quickLinks.find(([, href]) => href === about.href), ['關於 re.O', about.href]);
+  assert.equal(aboutData['@type'], 'AboutPage');
+  assert.equal(aboutData.alternateName, '關於 re.O 禮優');
+  assert.equal(aboutData.mainEntity['@id'], org);
+  assert.equal(aboutData.about['@id'], '#brand');
+  const text = llmsText({site: 'https://www.re-o.co', index, models});
+  assert.ok(text.includes('[關於 re.O](https://www.re-o.co/pages/about/) 與「關於 re.O 禮優」'));
+});
 
 test('hand-written titles and descriptions fit a search result and name the public brand once', () => {
   for (const [route, {title, description}] of Object.entries(written)) {
