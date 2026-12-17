@@ -13,8 +13,9 @@ import React,{useEffect,useState} from 'react';
 import {cameFrom} from '../../router.js';
 import {ActionIcon} from './ui.jsx';
 import './page-bar.css';
+import {services} from './services.js';
 
-export const shortLabels={standard:'公版獎盃',custom:'品牌獎盃訂製',products:'禮贈品訂製',cases:'合作案例',materials:'循環材料',journal:'設計與工藝',about:'關於 re.O 禮優',support:'服務指南'};
+export const shortLabels={standard:services.standard.label,custom:services.custom.label,products:services.products.label,cases:'合作案例',materials:'循環材料',journal:'設計與工藝',about:'關於 re.O 禮優',support:'服務指南'};
 const listOf=name=>{
  if(!name)return null;
  if(name==='#/'||name.startsWith('#/brands'))return {href:name,label:'首頁'};

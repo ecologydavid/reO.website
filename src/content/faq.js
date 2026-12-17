@@ -8,7 +8,7 @@
 //     Proof rounds: 3.
 //   - 公版獎盃 page: five models and their prices, 3 working days, 10 or more quoted separately, the layout rules
 //     for 10 pieces and over / under 10 (free adjustment of the client's own layout; a fee for layout help).
-//   - 品牌獎盃訂製 page: the seven steps; 企業專料; packaging. 禮贈品訂製 page: the four kinds of work.
+//   - 客製化獎盃 page: the seven steps; 企業專料; packaging. 禮贈品訂製 page: the four kinds of work.
 //   - classic product pages: files to prepare; the seven-day exchange for damage in transit.
 //   - About and footer: hours, visits by appointment, address. Materials page: the nine materials.
 // Not answered here because the owner has not said: rush orders, payment and invoices, shipping abroad, lead time
@@ -29,7 +29,7 @@ export const groups = [
     {id: 'ways', q: '公版、專案、專料訂製有什麼不同？', rich: 'ways', a: '公版：從現有款式挑選，提供文字與數量即可。專案：依品牌需求，討論造型、尺寸與材質。專料：提供品牌的可再利用廢料，評估後製作專屬材質。'},
     {id: 'order', q: '怎麼下單？', a: '來信 service@re-o.co 或來電 +886-2-8966-5369，告訴我們款式或需求、數量與希望的交期，確認後報價。'},
     {id: 'small', q: '可以只訂少量嗎？', a: '可以，公版和客製都接少量訂單。客製會有設計與開模費用，數量少、預算有限時，我們會建議選公版獎盃；費用可以接受的話，少量客製一樣能做。'},
-    {id: 'budget', q: '預算有限怎麼選？', a: '可以選公版獎盃：五款 NT$2,000 至 3,000，加上專屬銘版，不需要設計與開模費用。需要專屬造型或材質時，再選品牌獎盃訂製。'},
+    {id: 'budget', q: '預算有限怎麼選？', a: '可以選公版獎盃：五款 NT$2,000 至 3,000，加上專屬銘版，不需要設計與開模費用。需要專屬造型或材質時，再選客製化獎盃。'},
     {id: 'visit', q: '可以到工作室洽談嗎？', a: '可以，來訪請事先來電預約。服務時間為週一至週五 10:30–18:00，地址是新北市板橋區實踐路93巷43弄1號1樓。'}
   ]},
   {id: 'classic', en: 'Classic', title: '公版獎盃', photo: ['/assets/classic-D-wide.webp', 'D 款 DELTA 再生大理石公版獎盃', '五款公版，加上專屬銘版', '50% 50%'], items: [

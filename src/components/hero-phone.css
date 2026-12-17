@@ -1,0 +1,50 @@
+.hero-phone-controls,.rv-hero-doors{display:none}
+@media(max-width:760px){
+ .rv-home .rv-hero.is-v64{background:white;color:var(--ui-ink)}
+ .rv-home .rv-hero.is-v64 .rv-hero-stage{height:calc(clamp(194px,60vw,346px) + 50px);background:#202320}
+ .rv-home .rv-hero.is-v64 .rv-hero-photo{inset:0;height:calc(100% - 50px);object-position:center;animation:none;transition-duration:.3s}
+ .rv-home .rv-hero.is-v64 .rv-hero-tabs,.rv-hero.is-v64 .rv-hero-haze,.rv-hero.is-v64 .rv-hero-kicker,
+ .rv-hero.is-v64 .rv-hero-panel::before,.rv-hero.is-v64 .rv-hero-dust{display:none}
+ .hero-phone-controls{display:flex;position:absolute;inset:auto 0 0;height:50px;padding:0 12px 0 clamp(16px,5vw,24px);align-items:center;color:white}
+ .hero-phone-controls .rv-hero-bar{position:absolute;inset:0 0 auto;margin:0}
+ .hero-phone-controls :is(a,button){display:flex;align-items:center;height:48px;gap:8px;background:none;color:inherit;border:0;padding:0;cursor:pointer;text-decoration:none}
+ .hero-phone-controls a{flex:auto;font:500 15px/1.4 var(--tx-sans);letter-spacing:.02em}
+ .hero-phone-controls button{width:48px;justify-content:center;flex:none}
+ .hero-phone-controls button:active{background:#ffffff24;border-radius:50%}
+ .hero-phone-controls svg{width:18px;height:18px}
+ .hero-phone-controls .rv-hero-toggle svg{width:15px;height:15px}
+ .hero-phone-controls button:first-of-type svg{transform:rotate(180deg)}
+ .hero-phone-controls :focus-visible{outline:2px solid white;outline-offset:-3px}
+ .rv-hero.is-v64 .rv-hero-panel{padding:22px clamp(16px,5vw,24px) 30px;background:white;animation:none}
+ .rv-home .rv-hero.is-v64 h1{color:#20241f;font-size:clamp(28px,7.8vw,32px);line-height:1.32;letter-spacing:.04em}
+ .rv-home .rv-hero.is-v64 h1 span{animation:none}
+ .rv-home .rv-hero.is-v64 .rv-hero-positioning p{margin-top:8px;font:400 16px/1.65 var(--tx-sans);color:#51564e;letter-spacing:.015em;text-wrap:pretty}
+ .rv-hero.is-v64 .rv-hero-copy{gap:18px}
+ .rv-hero-doors{display:block;width:100%}
+ .rv-hero.is-v64 :is(.rv-hero-model,.rv-hero-picks){border-color:#dcded8}
+ .rv-hero.is-v64 .rv-hero-model{margin-top:8px;animation:none}
+ .rv-hero.is-v64 .rv-hero-name span[lang],.rv-hero.is-v64 .rv-hero-line,.rv-hero.is-v64 .rv-hero-picks a>span,
+ .rv-hero.is-v64 .rv-hero-picks a.is-on>span,.rv-hero.is-v64 .rv-hero-picks a:hover>span,.rv-hero.is-v64 .rv-hero-picks>p{color:#20241f}
+ .rv-hero.is-v64 .rv-hero-model dt,.rv-hero.is-v64 .rv-hero-picks>p>span{color:#595e56;font-size:14px}
+ .rv-hero.is-v64 .rv-hero-model dd,.rv-hero.is-v64 .rv-hero-picks a>span>b{color:#20241f}
+ .rv-hero.is-v64 .rv-hero-model dl{display:grid;grid-template-columns:auto auto auto;gap:8px;justify-content:space-between}
+ .rv-hero.is-v64 .rv-hero-model dl>div{flex-direction:column;gap:4px}
+ .rv-hero.is-v64 .rv-hero-model dd{line-height:1.4;font-size:clamp(14px,4vw,16px);letter-spacing:0}
+ .rv-hero.is-v64 .rv-hero-model .rv-hero-line,.rv-home .rv-hero.is-v64 .rv-hero-positioning p{text-wrap:balance}
+ .rv-hero.is-v64 .rv-hero-actions{gap:10px;width:100%;animation:none}
+ .rv-hero.is-v64 .rv-hero-actions .rv-btn{font-size:15px;min-height:48px;flex:auto;justify-content:center;padding:6px 8px;gap:6px;letter-spacing:0}
+ .rv-hero-actions .rv-btn-light{background:#20241f;color:white}
+ .rv-hero-actions .rv-btn-light .rv-chip{background:white;color:#20241f}
+ .rv-hero-actions .rv-btn-glass{background:white;color:#20241f;box-shadow:inset 0 0 0 1px #c9ccc4}
+ .rv-hero-actions .rv-btn-glass .rv-chip{background:#f5f4f0}
+ .rv-hero.is-v64 .rv-hero-picks{animation:none}
+ .rv-hero.is-v64 .rv-hero-picks>p>span{display:inline}
+ .rv-hero.is-v64 .rv-hero-picks a:focus-visible{outline-color:#20241f}
+ .rv-hero.is-v64 .rv-hero-picks a.is-on img{box-shadow:0 0 0 2px #20241f}
+}
+@media(max-width:345px){
+ .hero-phone-controls{padding-right:6px}
+ .hero-phone-controls a{font-size:14px;gap:4px}
+ .hero-phone-controls button{width:44px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.rv-home .rv-hero.is-v64 .rv-hero-photo{transition:none}}

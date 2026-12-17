@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { classicPhotos } from './site/classicPhotos.js';
 import { small, third } from './site/responsive.js';
 import models from '../data/models.json';
+import { services } from './site/services.js';
+import ServiceLinks from './site/ServiceLinks.jsx';
 import SiteHeader from './site/SiteHeader.jsx';
 import SiteFooter from './site/SiteFooter.jsx';
 import LogoWall from './site/LogoWall.jsx';
@@ -13,11 +15,12 @@ import ClassicTab from './site/ClassicTab.jsx';
 import { setPageMeta } from '../seo.js';
 import { brandIntro, brandName } from '../brand.js';
 import Statement from './site/Statement.jsx';
-import { Arrow, ArrowLink, Button, SectionHead, Frame, ActionIcon } from './site/ui.jsx';
+import { ArrowIcon, Arrow, ArrowLink, Button, SectionHead, Frame, ActionIcon } from './site/ui.jsx';
 import './hero-v64.css';
 import './home.css';
 import './home-v10.css';
 import './home-fit.css';
+import './hero-phone.css';
 
 // Recycled-marble process in eight steps. The material page charts three stages (廢棄回收・研磨成粉・
 // 比例澆注); the journal articles 重新定義「廢料」, 實驗再生材質, 強化材質脫氣升級 and 工廠步驟把關
@@ -63,7 +66,7 @@ const img = id => '/content/images/' + id + '.webp';
 // v1.2.4 (owner, 2026-11-25): on the stage too, the piece sits in the middle and is never cut. The stage changes shape
 // with the window, so E and B use a very wide photo framed around the piece (tools/classic-tiles.py): `object-fit:
 // cover` then always fits it by height, the piece keeps its size and place, and only plain backdrop comes and goes at
-// the sides. `phone` is the square framing for the square stage on phones (a <picture> source).
+// the sides. The phone now uses the same wide photographs above its control strip.
 const heroSlides = [
   { id: 'D', haze: '/assets/hero-haze-D-trio.webp', line: '大理石邊料研磨再生，白、黑、綠三色。', alt: 'D 款 DELTA 公版獎盃，白、黑、綠三色再生大理石並列' },
   { id: 'E', haze: '/assets/hero-haze-E.webp', line: '鋁片折面與再生大理石，設計師聯名款。', alt: 'E 款 EXCEED 公版獎盃 The way to PEAK，金與銀兩色並列' },
@@ -80,26 +83,33 @@ const peekLines = { A: '北美黃檜或木橫擔，立於再生大理石底座�
 const heroExtras = heroPicks.filter(id => !heroSlides.some(s => s.id === id)).map(id => ({ id, line: peekLines[id], alt: `${id} 款 ${classicNames[id]} 公版獎盃實品` }));
 const sizeOf = m => Array.isArray(m.dimensions_mm) ? `高 ${Math.max(...m.dimensions_mm) / 10} cm` : '';
 function Hero({ onPreview }) {
-  const [active, setActive] = useState(0), [peek, setPeek] = useState(null), [paused, setPaused] = useState(false), [away, setAway] = useState(false), hero = useRef(null);
+  const [active, setActive] = useState(0), [peek, setPeek] = useState(null), [paused, setPaused] = useState(false), [away, setAway] = useState(false), stage = useRef(null);
   // Off screen the slow zoom and the progress bar pause, so the hero costs nothing while you read on.
-  useEffect(() => { const observer = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting)); observer.observe(hero.current); return () => observer.disconnect() }, []);
+  useEffect(() => { const observer = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting)); observer.observe(stage.current); return () => observer.disconnect() }, []);
   // Endless loop, 5s per slide. With motion the progress bar drives the change (so pausing freezes
   // it exactly); under reduced motion a plain timer does. The pause button satisfies WCAG 2.2.2.
   const next = useCallback(() => setActive(a => (a + 1) % heroSlides.length), []), still = useRef(matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => { if (paused || peek || away || !still.current) return; const timer = setTimeout(next, slideMs); return () => clearTimeout(timer) }, [active, paused, peek, away, next]);
   const slide = (peek && [...heroSlides, ...heroExtras].find(s => s.id === peek)) || heroSlides[active], model = models.find(m => m.id === slide.id);
-  return <section className={`rv-hero is-v64${peek ? ' is-peek' : ''}${paused || peek ? ' is-paused' : ''}${away ? ' is-away' : ''}`} ref={hero} aria-labelledby="rv-hero-title" aria-roledescription="輪播">
+  const move = delta => {
+    setPaused(true);
+    setPeek(null);
+    setActive(i => (i + delta + heroSlides.length) % heroSlides.length);
+  };
+  const playButton = <button type="button" className="rv-hero-toggle" onClick={() => setPaused(p => !p)} aria-label={paused ? '播放輪播' : '暫停輪播'}>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d={paused ? 'M5 3.5v9l7.5-4.5z' : 'M5 3.5v9M11 3.5v9'} fill={paused ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  </button>;
+  return <section className={`rv-hero is-v64${peek ? ' is-peek' : ''}${paused || peek ? ' is-paused' : ''}${away ? ' is-away' : ''}`} aria-labelledby="rv-hero-title" aria-roledescription="輪播">
     <GoldDust gust={active} running={!paused} />
     <div className="rv-hero-panel">
       {heroSlides.map((s, i) => <img key={s.id} className={`rv-hero-haze${s.id === (heroSlides.some(h => h.id === slide.id) ? slide.id : heroSlides[active].id) ? ' is-active' : ''}`} src={s.haze} alt="" aria-hidden="true" />)}
-      {/* v1.22.0 (owner, 2026-12-10): on a phone the three services are one tap away, just under the photograph. */}
-      <nav className="rv-hero-doors" aria-label="服務入口">{[['公版獎盃','#/explore/standard'],['品牌獎盃訂製','#/read/pages/custom'],['禮贈品訂製','#/explore/products']].map(([name,href])=><a key={href} href={href}>{name}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>)}</nav>
       <p className="rv-hero-kicker"><span>{brandName}</span>客製獎盃・企業禮贈品</p>
       <div className="rv-hero-copy">
         <div className="rv-hero-positioning">
           <h1 id="rv-hero-title"><span><span>廢料循環，</span></span><span><span>成為品牌作品。</span></span></h1>
           <p>企業可提供自有副產物，評估開發專屬材質。</p>
         </div>
+        <nav className="rv-hero-doors" aria-label="服務入口"><ServiceLinks /></nav>
         {/* Follows the slide. key restarts its entrance on each change; aria-live reads the new model once. */}
         <div className="rv-hero-model" key={slide.id} aria-live="polite">
           <p className="rv-hero-name"><span lang="en" aria-label={classicNames[slide.id]}><b>{slide.id}</b>{classicNames[slide.id].slice(1)}</span><em>{slide.id} 款公版獎盃</em></p>
@@ -110,15 +120,26 @@ function Hero({ onPreview }) {
       </div>
       <div className="rv-hero-picks">
         <p>A 至 E 款<span>點選款式，查看介紹</span></p>
-        <ul onMouseLeave={() => setPeek(null)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setPeek(null) }}>{heroPicks.map(id => <li key={id}><a href={classicPage(id)} className={id === slide.id ? 'is-on' : undefined} onMouseEnter={() => setPeek(id)} onFocus={() => setPeek(id)} aria-label={`${id} 款 ${classicNames[id]} 介紹`}><img src={classicPhotos[id].square} alt={`${id} 款 ${classicNames[id]} 公版獎盃`} width="720" height="720" loading="lazy" /><span aria-hidden="true"><b>{id}</b>{classicNames[id].slice(1)}</span></a></li>)}</ul>
+        <ul onMouseLeave={() => setPeek(null)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setPeek(null) }}>{heroPicks.map(id => <li key={id}><a href={classicPage(id)} className={id === slide.id ? 'is-on' : undefined} onPointerEnter={e => { if (e.pointerType === 'mouse') setPeek(id) }} onFocus={e => { if (e.target.matches(':focus-visible')) setPeek(id) }} aria-label={`${id} 款 ${classicNames[id]} 介紹`}><img src={classicPhotos[id].square} alt={`${id} 款 ${classicNames[id]} 公版獎盃`} width="720" height="720" loading="lazy" /><span aria-hidden="true"><b>{id}</b>{classicNames[id].slice(1)}</span></a></li>)}</ul>
       </div>
     </div>
-    <div className="rv-hero-stage">
-      {[...heroSlides, ...heroExtras].map((s, i) => <picture key={s.id} className="rv-hero-pic">
-        <source media="(max-width: 760px)" srcSet={classicPhotos[s.id].heroPhone} />
-        <img className={`rv-hero-photo${i >= heroSlides.length ? ' is-extra' : ''}${s.id === slide.id ? ' is-active' : ''}`} src={classicPhotos[s.id].hero} alt={s.alt} aria-hidden={s.id !== slide.id || undefined} width="2112" height="960" fetchPriority={i ? 'low' : 'high'} loading={i ? 'lazy' : undefined} />
-      </picture>)}
-      <div className="rv-hero-tabs" role="group" aria-label="主打公版獎盃">{heroSlides.map((s, i) => <button key={s.id} aria-pressed={i === active} onClick={() => { setPeek(null); setActive(i) }}><span className="rv-hero-bar">{i === active && <i key={active} onAnimationEnd={next} />}</span><strong>{s.id}</strong><span>{classicNames[s.id].slice(1)}</span></button>)}<button className="rv-hero-toggle" onClick={() => setPaused(p => !p)} aria-label={paused ? '播放輪播' : '暫停輪播'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={paused ? 'M5 3.5v9l7.5-4.5z' : 'M5 3.5v9M11 3.5v9'} fill={paused ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button></div>
+    <div className="rv-hero-stage" ref={stage}>
+      {[...heroSlides, ...heroExtras].map((s, i) =>
+        <img key={s.id} className={`rv-hero-photo${i >= heroSlides.length ? ' is-extra' : ''}${s.id === slide.id ? ' is-active' : ''}`} src={classicPhotos[s.id].hero} alt={s.alt} aria-hidden={s.id !== slide.id || undefined} width="2112" height="960" fetchPriority={i ? 'low' : 'high'} loading={i ? 'lazy' : undefined} />
+      )}
+      <div className="rv-hero-tabs" role="group" aria-label="主打公版獎盃">
+        {heroSlides.map((s, i) => <button key={s.id} aria-pressed={i === active} onClick={() => { setPeek(null); setActive(i) }}>
+          <span className="rv-hero-bar">{i === active && <i key={active} onAnimationEnd={next} />}</span><strong>{s.id}</strong><span>{classicNames[s.id].slice(1)}</span>
+        </button>)}
+        {playButton}
+      </div>
+      <div className="hero-phone-controls" role="group" aria-label="主打公版獎盃">
+        <span className="rv-hero-bar"><i key={active} onAnimationEnd={next} /></span>
+        <a href={classicPage(slide.id)}>看 {slide.id} 款 {classicNames[slide.id]} <ArrowIcon /></a>
+        <button type="button" aria-label="上一款" onClick={() => move(-1)}><ArrowIcon /></button>
+        {playButton}
+        <button type="button" aria-label="下一款" onClick={() => move(1)}><ArrowIcon /></button>
+      </div>
     </div>
   </section>;
 }
@@ -291,8 +312,8 @@ function Process() {
 // Custom trophies are their own block, apart from the A–F catalogue. Copy follows the 訂製 CUSTOM page.
 // v72 (owner, 2026-11-17): the three ways to work with re.O, each linking to its own page.
 const customModes = [
-  { n: '01', title: '品牌獎盃訂製', line: '以品牌語彙與專屬材質，訂製獨有的獎座。', href: '#/read/pages/custom', src: '/assets/home-mode-ase.webp', alt: '日月光 ASE 傑出供應商獎盃與黑色訂製禮盒，品牌獎盃訂製案例' },
-  { n: '02', title: '禮贈品訂製', line: '品牌禮贈、器物與場域紀念，從材質開始設計。', href: '#/explore/products', src: '/assets/home-mode-singleton.webp', alt: '蘇格登威士忌再生大理石杯墊，禮贈品訂製案例' },
+  { n: '01', title: services.custom.label, line: '以品牌語彙與專屬材質，訂製獨有的獎座。', href: '#/read/pages/custom', src: '/assets/home-mode-ase.webp', alt: '日月光 ASE 傑出供應商獎盃與黑色訂製禮盒，客製化獎盃案例' },
+  { n: '02', title: services.products.label, line: '品牌禮贈、器物與場域紀念，從材質開始設計。', href: '#/explore/products', src: '/assets/home-mode-singleton.webp', alt: '蘇格登威士忌再生大理石杯墊，禮贈品訂製案例' },
   { n: '03', title: 'IP聯名設計', line: 'Disney、Marvel 等授權角色，走進日常。', href: '#/explore/cases?filter=IP聯名設計', src: '/assets/case-disney-hola.webp', alt: '米奇再生大理石桌鐘，IP聯名設計案例' }
 ];
 // D and E are the models the studio promotes; they lead the classic at a larger size.
@@ -328,7 +349,7 @@ export default function Home({ onPreview, section }) {
       <Process />
 
       <section className="rv-section rv-gutter" id="classic" aria-labelledby="rv-classic-title">
-        <SectionHead index="01" label="公版獎盃" en="Classic" id="rv-classic-title" title={<>為榮耀，<br />找到合適的樣貌。</>} />
+        <SectionHead index="01" label={services.standard.label} en="Classic" id="rv-classic-title" title={<>為榮耀，<br />找到合適的樣貌。</>} />
         <div className="rv-products">{models.filter(m => offered.includes(m.id)).sort((a, b) => featured.indexOf(b.id) - featured.indexOf(a.id)).map(m => <article className={`rv-product${featured.includes(m.id) ? ' is-feature' : m.id === 'C' ? ' is-wide' : ''}`} key={m.id} data-reveal>
           <a className="rv-product-photo" href={classicPage(m.id)} aria-label={`${m.id} 款 ${classicNames[m.id]} 介紹`}><Frame className={m.id === 'C' ? '' : 'is-wide-only'} src={classicPhotos[m.id].wide} alt={`${m.id} 款 ${m.name}實品`} width="1200" height="900" />{m.id !== 'C' && <Frame className="is-tall-only" src={classicPhotos[m.id].tall} alt={`${m.id} 款 ${m.name}實品`} width="960" height="1200" />}<ClassicTab id={m.id} /></a>
         </article>)}</div>

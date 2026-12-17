@@ -1,8 +1,9 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {navigation,shopLink,supportLinks,isExternal} from './navigation.js';
+import {navigation,shopLink,supportLinks,isExternal,quickLinks,moreLinks} from './navigation.js';
 import {ActionIcon,ArrowIcon,BrandLogo,Button,Chip,MenuIcon,studioTab} from './ui.jsx';
 import {useRoute,toPath} from '../../router.js';
 import {brandName} from '../../brand.js';
+import ServiceLinks from './ServiceLinks.jsx';
 import './site.css';
 import './header-v6.css';
 // Content pages and the brand wall import the shared arrow from here.
@@ -14,54 +15,65 @@ const decode=hash=>{try{return decodeURIComponent(hash)}catch{return hash}};
 const activeGroup=hash=>{const h=decode(hash);if(h.startsWith('#/read/products/')&&!['trophy','the-way-to-peak','f款'].some(k=>h.slice(16).toLowerCase().startsWith(k)))return 'gifts';return navigation.find(n=>n.match.some(prefix=>hash.startsWith(prefix)))?.id};
 // Home (and #/brands, which opens home at the wall) marks the 首頁 link as current.
 const isHome=hash=>['','#','#/'].includes(hash)||hash.startsWith('#/brands');
-// v1.22.0 (owner, 2026-12-10: the phone menu read as one long site map, 20 links of every level in one column, hard to
-// tell buttons from pages). First level only: each group is a row whose name opens its page and whose separate
-// round button (48px) shows or hides its pages underneath. The current group starts open. 洽詢訂製 and the Pinkoi
-// shop (marked as leaving the site) close the sheet; e-mail and telephone last.
-const sheetGroups=[{id:'home',name:'首頁',href:'#/'},...navigation.map(group=>({id:group.id,name:group.short,href:group.href,links:group.menu.slice(1)})),{id:'support',name:'服務指南',href:'#/explore/support',links:supportLinks}];
-const Chevron=()=><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
-const Leave=()=><svg className="site-sheet-leave" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
-function SiteMenu({onClose,onDismiss,route,current}){
- const panel=useRef(null);
- const here=decode(toPath(route).split('?')[0]),isHere=href=>!isExternal(href)&&decode(toPath(href).split('?')[0])===here;
- const groupHere=isHome(route)?'home':['#/read/pages/faq','#/read/pages/procurement-guide','#/read/about/delivery-policy','#/explore/support'].some(h=>route.startsWith(h))?'support':current;
- const [opened,setOpened]=useState(()=>new Set(groupHere?[groupHere]:[]));
- const flip=id=>setOpened(s=>{const n=new Set(s);n.has(id)?n.delete(id):n.add(id);return n});
- useEffect(()=>{
-  const old=document.body.style.overflow;document.body.style.overflow='hidden';
-  panel.current.querySelector('.site-sheet-close').focus();
-  const key=e=>{
-   if(e.key==='Escape')onDismiss();
-   if(e.key!=='Tab')return;
-   const items=[...panel.current.querySelectorAll('a,button')].filter(el=>el.offsetParent),first=items[0],last=items[items.length-1];
-   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-  };
-  document.addEventListener('keydown',key);
-  return()=>{document.body.style.overflow=old;document.removeEventListener('keydown',key)};
- },[onDismiss]);
- const sub=([name,href,note,model])=>{const separate=isExternal(href)||href.startsWith('#/preview/');
-  return <li key={href}><a href={href} {...(separate?studioTab:{})} onClick={onClose} aria-current={isHere(href)?'page':undefined}>
-   <span className="site-sheet-name">{model&&<b aria-hidden="true">{model.letter}</b>}{model&&<span className="sr-only">{model.letter} 款 </span>}{name}{separate&&<span className="sr-only">（另開新視窗）</span>}</span>
-   {note&&<small>{note}</small>}{separate&&<Leave/>}
-  </a></li>};
- return <div className="site-sheet is-v122" id="site-menu" role="dialog" aria-modal="true" aria-label="網站選單" ref={panel}>
-  <div className="site-sheet-bar folio-gutter"><HomeMark onClick={onClose}/><Button variant="ghost" className="site-sheet-close" onClick={onDismiss} icon={<MenuIcon open/>}>關閉</Button></div>
-  <nav className="site-sheet-list folio-gutter" aria-label="主要導覽">
-   <ul>{sheetGroups.map(({id,name,href,links})=>{const open=opened.has(id),has=!!links?.length;
-    return <li key={id} className={[open&&has&&'is-open',groupHere===id&&'is-here'].filter(Boolean).join(' ')||undefined}>
-     <div className="site-sheet-row">
-      <a href={href} onClick={onClose} aria-current={isHere(href)||(id==='home'&&isHome(route))?'page':undefined}>{name}</a>
-      {has&&<button type="button" className="site-sheet-toggle" aria-expanded={open} aria-controls={`site-sheet-${id}`} aria-label={`${open?'收合':'展開'}${name}的頁面`} onClick={()=>flip(id)}><Chevron/></button>}
+// A single tap anywhere on a row goes to its destination. Only 其他頁面 expands.
+function SiteMenu({onClose, onDismiss, route}) {
+ const panel = useRef(null);
+ const [expanded, setExpanded] = useState(false);
+ const page = route.split('?')[0];
+ useEffect(() => {
+   if (expanded) panel.current.querySelector('.sheet-more').scrollIntoView({block:'start'});
+ }, [expanded]);
+ useEffect(() => {
+   const dialog = panel.current;
+   const oldOverflow = document.body.style.overflow;
+   document.body.style.overflow = 'hidden';
+   dialog.showModal();
+   dialog.querySelector('.site-sheet-close').focus({preventScroll:true});
+   const desktop = matchMedia('(min-width:1101px)');
+   desktop.addEventListener('change', onClose);
+   return () => {
+     desktop.removeEventListener('change', onClose);
+     dialog.close();
+     document.body.style.overflow = oldOverflow;
+   };
+ }, [onClose]);
+
+ const link = ([name, href, note, model]) => {
+   const separate = isExternal(href) || href.startsWith('#/preview/');
+   return <a key={href} href={href} onClick={onClose} {...(separate ? studioTab : {})}
+     aria-current={href === page ? 'page' : undefined}>
+     <span>{href.startsWith('#/preview/') ? <>銘版排版<span className="sr-only">工作室</span></> : name}{model && <small>{note}</small>}{separate && <span className="sr-only">（另開分頁）</span>}</span>
+     <span className={separate ? 'sheet-out' : undefined}><ArrowIcon/></span>
+   </a>;
+ };
+ return <dialog className="site-sheet" id="site-menu" aria-label="網站選單" ref={panel} onCancel={onDismiss}>
+   <div className="site-sheet-bar">
+     <HomeMark onClick={onClose}/>
+     <a href="#/" onClick={onClose} aria-current={route === '#/' ? 'page' : undefined}>回首頁</a>
+     <Button variant="ghost" className="site-sheet-close" onClick={onDismiss} icon={<MenuIcon open/>}>關閉</Button>
+   </div>
+   <nav className="site-sheet-list" aria-label="主要導覽">
+     <h2>訂製服務</h2>
+     <ServiceLinks onPick={onClose} current={page}/>
+     <h3>快速前往</h3>
+     <div className="sheet-grid">{quickLinks.map(link)}</div>
+     <button type="button" className="sheet-more" aria-expanded={expanded} aria-controls="more-pages"
+       onClick={() => setExpanded(value => !value)}>
+       其他頁面 <span aria-hidden="true">{expanded ? '−' : '＋'}</span>
+     </button>
+     <div className="sheet-grid" id="more-pages" hidden={!expanded}>{moreLinks.map(link)}</div>
+     <div className="site-sheet-foot">
+       <a href="mailto:service@re-o.co"><ActionIcon name="mail"/>service@re-o.co</a>
+       <a href="tel:+886289665369"><ActionIcon name="phone"/>02-8966-5369</a>
      </div>
-     {has&&<ul id={`site-sheet-${id}`} hidden={!open} aria-label={`${name}的頁面`}>{links.map(sub)}</ul>}
-    </li>})}</ul>
-  </nav>
-  <div className="site-sheet-actions folio-gutter">
-   <Button href="#/read/pages/inquiry?from=menu" variant="dark" icon={<ActionIcon name="mail"/>} onClick={onClose}>洽詢訂製</Button>
-   <a className="site-sheet-shop" href={shopLink[1]} target="_blank" rel="noopener noreferrer" onClick={onClose}><img src="/assets/pinkoi-logo.png" alt="Pinkoi" width="213" height="64"/><span>匠子生活選物</span><Leave/><span className="sr-only">（另開新視窗）</span></a>
-  </div>
-  <div className="site-sheet-foot folio-gutter"><a href="mailto:service@re-o.co"><ActionIcon name="mail"/>service@re-o.co</a><a href="tel:+886289665369"><ActionIcon name="phone"/>+886-2-8966-5369</a></div>
- </div>;
+   </nav>
+   <div className="site-sheet-actions">
+     <a className="site-sheet-shop" href={shopLink[1]} target="_blank" rel="noopener noreferrer" onClick={onClose}>
+       匠子生活選物<span className="sr-only">（Pinkoi，另開分頁）</span><span className="sheet-out"><ArrowIcon/></span>
+     </a>
+     <Button href="#/read/pages/inquiry?from=menu" variant="dark" onClick={onClose}>洽詢訂製</Button>
+   </div>
+ </dialog>;
 }
 // The panel under a header link (v64): the group's pages, each with a one-line note; 關於 re.O also carries 服務指南.
 // The current page is marked. align keeps the last panels inside the header's right edge.
@@ -82,7 +94,7 @@ export default function SiteHeader(){
  const [open,setOpen]=useState(false),hash=useRoute();
  const trigger=useRef(null),close=useCallback(()=>setOpen(false),[]);
  // Escape and the close button hand focus back to the menu button; following a link does not.
- const dismiss=useCallback(()=>{setOpen(false);trigger.current?.focus({preventScroll:true})},[]);
+ const dismiss=useCallback(()=>{setOpen(false);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}))},[]);
  useEffect(()=>{setOpen(false)},[hash]);
  const current=activeGroup(hash);
  // The header stays on screen: it condenses once the page scrolls, slips away while reading
@@ -131,6 +143,6 @@ export default function SiteHeader(){
    <Button href="#/read/pages/inquiry?from=header" variant="dark" className="site-ask" icon={<ActionIcon name="mail"/>} aria-label="洽詢訂製：前往表單與聯絡方式"><span className="site-ask-label">洽詢訂製</span></Button>
    <Button variant="ghost" className="site-menu-button" ref={trigger} aria-expanded={open} aria-controls="site-menu" onClick={()=>setOpen(true)} icon={<MenuIcon/>}>選單</Button>
   </div>
-  {open&&<SiteMenu onClose={close} onDismiss={dismiss} route={hash} current={current}/>}
+  {open&&<SiteMenu onClose={close} onDismiss={dismiss} route={hash}/>}
  </header>;
 }

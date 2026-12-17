@@ -62,3 +62,19 @@ test('the 公版獎盃 model row names each model in a tab inside its photograph
   assert(home.includes("import ClassicTab from './site/ClassicTab.jsx'") && !home.includes('function ClassicTab'));
   assert(tab.includes('.ct-card:hover .rv-tab') && tab.includes('prefers-reduced-motion:reduce'));
 });
+
+test('公版獎盃選購 opens with five linked models before ordering information', async () => {
+  const {classicPages, editorFor} = await import('../src/content/catalogue.js');
+  const {offered} = await import('../src/components/site/classics.js');
+  const {classicPhotos} = await import('../src/components/site/classicPhotos.js');
+  const models = classicPages('standard');
+  assert.deepEqual(models.map(editorFor), offered);
+  for (const id of offered) {
+    for (const shape of ['tall', 'wide', 'square']) assert.ok(classicPhotos[id][shape]);
+  }
+  const library = read('src/content/ContentLibrary.jsx');
+  const first = library.indexOf('content-works-grid standard-models');
+  assert.ok(first > 0 && first < library.indexOf('{landing.card&&'));
+  assert.match(library, /pool\.map\(\(page,i\)=><Entry .*named=\{editorFor\(page\)\}/);
+  assert.ok(!library.includes('直接看五款公版'));
+});

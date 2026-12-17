@@ -90,7 +90,7 @@ export default function InquiryPage() {
           ? <>您的郵件程式應該已經開啟，內容如下。若沒有開啟，請複製內容寄到 {INQUIRY_EMAIL}。</>
           : <>謝謝 {result.form.contactName}，我們會以 Email 回覆到 {result.form.email}。</>}</p>
         <dl className="iq-summary">
-          <div><dt>想做的</dt><dd>{result.form.inquiryType}</dd></div>
+          <div><dt>想做的</dt><dd>{type?.label || result.form.inquiryType}</dd></div>
           <div><dt>數量</dt><dd>{describeQuantity(result.form)}</dd></div>
           <div><dt>需要的日期</dt><dd>{describeDueDate(result.form)}</dd></div>
           <div><dt>單位</dt><dd>{result.form.organization}</dd></div>
@@ -109,7 +109,7 @@ export default function InquiryPage() {
           <legend><span>1</span>想做什麼？</legend>
           <div className="iq-types" id="iq-inquiryType" tabIndex={-1}>{INQUIRY_TYPES.map(t => <button key={t.value} type="button" className="iq-type" aria-pressed={form.inquiryType === t.value} onClick={() => set('inquiryType', t.value)}>
             <span className="iq-type-photo"><img src={t.photo} alt="" width="720" height="720" loading="lazy" decoding="async" /><i><Tick /></i></span>
-            <strong>{t.value}</strong><small>{t.line}</small>
+            <strong>{t.label || t.value}</strong><small>{t.line}</small>
           </button>)}</div>
           {errors.inquiryType && <p className="iq-error">{errors.inquiryType}</p>}
           {type && <p className="iq-hint">{type.hint}</p>}

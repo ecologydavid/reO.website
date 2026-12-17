@@ -124,7 +124,7 @@ export function articleMeta(page, {classic, material} = {}) {
 const year = text => /^\d{4}$/.test(one(text)) ? one(text) : undefined;
 export function serviceData(route) {
   const names = {
-    '#/read/pages/custom': '品牌獎盃訂製',
+    '#/read/pages/custom': '客製化獎盃',
     '#/explore/products': '企業禮贈品設計與訂製'
   };
   const name = names[route];

@@ -28,3 +28,8 @@
  .content-site:has(.page-bar){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.page-bar,.page-bar *{transition:none!important}}
+@media(max-width:390px){
+ .page-bar{padding-inline:8px;gap:4px}
+ .page-bar .page-bar-back,.page-bar .page-bar-ask{padding-inline:10px;font-size:14px;gap:4px;letter-spacing:0;white-space:nowrap}
+ .page-bar .page-bar-ask .rv-icon{display:none}
+}

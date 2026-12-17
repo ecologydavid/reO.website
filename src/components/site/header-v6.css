@@ -16,26 +16,6 @@
 @media(max-width:1320px){.folio-home .site-links>a.has-sub{padding-right:26px}.folio-home .site-links>a.has-sub::before{right:11px}}
 @media(prefers-reduced-motion:reduce){.site-sub{animation:none}}
 
-/* Phone and tablet sheet */
-.site-sheet{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;overflow-y:auto;background:#fff;color:#1f2320;animation:site-sub-in .3s cubic-bezier(.2,.7,.2,1) both}
-.site-sheet-bar{flex:none;display:flex;align-items:center;justify-content:space-between;height:76px;border-bottom:1px solid rgba(31,35,32,.1)}
-.folio-home .site-sheet-bar .folio-brand{width:58px;height:58px;margin-left:-6px}
-.site-sheet-list{flex:1;padding-block:6px 20px}
-.site-sheet-list ul{margin:0;padding:0;list-style:none}
-.site-sheet-list>ul>li{padding-block:4px 6px}
-.site-sheet-list>ul>li+li{border-block-start:1px solid rgba(31,35,32,.12)}
-.site-sheet-list a{display:flex;align-items:center;min-height:44px;padding-inline:6px;border-radius:3px;color:#242922}
-.site-sheet-list>ul>li>a{font:600 20px/1.4 var(--tx-serif,serif);letter-spacing:.045em}
-.site-sheet-list li ul{margin-inline-start:8px;border-inline-start:1px solid #deddd6}
-.site-sheet-list li li a{padding-inline-start:17px;font:400 15px/1.5 var(--tx-sans,sans-serif);letter-spacing:.025em;color:#52584f}
-.site-sheet-caption{display:block;padding:11px 6px 7px;font:600 16px/1.5 var(--tx-serif,serif);color:#52584f}
-.site-sheet-list a[aria-current=page]{background:#f4f3ed;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-@media(hover:hover){.site-sheet-list a:hover{background:#f4f3ed}}
-.site-sheet-list a:active{background:#e8e7de}
-.site-sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:18px;padding-bottom:22px;border-top:1px solid rgba(31,35,32,.1);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
-.site-sheet a:focus-visible{outline:2px solid #1f2320;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.site-sheet{animation:none}}
-
 /* v64 panels: name + one-line note per row, the current page marked, an arrow that steps in on hover. */
 .site-sub{min-width:300px}
 .site-sub.is-right{left:auto}
@@ -120,38 +100,6 @@
  .folio-home .site-actions .site-ask,.folio-home .site-actions .site-menu-button{padding-left:12px;gap:8px}
 }
 
-/* v1.22.0: the phone menu, first level only (SiteMenu). */
-.site-sheet.is-v122 .site-sheet-list{padding-block:4px 12px}
-.site-sheet.is-v122 .site-sheet-list>ul>li{padding:0}
-.site-sheet.is-v122 .site-sheet-row{display:flex;align-items:center;gap:8px;min-height:60px}
-.site-sheet.is-v122 .site-sheet-row>a{flex:1;min-height:52px;padding-inline:6px;font:600 19px/1.4 var(--tx-serif,serif);letter-spacing:.045em;text-decoration:none}
-.site-sheet.is-v122 .site-sheet-row>a[aria-current=page]{background:none;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.site-sheet.is-v122 .site-sheet-toggle{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(31,35,32,.16);border-radius:50%;background:#fff;color:#1f2320;cursor:pointer;transition:background .2s,border-color .2s}
-.site-sheet.is-v122 .site-sheet-toggle svg{width:18px;height:18px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
-.site-sheet.is-v122 .site-sheet-toggle[aria-expanded=true]{background:#f3f1ec;border-color:transparent}
-.site-sheet.is-v122 .site-sheet-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
-.site-sheet.is-v122 .site-sheet-toggle:focus-visible{outline:2px solid #1f2320;outline-offset:2px}
-.site-sheet.is-v122 li ul{margin:0 0 14px 6px;padding:4px 0;border-inline-start:2px solid #1f2320;border-radius:0}
-.site-sheet.is-v122 li ul[hidden]{display:none}
-.site-sheet.is-v122 li li a{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;min-height:48px;padding:6px 8px 6px 18px;font:500 16px/1.4 var(--tx-sans,sans-serif);letter-spacing:.03em;color:#242922;text-decoration:none}
-.site-sheet.is-v122 li li a small{flex-basis:100%;margin-top:-2px;font-size:13px;font-weight:400;line-height:1.4;color:#686d65}
-.site-sheet.is-v122 li li a[aria-current=page]{background:#f4f3ed;text-decoration:none}
-.site-sheet.is-v122 li li a[aria-current=page] .site-sheet-name{text-decoration:underline;text-underline-offset:5px}
-.site-sheet.is-v122 .site-sheet-name{display:inline-flex;align-items:baseline;gap:8px}
-.site-sheet.is-v122 .site-sheet-name b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1f2320;color:#fff;font:600 12px/1 var(--tx-latin,sans-serif)}
-.site-sheet.is-v122 .site-sheet-leave{width:14px;height:14px;margin-left:auto;color:#686d65}
-.site-sheet.is-v122 li li a small+.site-sheet-leave{display:none}
-.site-sheet-actions{flex:none;display:grid;gap:10px;padding-top:18px;padding-bottom:6px;border-top:1px solid rgba(31,35,32,.1)}
-.site-sheet-actions .rv-btn{justify-content:space-between;width:100%;min-height:52px}
-.site-sheet-shop{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 18px;border-radius:999px;background:#f2f0ea;color:#1f2320;font:500 15px/1 var(--tx-sans,sans-serif);letter-spacing:.04em;text-decoration:none}
-.folio-home .site-sheet .site-sheet-shop img{display:block;width:auto;height:16px;max-width:none}
-.site-sheet-shop .site-sheet-leave{width:16px;height:16px;margin-left:auto}
-.site-sheet-shop:focus-visible{outline:2px solid #1f2320;outline-offset:2px}
-.site-sheet.is-v122 .site-sheet-foot{gap:4px 24px;padding-top:10px}
-.site-sheet.is-v122 .site-sheet-foot a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#3d423b}
-.site-sheet.is-v122 .site-sheet-foot .rv-icon{width:15px;height:15px}
-@media(prefers-reduced-motion:reduce){.site-sheet.is-v122 .site-sheet-toggle svg{transition:none}}
-
 /* v1.22.0: 1241–1359 (common laptops) keeps the words 洽詢訂製; the Pinkoi pill drops its arrow chip and the row its
    gaps tighten to make the room (it was the icon alone here since v1.20.1). */
 @media(max-width:1359px) and (min-width:1241px){
@@ -161,4 +109,60 @@
  .folio-home .site-actions .site-shop .rv-chip{display:none}
  .folio-home .site-actions .site-ask{padding:6px 6px 6px 18px;gap:10px}
  .folio-home .site-actions .site-ask .site-ask-label{display:inline}
+}
+
+/* v1.23.0. A native modal keeps focus inside and sits above the detail page's bottom bar. */
+.site-sheet[open]{--gutter:max(clamp(16px,5vw,26px),calc((100% - 680px)/2));display:flex;flex-direction:column;position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:white;color:#20241f;overscroll-behavior:contain}
+.site-sheet::backdrop{background:white}
+.site-sheet :is(a,button){text-decoration:none;color:inherit;cursor:pointer}
+.site-sheet :is(a,button):focus-visible{outline:2px solid #20241f;outline-offset:2px}
+.site-sheet-bar,.site-sheet-actions{display:flex;align-items:center;flex:none;gap:10px;padding-inline:var(--gutter)}
+.site-sheet-bar{min-height:64px;padding-top:env(safe-area-inset-top);border-bottom:1px solid #e6e6df}
+.site-sheet-bar .site-brand{margin-right:auto}
+.folio-home .site-sheet-bar .folio-brand{width:46px;height:46px;margin:0}
+.site-sheet-bar>a:not(.site-brand){display:grid;place-items:center;min-height:46px;min-width:70px;font:500 15px/1.4 var(--tx-sans)}
+.site-sheet-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px var(--gutter) 12px;scrollbar-width:thin}
+.site-sheet-list h2{font:600 24px/1.4 var(--tx-serif);letter-spacing:.04em;margin:0 0 12px}
+.site-sheet-list h3{font:600 15px/1.4 var(--tx-sans);letter-spacing:.05em;color:#565a53;margin:22px 0 10px}
+.sheet-grid:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sheet-grid a,.sheet-more,.site-sheet-shop{display:flex;align-items:center;justify-content:space-between;gap:6px;font:500 15px/1.45 var(--tx-sans);letter-spacing:.02em;min-height:50px;padding:8px 14px;border:1px solid #dadcd6;border-radius:12px}
+.sheet-grid a>span:first-child{text-wrap:balance}
+.sheet-grid a small{display:block;font-size:14px;color:#545851}
+.sheet-grid a[aria-current]{box-shadow:inset 0 0 0 1px #232720}
+.site-sheet svg.rv-icon{display:block;width:17px;height:17px;flex:none}
+.sheet-out{transform:rotate(-45deg)}
+.sheet-more{scroll-margin-top:10px;width:100%;background:#f5f4f0;border-color:transparent;margin:10px 0}
+.sheet-more span{font:400 21px/1 var(--tx-sans)}
+.site-sheet-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin-top:8px}
+.site-sheet-foot a{display:flex;align-items:center;gap:5px;min-height:46px;font:500 14px/1.45 var(--tx-sans)}
+.site-sheet-actions{border-top:1px solid #e6e6df;padding-block:12px calc(12px + env(safe-area-inset-bottom))}
+.site-sheet-actions>a{flex:1}
+.site-sheet-actions .site-sheet-shop{min-height:48px;justify-content:center;background:#f5f4f0;border-color:transparent;border-radius:999px;white-space:nowrap}
+.folio-home .site-sheet-actions .rv-btn{justify-content:space-between;min-height:48px;padding:6px 6px 6px 18px;color:#fff;font-size:15px;gap:4px}
+.folio-home .site-sheet .site-sheet-close{min-height:46px;padding:5px 5px 5px 16px;gap:8px;font-size:15px}
+.site-sheet :is(.sheet-grid a,.sheet-more,.site-sheet-shop):is(:active,:hover){background:#e9e8e2}
+@media(max-width:380px){
+ .sheet-grid a,.site-sheet-actions .site-sheet-shop{padding-inline:9px;letter-spacing:0}
+ .site-sheet-actions{gap:8px}
+ .site-sheet-foot{justify-content:center;column-gap:12px}
+}
+@media(max-height:460px){
+ .site-sheet[open]{overflow-y:auto}
+ .site-sheet-list{flex:none;overflow:visible}
+ .sheet-more{scroll-margin-top:74px}
+ .site-sheet-bar{position:sticky;top:0;z-index:1;background:white}
+}
+@media(min-width:650px){.sheet-grid:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .folio-home .site-header-v5,.folio-home .site-header-v5.is-condensed{height:64px;margin-bottom:0;gap:10px;padding-inline:clamp(14px,5vw,24px)}
+ .folio-home .site-header-v5 .folio-brand,.folio-home .site-header-v5.is-condensed .folio-brand{width:46px;height:46px;margin:0}
+ .folio-home .site-actions .rv-btn:is(.site-ask,.site-menu-button){min-height:46px;padding:5px 5px 5px 14px;gap:8px;font-size:15px;letter-spacing:.02em}
+ .folio-home .site-actions .rv-btn .rv-chip{width:34px;height:34px}
+ .folio-home .site-actions .site-ask .rv-chip{display:none}
+ .folio-home .site-header-v5.is-condensed::before{background:rgba(255,255,255,.98)}
+ .folio-home .site-actions .rv-btn.site-ask{padding-inline:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .site-sheet[open]{animation:site-sub-in .18s ease-out}
+ .sheet-grid a,.sheet-more,.site-sheet-shop{transition:background .16s}
 }

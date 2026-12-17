@@ -9,7 +9,7 @@ import './refine-v65.css';
 import './refine-v71.css';
 // V11 shared vocabulary: a compact arrow that always sits in a round chip, pill buttons, and display headings.
 export function ArrowIcon(){return <svg className="rv-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
-export function MenuIcon({open=false}){return <svg className="rv-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d={open?'m4 4 8 8M12 4l-8 8':'M2.5 5.5h11M2.5 10.5h11'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>}
+export function MenuIcon({open=false}){return <svg className="rv-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d={open?'m4 4 8 8M12 4l-8 8':'M2.5 3.5h11M2.5 8h11M2.5 12.5h11'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>}
 // The animated GIF is the brand mark. It erases and redraws itself every 1.8s, so a permanent loop
 // would leave the logo half-drawn most of the time. Instead it draws once when it comes into view
 // and again on hover, then rests on its own final frame. `loop` keeps it running (loading screens).

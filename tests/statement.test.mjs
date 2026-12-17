@@ -8,7 +8,13 @@ const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8'
 
 test('landing pages, About, the FAQ and articles set their opening words with Statement', () => {
   const library = read('src/content/ContentLibrary.jsx'), about = read('src/content/AboutPage.jsx'), faq = read('src/content/FaqPage.jsx'), reader = read('src/content/ContentReader.jsx');
-  assert(library.includes('<h1>{landing.title||info.label}</h1><Statement text={written['));
+  // The standard title and linked model grid share the same Statement as the other landing pages.
+  const opening = library.slice(library.indexOf('<div className="pg-title">'), library.indexOf('{landing.card&&'));
+  const statement = opening.indexOf('<Statement text={written[');
+  assert.ok(statement > 0);
+  for (const heading of ['<h1>{landing.title}</h1>', '<h1>{landing.title||info.label}</h1>']) {
+    assert.ok(opening.slice(0,statement).includes(heading));
+  }
   assert(about.includes('<h1>{aboutLabel}</h1><Statement text={brandIntro}/>'));
   assert(read('src/components/Home.jsx').includes('<Statement text={brandIntro} />'));
   assert(faq.includes('<Statement text="訂製、交期與配送，先看這裡。"/>'));

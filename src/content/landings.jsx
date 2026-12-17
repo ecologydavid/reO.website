@@ -3,6 +3,7 @@ import {classicPhotos} from '../components/site/classicPhotos.js';
 import {small,half} from '../components/site/responsive.js';
 import React,{useEffect,useRef,useState} from 'react';
 import cases from '../data/brand-cases.json';
+import {services} from '../components/site/services.js';
 import {contentHref} from '../components/site/navigation.js';
 import {studioTab} from '../components/site/ui.jsx';
 import {classicNames,offered} from '../components/site/classics.js';
@@ -144,7 +145,7 @@ function PriceList(){
 }
 
 export const landings={
- standard:{en:'Classic',title:'公版獎盃',
+ standard:{en:'Classic',title:services.standard.label,
   // v51 (owner, 2026-11-09): lead time and the price of each model, as the owner gave them.
   // v64: the price list sits in the right column (under 銘版排版工作室), one model per row; 款式 and 製作時程 on the left.
   card:[['Models','款式','A、B、C、D、E','is-left'],['Studio','銘版排版工作室','即時預覽・下載確認稿'],['Lead time','製作時程',<>3 個工作天<small>10 座以上工期另計</small></>,'is-left'],['Price','價格',<PriceList/>,'is-price']],
@@ -152,17 +153,16 @@ export const landings={
   // v1.4.1 (owner, 2026-11-26): orders are agreed by e-mail or telephone. v1.4.2: only this page says 少量也接;
   // the owner had it taken off 品牌獎盃訂製 and 禮贈品訂製.
   order:'選好款式後來信或來電，確認數量、銘版內容與交期後報價。少量也接。',
-  // No full-bleed photo here: the ordering steps and the six models come straight after the facts.
-  band:StudioBand,indexEn:'Models',indexTitle:'五款公版',grid:'is-models',
-  closing:['需要專屬造型，或品牌自己的材料？',['品牌獎盃訂製','#/read/pages/custom'],['禮贈品訂製','#/explore/products']]},
+  band:StudioBand,
+  closing:['需要專屬造型，或品牌自己的材料？',[services.custom.label,services.custom.href],['禮贈品訂製','#/explore/products']]},
  // v60 (owner, 2026-11-16): the cases summary shows the owner's headline figures instead of the per-group counts
  // (the index below still filters by group).
  cases:{en:'Works',title:'企業與IP案例',card:'groups',unit:'件作品',
-  stats:[['合作企業','100+','家'],['企業獎盃','90+','件作品'],['品牌獎盃訂製','80+','件作品']],
+  stats:[['合作企業','100+','家'],['企業獎盃','90+','件作品'],['客製化獎盃','80+','件作品']],
   actions:[['聯絡合作','mailto:service@re-o.co'],['合作品牌牆','#/brands','ghost']],
   hero:{src:'/assets/case-ase.webp',alt:'日月光 ASE 最佳供應獎盃',width:2400,height:2400,position:'50% 42%'},
   band:CollaborationBand,indexEn:'Works',indexTitle:'全部合作案例',grid:'is-works',
-  closing:['合作領域涵蓋電子金控、政府單位與商業品牌。',['合作品牌牆','#/brands'],['品牌獎盃訂製','#/read/pages/custom']]},
+  closing:['合作領域涵蓋電子金控、政府單位與商業品牌。',['合作品牌牆','#/brands'],[services.custom.label,services.custom.href]]},
  materials:{en:'Materials',title:'循環材料',card:'groups',
   actions:[['專料訂製','#/read/pages/custom'],['寄信洽詢','mailto:service@re-o.co','ghost']],
   hero:{src:'/content/images/8a959cd06cce7ed889.webp',alt:`${brandName}工作室分類保存的回收材料`,width:1440,height:1080,position:'50% 50%'},unit:'種材料',
@@ -170,18 +170,18 @@ export const landings={
   closing:[`企業有顆粒、粉末化可再利用的廢棄物料，由 ${brandName}評估製作專屬材質。`,['專料訂製','#/read/pages/custom'],['工藝與工作室文章','#/explore/journal']]},
  // v53 (owner, 2026-11-09): 品牌訂製 (the former 客製化獎盃, #/read/pages/custom) and 禮贈品訂製 (#/explore/products)
  // follow the 公版 page: facts card, the 一條龍 process, an image-led explanation, then the cases.
- custom:{en:'Brand',title:'品牌獎盃訂製',
+ custom:{en:'Brand',title:services.custom.label,
   card:[['Modes','訂製方式','專案訂製・專料訂製'],['Packaging','包裝','客製化訂製'],['Email','電子郵件',<a href="mailto:service@re-o.co">service@re-o.co</a>],['Phone','電話',<a href="tel:+886289665369">+886-2-8966-5369</a>]],
   actions:[['洽詢訂製','#/read/pages/inquiry?type=全客製獎盃&from=custom'],['來電洽詢','tel:+886289665369','ghost'],['訂製常見問題','#/read/pages/faq','ghost']],
   order:<>來信或來電說明需求，確認造型、數量與交期後報價。訂製含設計與開模費用，數量少、預算有限時可選<a href="#/explore/standard">公版獎盃</a>。</>,
   band:BrandBand,indexEn:'Works',indexTitle:'企業獎盃案例',grid:'is-works',meta:'year',
-  closing:['想先看看公版款式，或為品牌準備禮贈品？',['公版獎盃','#/explore/standard'],['禮贈品訂製','#/explore/products']]},
- products:{en:'Gifts',title:'禮贈品訂製',
+  closing:['想先看看公版款式，或為品牌準備禮贈品？',[services.standard.label,services.standard.href],['禮贈品訂製','#/explore/products']]},
+ products:{en:'Gifts',title:services.products.label,
   card:[['Range','品項','品牌禮贈・品牌器物・IP聯名設計'],['Packaging','包裝','客製化訂製'],['Email','電子郵件',<a href="mailto:service@re-o.co">service@re-o.co</a>],['Phone','電話',<a href="tel:+886289665369">+886-2-8966-5369</a>]],
   actions:[['洽詢訂製','#/read/pages/inquiry?type=企業禮贈品&from=gifts'],['來電洽詢','tel:+886289665369','ghost'],['訂製常見問題','#/read/pages/faq','ghost']],
   order:'來信或來電說明需求，確認品項、數量與交期後報價。',
   band:GiftBand,indexEn:'Works',indexTitle:'禮贈品案例',grid:'is-works',
-  closing:['需要專屬造型，或品牌自己的材料？',['品牌獎盃訂製','#/read/pages/custom'],['循環材料','#/explore/materials']]},
+  closing:['需要專屬造型，或品牌自己的材料？',[services.custom.label,services.custom.href],['循環材料','#/explore/materials']]},
  journal:{en:'Journal',title:'設計與工藝'},
  about:{en:'Studio',title:'品牌與工藝內容'}
 };

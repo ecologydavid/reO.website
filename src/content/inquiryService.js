@@ -1,3 +1,4 @@
+import { services } from '../components/site/services.js';
 // 洽詢訂製 form logic: validation, the e-mail text, sending through Web3Forms (or VITE_INQUIRY_ENDPOINT),
 // and the GA4 generate_lead parameters (never anything personal).
 export const INQUIRY_EMAIL = 'service@re-o.co';
@@ -6,23 +7,23 @@ export const INQUIRY_PHONE_HREF = 'tel:+886289665369';
 
 export const INQUIRY_TYPES = [
   {
-    value: '公版獎盃',
+    label: services.standard.label, value: '公版獎盃',
     en: 'Classic',
-    photo: '/assets/classic-D-square.webp',
+    photo: services.standard.photo,
     line: 'A 至 E 款，放上名稱與 LOGO',
     hint: 'A 至 E 款 1 件起訂，1–9 件銘版確認後約 3 個工作天寄出，30 件以上享 95 折。'
   },
   {
-    value: '全客製獎盃',
+    label: services.custom.label, value: '全客製獎盃',
     en: 'Custom',
-    photo: '/assets/home-mode-ase.webp',
+    photo: services.custom.photo,
     line: '造型與材質專為品牌設計',
     hint: '1 件即可製作，依品牌與獎項需求規劃造型、尺寸與材質；含設計與開模費用。'
   },
   {
-    value: '企業禮贈品',
+    label: services.products.label, value: '企業禮贈品',
     en: 'Gifts',
-    photo: '/assets/home-mode-singleton.webp',
+    photo: services.products.photo,
     line: '器物、紀念品與聯名商品',
     hint: '以再生大理石、咖啡渣、水庫淤泥等材質訂製企業禮贈品、器物或 IP 聯名商品。'
   },

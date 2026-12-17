@@ -31,13 +31,30 @@ test('detail pages, the FAQ and the procurement guide use the shared back link a
   assert.match(read('src/content/ContentReader.jsx'), /className="content-back" href=\{back\.href\} onClick=\{back\.onClick\}/);
 });
 
-test('the phone menu lists first-level groups with separate expand buttons; header arrows are buttons', () => {
+test('phone menu has direct service links and one disclosure, desktop keeps its arrow buttons', () => {
   const header = read('src/components/site/SiteHeader.jsx');
-  assert.match(header, /className="site-sheet-toggle" aria-expanded=\{open\}/);
-  assert.match(header, /name:'服務指南',href:'#\/explore\/support'/);
+  assert.match(header, /<ServiceLinks onPick=\{onClose\}/);
+  assert.match(header, /aria-expanded=\{expanded\} aria-controls="more-pages"/);
+  assert.match(header, /id="more-pages" hidden=\{!expanded\}/);
+  assert.doesNotMatch(header, /site-sheet-toggle/);
   assert.match(header, /inquiry\?from=menu/);
   assert.match(header, /className="site-sub-toggle" aria-expanded=/);
   assert.doesNotMatch(header, /<a href=\{n\.href\}[^>]*aria-expanded/);
+});
+
+test('all phone destinations remain reachable once, with service names shared by navigation and inquiries', async () => {
+  const {navigation, quickLinks, moreLinks, supportLinks} = await import('../src/components/site/navigation.js');
+  const {services} = await import('../src/components/site/services.js');
+  const {INQUIRY_TYPES} = await import('../src/content/inquiryService.js');
+  const names = ['公版獎盃選購', '客製化獎盃', '禮贈品訂製'];
+  assert.deepEqual(Object.values(services).map(s => s.label), names);
+  assert.deepEqual(navigation.slice(0,3).map(g => g.short), names);
+  assert.deepEqual(INQUIRY_TYPES.slice(0,3).map(t => t.label), names);
+  assert.deepEqual(INQUIRY_TYPES.slice(0,3).map(t => t.value), ['公版獎盃','全客製獎盃','企業禮贈品']);
+  const urls = rows => rows.map(([,href]) => href);
+  const phone = [...Object.values(services).map(s => s.href), ...urls(quickLinks), ...urls(moreLinks)];
+  assert.equal(phone.length, new Set(phone).size);
+  assert.deepEqual(phone.sort(), [...navigation.flatMap(g => urls(g.menu)), ...urls(supportLinks), '#/explore/support'].sort());
 });
 
 test('phones show the three service doors on home and the inquiry form before company details', () => {

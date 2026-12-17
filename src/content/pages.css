@@ -163,10 +163,8 @@
 .pg-library .pg-title>p:last-child{max-width:26em}
 .folio-home .pg-index{padding-top:var(--pg-space);scroll-margin-top:24px}
 .pg-index #works{scroll-margin-top:112px}
-.folio-home .pg-standard .pg-index{padding-top:clamp(56px,6vw,96px)}
 .folio-home .pg-index .content-works-head{margin-bottom:32px}
 .folio-home .pg-index .content-tools{padding:0 0 8px}
-.folio-home .content-works-grid.is-models .content-works-photo{aspect-ratio:4/3}
 .folio-home .content-works-grid.is-materials .content-works-photo{aspect-ratio:5/4}
 
 /* Dark band: copy and steps on the left, one photograph bleeding off the right edge. */
@@ -225,15 +223,6 @@
 .pg-reel-name>em{font:500 11px/1 var(--pg-latin);font-style:normal;letter-spacing:.08em;color:var(--pg-muted)}
 @media(max-width:760px){.pg-reel-name{padding:10px 14px 8px 12px;font-size:17px}}
 .pg-contact.is-groups dt>span:first-child{min-width:1.25em;font-variant-numeric:tabular-nums}
-
-/* V29 standard models: all six in one row on desktop (4:5 frames, photo height capped by the window),
-   so the whole line-up and every name read in one screen; three per row below 1100px. */
-@media(min-width:1101px){
- .folio-home .content-works-grid.is-models{grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 20px}
- .folio-home .content-works-grid.is-models .content-works-photo{aspect-ratio:4/5;max-height:calc(100svh - 300px)}
- .folio-home .content-works-grid.is-models .content-works-title strong{font-size:16px}
-}
-@media(max-width:1100px) and (min-width:761px){.folio-home .content-works-grid.is-models{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* V30 group summary reads as a phrase: the group name, then its count, e.g. 「企業獎盃 36 件作品」. The
    name (Ming) leads on the left; the count (light Latin, tabular) and its unit sit on the right of
@@ -426,7 +415,6 @@
 .pg-contact dl>div.is-wide{grid-column:1/-1}
 /* v52: the price ledger is a compact 3 × 2 grid (hairlines from a 1px gap), name above price. */
 .pg-standard .pg-top{align-items:start}
-.pg-standard .pg-title{padding-top:clamp(8px,2vw,28px)}
 .pg-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(20px,2.4vw,40px);list-style:none;margin:18px 0 6px;padding:0}
 .pg-prices>li{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pg-prices-name{display:flex;align-items:baseline;gap:6px;font-size:12px;letter-spacing:.08em;color:var(--pg-muted)}
@@ -495,8 +483,7 @@
 .pg-faq-group dd img.pg-faq-thumb{flex:none;width:72px;max-width:72px;height:72px;margin:0;aspect-ratio:1}
 @media(max-width:600px){.pg-faq-group dd img.pg-faq-thumb{width:60px;max-width:60px;height:60px}}
 
-/* v70: five classic models. The index runs five across; the step 01 mosaic is three over two, the lower two wider. */
-@media(min-width:1101px){.folio-home .content-works-grid.is-models{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* v70: five classic models. The step 01 mosaic is three over two, the lower two wider. */
 .pg-flow-mosaic{grid-template-columns:repeat(6,1fr)}
 .pg-flow-mosaic>span{grid-column:span 2}
 .pg-flow-mosaic>span:nth-child(n+4){grid-column:span 3}

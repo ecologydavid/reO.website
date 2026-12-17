@@ -19,6 +19,7 @@ import CountUp from '../components/site/CountUp.jsx';
 import {currentRoute,rewriteQuery} from '../router.js';
 import './pages.css';
 import './library-v71.css';
+import './standard-opening.css';
 const pad=n=>String(n).padStart(2,'0');
 const cta=page=>page.category==='materials'?'閱讀材料應用':page.category==='cases'?'閱讀完整案例':page.category==='products'?'查看商品詳情':'閱讀完整內容';
 // Small card kept for related-content rows on article pages. Pages without a photo (policies, guides)
@@ -43,15 +44,20 @@ export function CasePhoto({page,image,client,early=false}){
 // Index entry in the same language as the works index: photo, number and group, title, one line.
 // Case cards lead with the work; the client's name stays off the photo until hover or focus.
 // v51 (owner, 2026-11-09): the six classic models go by their English names, as on home.
-// v1.8.0 (owner: still off centre here): a model's card takes the photo framed for its frame (classicPhotos: tall for
-// the 4:5 frames of the desktop row, wide for the 4:3 frames below 1101px), not a centre crop of the catalogue photo.
+// The first screen uses the tall photographs for A–C and the wide ones for D/E in the second row.
 function Entry({page,index,group,showLine,named}){
  const isCase=page.category==='cases',image=cardImage(page),[first,...rest]=page.title.split('｜');
  const {work,client}=isCase?splitCase(page.title):{work:first,client:''},title=named?classicNames[named]:work,line=isCase||named?'':rest.join('｜')||(showLine?page.summary:'');
  // v1.12.0 (owner): a classic model shows its name in a tab inside the photograph, as on home; the number, the
  // 「A 款」 and the name with its arrow under the photograph are gone.
- return <li data-reveal><a href={page.path} className={named?'ct-card':undefined} aria-label={named?`${named} 款 ${classicNames[named]} 公版獎盃介紹`:undefined}>
-  {isCase&&image?<CasePhoto page={page} image={image} client={client} early={index<5}/>:<span className="content-works-photo" style={isBanner(image)?{aspectRatio:'2/1'}:undefined}>{named?<picture style={{display:'contents'}}><source media="(min-width: 1101px)" srcSet={classicPhotos[named].tall}/><img src={classicPhotos[named].wide} alt={image?.alt||page.title} width="1200" height="900" loading="lazy"/></picture>:image?<img src={image.src} {...small(image,third)} alt={image.alt||page.title} width={image.width} height={image.height} loading="lazy"/>:<span className="content-type-letter">{page.category_label}</span>}</span>}
+ return <li data-reveal={named ? undefined : true}><a href={page.path} className={named?'ct-card':undefined} aria-label={named?`${named} 款 ${classicNames[named]} 公版獎盃介紹`:undefined}>
+  {isCase&&image?<CasePhoto page={page} image={image} client={client} early={index<5}/>:<span className="content-works-photo" style={isBanner(image)?{aspectRatio:'2/1'}:undefined}>{named?<picture style={{display:'contents'}}>
+    <source media="(min-width:561px) and (max-width:1100px) and (max-height:500px)" srcSet={classicPhotos[named].wide}/>
+    {index>=3
+     ?<source media="(max-width:560px), (max-width:760px) and (orientation:portrait), (min-width:1101px)" srcSet={classicPhotos[named].wide}/>
+     :<source media="(min-width:1101px) and (min-aspect-ratio:19/10)" srcSet={classicPhotos[named].square}/>}
+    <img src={classicPhotos[named].tall} alt={named+' 款 '+classicNames[named]} width="960" height="1200" loading="eager"/>
+   </picture>:image?<img src={image.src} {...small(image,third)} alt={image.alt||page.title} width={image.width} height={image.height} loading="lazy"/>:<span className="content-type-letter">{page.category_label}</span>}</span>}
   {named?<ClassicTab id={named}/>:<><span className="content-works-meta"><em>{pad(index+1)}</em><span>{group}</span></span>
   <span className="content-works-title"><strong>{title}</strong><SiteArrow/></span></>}
   {line&&<span className="content-works-line">{line}</span>}
@@ -73,7 +79,7 @@ const filterKey=filter=>filter==='IP聯名設計'?'IP生活設計':filter;
 const filterLabel=filter=>filter==='IP生活設計'?'IP聯名設計':filter;
 
 // v1.22.0: on a phone the list sits about two screens down; one link under the opening words goes straight to it.
-const jumpLabels={cases:'直接看案例',materials:'直接看九種材料',standard:'直接看五款公版',products:'直接看禮贈品作品',journal:'直接看文章'};
+const jumpLabels={cases:'直接看案例',materials:'直接看九種材料',products:'直接看禮贈品作品',journal:'直接看文章'};
 export default function ContentLibrary({category,filter:routeFilter='',query:routeQuery='',section=''}){
  const initialFilter=filterKey(routeFilter);
  const info=categoryInfo[category]||categoryInfo.cases,landing=landings[category]||{};
@@ -119,7 +125,17 @@ export default function ContentLibrary({category,filter:routeFilter='',query:rou
       block of its own below them. */}
   <header className={`pg-top folio-gutter${landing.hero?' pg-top-photo':''}`}>
    {landing.hero&&<img className="pg-ground" {...casePreview(landing.hero.src,'100vw')} alt={landing.hero.alt} width={landing.hero.width} height={landing.hero.height} fetchPriority="high" style={{objectPosition:landing.hero.position}}/>}
-   <div className="pg-title">{landing.en&&<p className="content-display" aria-hidden="true">{landing.en}</p>}<h1>{landing.title||info.label}</h1><Statement text={written[category==='custom'?'#/read/pages/custom':`#/explore/${category}`]?.description||info.intro}/>{jumpLabels[category]&&<a className="pg-jump" href="#works" onClick={e=>{e.preventDefault();const head=document.getElementById('works');head?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});head?.focus({preventScroll:true})}}>{jumpLabels[category]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}</div>
+   <div className="pg-title">
+    {category==='standard'?<>
+     <div className="standard-heading">
+      <h1>{landing.title}</h1>
+      <span>點選款式，查看介紹</span>
+     </div>
+     <ol className="content-works-grid standard-models" id="works" tabIndex={-1} aria-label="公版獎盃款式">
+      {pool.map((page,i)=><Entry key={page.id} page={page} index={i} named={editorFor(page)}/>)}
+     </ol>
+    </>:<>{landing.en&&<p className="content-display" aria-hidden="true">{landing.en}</p>}<h1>{landing.title||info.label}</h1></>}
+    <Statement text={written[category==='custom'?'#/read/pages/custom':`#/explore/${category}`]?.description||info.intro}/>{jumpLabels[category]&&<a className="pg-jump" href="#works" onClick={e=>{e.preventDefault();const head=document.getElementById('works');head?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});head?.focus({preventScroll:true})}}>{jumpLabels[category]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}</div>
    {landing.card&&<div className={`pg-contact${landing.stats?' is-stats':landing.card==='groups'?' is-groups':''}`}>
     <dl>{landing.stats?landing.stats.map(([label,value,unit])=><div key={label}><dt>{label}</dt><dd><strong><CountUp value={value}/></strong><span>{unit}</span></dd></div>):landing.card==='groups'?filters.map(f=><div key={f}><dt><button className="pg-filter-link" onClick={()=>choose(f)}>{f}</button></dt><dd><strong>{counts[f]}</strong><span>{landing.unit}</span></dd></div>):landing.card.map(([en,label,value,wide])=><div key={en} className={wide}><dt><span>{en}</span>{label}</dt><dd>{value}</dd></div>)}</dl>
     <div className="pg-actions">{landing.actions.map(([label,href,variant])=><Button key={href} href={href} {...(href.startsWith('#/preview/')?studioTab:{})} variant={variant} icon={iconFor(href)}>{label}</Button>)}</div>
@@ -129,14 +145,14 @@ export default function ContentLibrary({category,filter:routeFilter='',query:rou
   </header>
   {landing.band&&<landing.band/>}
 
-  <section className="pg-index folio-gutter" ref={index} aria-labelledby="pg-index-title">
+  {category!=='standard'&&<section className="pg-index folio-gutter" ref={index} aria-labelledby="pg-index-title">
    <header className="content-works-head" id="works" tabIndex={-1}><p className="content-display" aria-hidden="true">{landing.indexEn||'Index'}</p><h2 id="pg-index-title">{landing.indexTitle||`全部${info.label}`}</h2></header>
    {(filters.length>1||pool.length>12)&&<div className="content-tools"><div className="content-filters" aria-label="內容分類篩選">{filters.length>1&&<><button aria-pressed={!filter} onClick={()=>{setFilter('');setLimit(12)}}>全部</button>{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);setLimit(12)}}>{filterLabel(f)}</button>)}</>}</div><label className="content-search"><span>搜尋{info.label}</span><input value={query} onChange={e=>{setQuery(e.target.value);setLimit(12)}} type="search" placeholder="搜尋材料、作品或品牌" aria-label={`搜尋${info.label}`}/></label></div>}
    <p className="content-result-count" role="status">{found.length} 件{filter?`・${filterLabel(filter)}`:''}</p>
-   <ol className={`content-works-grid ${landing.grid||''}`}>{found.slice(0,limit).map((p,i)=>category==='materials'?<MaterialEntry page={p} index={i} group={groupFor(p,category)} key={p.id}/>:<Entry page={p} index={i} group={editorFor(p)?`${editorFor(p)} 款`:landing.meta==='year'?String(p.metadata?.year||'').replace(/-/g,'–'):filterLabel(groupFor(p,category))} showLine={category==='materials'} named={category==='standard'?editorFor(p):null} key={p.id}/>)}</ol>
+   <ol className={`content-works-grid ${landing.grid||''}`}>{found.slice(0,limit).map((p,i)=>category==='materials'?<MaterialEntry page={p} index={i} group={groupFor(p,category)} key={p.id}/>:<Entry page={p} index={i} group={editorFor(p)?`${editorFor(p)} 款`:landing.meta==='year'?String(p.metadata?.year||'').replace(/-/g,'–'):filterLabel(groupFor(p,category))} showLine={category==='materials'} key={p.id}/>)}</ol>
    {!found.length&&<div className="content-empty"><h2>目前沒有符合的內容。</h2><p>試著使用品牌名稱、材質或作品名稱搜尋。</p><button className="folio-link" onClick={()=>{setFilter('');setQuery('')}}>清除搜尋與篩選<SiteArrow/></button></div>}
    {found.length>limit&&<button className="content-load-more" onClick={()=>setLimit(limit+12)}>載入更多內容（{found.length-limit}）<SiteArrow/></button>}
-  </section>
+  </section>}
 
   {landing.closing&&<section className="pg-closing folio-gutter" data-reveal><p>{landing.closing[0]}</p><div className="pg-actions">{landing.closing.slice(1).map(([label,href],i)=>i?<ArrowLink key={href} href={href}>{label}</ArrowLink>:<Button key={href} href={href} variant="ghost">{label}</Button>)}</div></section>}
  </main>;

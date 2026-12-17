@@ -1,0 +1,27 @@
+/* Shared by the phone hero and the menu. The arrow is part of the link. */
+.service-links{display:grid;gap:10px;width:100%}
+.service-links a{display:grid;grid-template-columns:60px minmax(0,1fr) 32px;align-items:center;gap:14px;padding:8px 14px 8px 8px;border-radius:14px;background:#f5f4f0;color:#20241f;text-align:left;text-decoration:none;transition:background .16s,transform .16s}
+.folio-home .service-links img{width:60px;height:60px;object-fit:cover;border-radius:9px}
+.service-links strong,.service-links small{display:block;letter-spacing:.015em}
+.service-links strong{font:600 17px/1.45 var(--tx-sans)}
+.service-links small{margin-top:3px;color:#51564e;font:400 14px/1.5 var(--tx-sans);text-wrap:pretty}
+.service-arrow{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:white;box-shadow:0 1px 3px #26281c12;transition:background .18s,color .18s}
+.service-arrow svg{width:18px;height:18px}
+.service-links a:focus-visible{outline:2px solid #20241f;outline-offset:2px}
+.service-links a:is(:active,:focus-visible,[aria-current]) .service-arrow{background:#222620;color:white}
+.service-links a:active{background:#e9e7e0;transform:scale(.99)}
+@media(hover:hover){
+ .service-links a:hover{background:#ebeae4}
+ .service-links a:hover .service-arrow{background:#222620;color:white}
+}
+@media(max-width:380px){
+ .service-links a{grid-template-columns:54px minmax(0,1fr) 30px;padding-right:10px;gap:10px}
+ .folio-home .service-links img{width:54px;height:56px}
+}
+@media(max-width:345px){
+ .service-links a{grid-template-columns:46px minmax(0,1fr) 28px;gap:8px}
+ .folio-home .service-links img{width:46px;height:50px}
+ .service-links small{letter-spacing:0}
+ .service-arrow{width:28px;height:28px}
+}
+@media(prefers-reduced-motion:reduce){.service-links a,.service-arrow{transition:none}.service-links a:active{transform:none}}
