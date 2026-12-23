@@ -76,11 +76,57 @@
 .iq-submit .rv-btn[disabled]{opacity:.6;pointer-events:none}
 
 /* After sending */
-.iq-done{min-width:0;outline:0}
-.iq-done-mark{display:grid;place-items:center;width:44px;height:44px;margin:0 0 20px;border:1px solid var(--iq-ink);border-radius:50%;color:var(--iq-ink)}
-.iq-done-mark svg{width:20px;height:20px}
-.iq-done h2{margin:0;font:500 clamp(24px,2.2vw,32px)/1.5 var(--folio-serif,serif);letter-spacing:.04em;color:var(--iq-ink)}
-.iq-done-lead{margin:14px 0 0;max-width:34em;font-size:15px;line-height:1.9;color:var(--iq-ink)}
+.iq-done{min-width:0;outline:0;scroll-margin-top:96px}
+/* v1.23.3 (owner, 2026-12-24: many visitors did not feel the form had gone): the answer arrives with a drawn mark,
+   a large Ming line, the time it went and the next three steps. White ground and hairlines, as the rest of the page. */
+.iq-done-head{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px);padding-bottom:clamp(24px,3vw,36px);border-bottom:1px solid var(--iq-ink)}
+.iq-done-mark{flex:none;width:clamp(76px,8vw,104px);aspect-ratio:1}
+.iq-done-mark svg{display:block;width:100%;height:100%;overflow:visible}
+.iq-mark-ring{fill:none;stroke:var(--iq-ink);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:92 100;stroke-dashoffset:92;animation:iq-draw .9s .45s cubic-bezier(.6,0,.2,1) forwards}
+.iq-mark-dot{fill:var(--iq-ink);opacity:0;animation:iq-fade .3s 1.25s forwards}
+.iq-mark-disc{fill:var(--iq-ink);transform-origin:48px 48px;transform:scale(.4);opacity:0;animation:iq-pop .55s cubic-bezier(.3,1.5,.5,1) forwards}
+.iq-mark-tick{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:iq-draw .45s .3s cubic-bezier(.5,0,.2,1) forwards}
+.is-preview .iq-mark-tick{stroke-width:2.6}
+.iq-done-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px;font-size:14px;line-height:1.6;color:var(--iq-muted)}
+.iq-done-kicker span{display:inline-flex;align-items:center;min-height:26px;padding:0 12px;border-radius:999px;background:var(--iq-ink);color:#fff;font-weight:500;letter-spacing:.08em}
+.iq-done-kicker time{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.iq-done h2{margin:0;font:500 clamp(28px,3.2vw,44px)/1.35 var(--folio-serif,serif);letter-spacing:.04em;color:var(--iq-ink);word-break:keep-all;overflow-wrap:anywhere}
+.iq-done-lead{margin:24px 0 0;max-width:34em;font-size:16px;line-height:1.9;color:var(--iq-ink)}
+.iq-done-lead b{font-weight:600;overflow-wrap:anywhere}
+.iq-done-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:32px 0 0;padding:0;list-style:none;counter-reset:none}
+.iq-done-steps li{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 12px;align-items:center;padding:0 16px 0 0}
+.iq-done-steps li+li::before{content:"";position:absolute;left:-12px;top:18px;width:8px;height:1px;background:var(--iq-rule)}
+.iq-done-steps span{grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--iq-rule);border-radius:50%;font-size:14px;font-variant-numeric:tabular-nums;color:var(--iq-muted)}
+.iq-done-steps span svg{width:16px;height:16px}
+.iq-done-steps .is-done span{border-color:var(--iq-ink);background:var(--iq-ink);color:#fff}
+.iq-done-steps .is-next span{border-color:var(--iq-ink);color:var(--iq-ink)}
+.iq-done-steps strong{align-self:end;font-size:15px;font-weight:600;line-height:1.5;color:var(--iq-ink)}
+.iq-done-steps small{align-self:start;font-size:13px;line-height:1.6;color:var(--iq-muted);overflow-wrap:anywhere}
+.iq-done-steps li:not(.is-done):not(.is-next) strong{font-weight:500}
+.iq-done-steps li,.iq-done-lead,.iq-done-tip{opacity:0;transform:translateY(10px);animation:iq-rise .5s cubic-bezier(.2,.7,.2,1) forwards}
+.iq-done-lead{animation-delay:.5s}
+.iq-done-steps li:nth-child(1){animation-delay:.65s}
+.iq-done-steps li:nth-child(2){animation-delay:.78s}
+.iq-done-steps li:nth-child(3){animation-delay:.91s}
+.iq-done-tip{margin:24px 0 0;font-size:14px;line-height:1.8;color:var(--iq-muted);animation-delay:1s}
+.iq-done-tip a{color:var(--iq-ink);text-underline-offset:3px}
+.iq-done-sub{margin:44px 0 0;font-size:14px;font-weight:500;letter-spacing:.08em;color:var(--iq-muted)}
+.iq-done-sub+.iq-summary{margin-top:12px}
+@keyframes iq-draw{to{stroke-dashoffset:0}}
+@keyframes iq-fade{to{opacity:1}}
+@keyframes iq-pop{to{transform:scale(1);opacity:1}}
+@keyframes iq-rise{to{opacity:1;transform:none}}
+@media(max-width:700px){
+ .iq-done-head{align-items:flex-start;flex-direction:column;gap:18px}
+ .iq-done-steps{grid-template-columns:minmax(0,1fr);gap:0}
+ .iq-done-steps li{padding:12px 0}
+ .iq-done-steps li+li::before{left:18px;top:-6px;width:1px;height:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .iq-done *{animation:none!important}
+ .iq-mark-ring,.iq-mark-tick{stroke-dashoffset:0}
+ .iq-mark-dot,.iq-mark-disc,.iq-done-steps li,.iq-done-lead,.iq-done-tip{opacity:1;transform:none}
+}
 .iq-summary{margin:32px 0 0;border-top:1px solid var(--iq-ink)}
 .iq-summary>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:0 20px;padding:14px 0;border-bottom:1px solid var(--iq-rule)}
 .iq-summary dt{font-size:14px;line-height:1.8;letter-spacing:.06em;color:var(--iq-muted)}

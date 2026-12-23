@@ -1514,3 +1514,12 @@ material pages' main photo in 9–15 s.
   their list; the inquiry page shows the form right after its heading (Email / 來電 buttons above), company details after.
 - Checked: filter 企業獎盃 → case → read down → 返回 returns to the same 38 works at the same scroll position (phone and
   desktop); a direct visit's back link leads to the list; a header link to the plain list clears filter and search.
+
+## Work covers per material page, a clearer inquiry answer (v1.23.3, 2026-12-24)
+- Owner: on 咖啡渣 the ADS Curtainrails work leads with its coffee-grounds photo (/content/images/d44f6b36be4ca5d25e.webp,
+  the 1440px original from the case's own photos). `workCovers` in src/content/arrange.js maps material page → work →
+  photo; every other page (the 木屑 page, the case lists) keeps the case cover.
+- Owner: many visitors did not notice the inquiry had gone. The answer now scrolls to the top of the screen and opens
+  with a drawn mark (ink disc, a ring after the re.O circle with its dot, the tick), a 「送出成功」 tag with the time,
+  a large Ming line 「已收到您的需求，謝謝！」, three steps (送出 / 確認需求 / Email 回覆), a spam-folder and telephone
+  note, then the summary. No reply time is promised. Reduced motion shows it all at once.

@@ -12,12 +12,17 @@ const isCaption=s=>!s.heading&&!s.items.length&&s.paragraphs.length===1&&s.parag
 const isMaterialLabel=s=>!s.heading&&s.paragraphs.length===2&&/^[A-Z0-9 |&.\-]+$/.test(s.paragraphs[1]);
 const yearLine=t=>/^\/\s*\d{4}/.test(t);
 
+// A work shown on one material page may lead with the photo of that material (owner's choice, v1.23.3):
+// the ADS finials come in four materials, so the coffee page shows the finial standing in coffee grounds.
+const workCovers={
+ '#/read/pages/coffee-waste':{'#/read/pages/ads-curtain-rod-finial':{src:'/content/images/d44f6b36be4ca5d25e.webp',width:1440,height:1440,alt:'咖啡渣灑落在咖啡渣再生材質的方形窗簾桿頭上'}}
+};
 function worksFor(page,rest,find){
  if(!['materials','services'].includes(page.category)||!rest.length||rest.length!==page.links.length)return null;
  const works=rest.map((s,i)=>{
   const link=page.links[i],target=find(link.path),texts=s.paragraphs.filter(Boolean);
-  const title=s.heading||texts.shift()||link.label,year=texts.find(yearLine);
-  return {title,year:year?.replace(/^\/\s*/,'').replace(/-/g,'–'),line:texts.find(t=>t!==year)||'',href:target?.path||link.path,hero:target&&cardImage(target)};
+  const title=s.heading||texts.shift()||link.label,year=texts.find(yearLine),href=target?.path||link.path;
+  return {title,year:year?.replace(/^\/\s*/,'').replace(/-/g,'–'),line:texts.find(t=>t!==year)||'',href,hero:target&&(workCovers[page.path]?.[href]||cardImage(target))};
  });
  return works.every(w=>w.hero)?works:null;
 }
