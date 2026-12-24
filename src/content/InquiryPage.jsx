@@ -105,6 +105,8 @@ export default function InquiryPage() {
       {result ? <section className={`iq-done is-${result.mode}`} data-clarity-mask="true" ref={doneRef} tabIndex={-1} aria-live="polite" aria-labelledby="iq-done-title">
         {/* v1.23.3 (owner: visitors did not notice the form had gone): a large drawn mark, the time it went and what
             happens next, scrolled into view. Still no promise of a reply time. */}
+        {/* v1.23.4 (owner: still not obvious enough): the mark, the line and the thanks sit in one green panel. */}
+        <div className="iq-done-banner">
         <div className="iq-done-head">
           <DoneMark mail={result.mode === 'preview'} />
           <div>
@@ -115,6 +117,7 @@ export default function InquiryPage() {
         <p className="iq-done-lead">{result.mode === 'preview'
           ? <>您的郵件程式應該已經開啟，內容如下。若沒有開啟，請複製內容寄到 {INQUIRY_EMAIL}。</>
           : <>謝謝 {result.form.contactName}，需求已寄到 {INQUIRY_EMAIL}。我們確認內容後，會以 Email 回覆報價與時程到 <b>{result.form.email}</b>。</>}</p>
+        </div>
         <ol className="iq-done-steps" aria-label="接下來">
           {(result.mode === 'preview'
             ? [['信件已寫好', '內容在郵件程式裡'], ['按下傳送', `寄到 ${INQUIRY_EMAIL}`], ['Email 回覆', '報價與時程']]

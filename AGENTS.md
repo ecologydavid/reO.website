@@ -1523,3 +1523,8 @@ material pages' main photo in 9–15 s.
   with a drawn mark (ink disc, a ring after the re.O circle with its dot, the tick), a 「送出成功」 tag with the time,
   a large Ming line 「已收到您的需求，謝謝！」, three steps (送出 / 確認需求 / Email 回覆), a spam-folder and telephone
   note, then the summary. No reply time is promised. Reduced motion shows it all at once.
+- v1.23.4 (owner: "still needs a colour block or an effect"): the mark, 送出成功 tag, the Ming line and the thanks sit in
+  one light sage-green panel (.iq-done-banner, #e5efe3 with dark green type #21382a, a #3d6e4f disc with a white
+  tick; owner found the first deep green #2f4a3a too dark). It opens from the
+  left, a ring ripples twice from the mark and a sheen crosses once; the first step turns the same green. This is the
+  one coloured block on the inquiry page, allowed by request; the questions themselves stay white with hairlines.

@@ -116,8 +116,32 @@
 @keyframes iq-fade{to{opacity:1}}
 @keyframes iq-pop{to{transform:scale(1);opacity:1}}
 @keyframes iq-rise{to{opacity:1;transform:none}}
+/* v1.23.4 (owner, 2026-12-24: "still needs a colour block or an effect, so that it was sent is obvious"): a light sage
+   panel (v1.23.4b: the owner found deep green too dark) holds the mark, the line and the thanks. It opens from the left, a ring ripples once from the mark and a sheen
+   crosses it; the steps and the summary stay on white below. */
+.iq-done{--iq-ok:#3d6e4f;--iq-ok-bg:#e5efe3;--iq-ok-ink:#21382a}
+.iq-done-banner{position:relative;overflow:hidden;padding:clamp(24px,3vw,40px) clamp(22px,3vw,44px) clamp(26px,3vw,40px);border-radius:20px;background:var(--iq-ok-bg);color:var(--iq-ok-ink);clip-path:inset(0 100% 0 0 round 20px);animation:iq-open .6s cubic-bezier(.6,0,.2,1) forwards}
+.iq-done-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-100%);animation:iq-sheen 1.1s .9s ease-out forwards;pointer-events:none}
+.iq-done-banner .iq-done-head{border-bottom-color:rgba(33,56,42,.22)}
+.iq-done-banner h2{color:var(--iq-ok-ink)}
+.iq-done-banner .iq-done-lead{color:var(--iq-ok-ink)}
+.iq-done-banner .iq-done-lead b{color:var(--iq-ok-ink)}
+.iq-done-banner .iq-done-kicker{color:#4a6553}
+.iq-done-banner .iq-done-kicker span{background:var(--iq-ok);color:#fff}
+.iq-done-banner .iq-done-mark{position:relative}
+.iq-done-banner .iq-done-mark::before{content:"";position:absolute;inset:12%;border-radius:50%;border:2px solid var(--iq-ok);opacity:0;animation:iq-ripple 1.2s .75s ease-out 2}
+.iq-done-banner .iq-mark-ring{stroke:var(--iq-ok)}
+.iq-done-banner .iq-mark-dot,.iq-done-banner .iq-mark-disc{fill:var(--iq-ok)}
+.iq-done-banner .iq-mark-tick{stroke:#fff}
+.iq-done-banner+.iq-done-steps{margin-top:36px}
+.iq-done-steps .is-done span{border-color:var(--iq-ok);background:var(--iq-ok)}
+.iq-done-steps .is-done strong{color:var(--iq-ok)}
+@keyframes iq-open{to{clip-path:inset(0 0 0 0 round 20px)}}
+@keyframes iq-sheen{to{transform:translateX(100%)}}
+@keyframes iq-ripple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
 @media(max-width:700px){
  .iq-done-head{align-items:flex-start;flex-direction:column;gap:18px}
+ .iq-done-banner{border-radius:16px;clip-path:inset(0 100% 0 0 round 16px)}
  .iq-done-steps{grid-template-columns:minmax(0,1fr);gap:0}
  .iq-done-steps li{padding:12px 0}
  .iq-done-steps li+li::before{left:18px;top:-6px;width:1px;height:12px}
@@ -126,6 +150,8 @@
  .iq-done *{animation:none!important}
  .iq-mark-ring,.iq-mark-tick{stroke-dashoffset:0}
  .iq-mark-dot,.iq-mark-disc,.iq-done-steps li,.iq-done-lead,.iq-done-tip{opacity:1;transform:none}
+ .iq-done-banner{clip-path:none}
+ .iq-done-banner::after,.iq-done-banner .iq-done-mark::before{display:none}
 }
 .iq-summary{margin:32px 0 0;border-top:1px solid var(--iq-ink)}
 .iq-summary>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:0 20px;padding:14px 0;border-bottom:1px solid var(--iq-rule)}
